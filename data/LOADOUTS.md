@@ -1,0 +1,88 @@
+# `loadouts.json` format
+
+`data/loadouts.json` is the one place your loadouts live. You can edit it by hand (or ask Claude to) and edit it in the app; both change the same file.
+
+- **Run with `start.bat`**: changes made in the app are written to this file straight away, and edits you make to the file show up in the open app within 2 seconds. If the file has a typo, the app shows the error and won't overwrite it until you fix it. The previous version is kept in `data/loadouts.backup.json` (not committed).
+- **GitHub Pages**: the site loads this file. Changes made on the site stay in that browser; click **Download loadouts.json**, replace this file with it, and push to publish them.
+
+## Example
+
+```json
+{
+  "schema": 1,
+  "equipped": "boss-rush",
+  "loadouts": [
+    {
+      "id": "boss-rush",
+      "name": "Boss rush: Focus build",
+      "color": "#b5382d",
+      "tags": ["boss", "NG+"],
+      "notes": "Charge heavy attacks, use Immobilize to open the fight.",
+      "slots": {
+        "weapon": "Jingubang",
+        "headgear": "Folk Opera Mask",
+        "chest": "Centipede Qiang-Jin",
+        "arms": "Tiger Tendon Belt",
+        "legs": "Galeguard Greaves",
+        "gourd": "Multi-Glazed Gourd",
+        "drink": "Monkey Wine",
+        "soak": ["Gall Gem", null, "Fire Bellflower"],
+        "curio": ["Gold Sun Crow", "Jade Moon Rabbit"],
+        "vessel": "Plantain Fan",
+        "spirit": "Wandering Wight",
+        "transformation": "Red Tides",
+        "spell": ["Immobilize", "Cloud Step", "A Pluck of Many", "Ring of Fire"],
+        "relic": ["Craving Eyes"]
+      }
+    }
+  ],
+  "customItems": [
+    { "name": "My Lucky Charm", "cat": "curio", "img": "images/lucky-charm.png" }
+  ],
+  "imageOverrides": {
+    "weapon|Jingubang": "images/my-jingubang.jpg"
+  }
+}
+```
+
+(The item names above are only to show the shape; use the exact names the app's picker shows.)
+
+## Fields
+
+| Field | Meaning |
+|---|---|
+| `schema` | Always `1` for now. |
+| `equipped` | `id` (or `name`) of the loadout marked ★ equipped. `null` for none. |
+| `loadouts` | The list, in sidebar order. Reorder here to reorder in the app. |
+| `loadouts[].id` | Any unique text. Optional: the app adds one if missing. |
+| `loadouts[].name`, `color`, `tags`, `notes` | Shown in the app. `color` is a hex colour. |
+| `loadouts[].slots` | What's equipped. See below. |
+| `customItems` | Items the wiki doesn't have. `cat` is a slot type below; `img` is optional. |
+| `imageOverrides` | Your own picture for a wiki item, keyed `"slot type|Item Name"`. |
+
+Any other field you add to a loadout (for example `"difficulty": "hard"` or `"howTo": "..."`) is kept as is when the app saves.
+
+## Slot types
+
+A slot type with one slot takes a name. One with several takes a list, in slot order; use `null` to leave a gap. Leave a slot type out to keep it empty.
+
+| Slot type | Slots |
+|---|---|
+| `weapon` | 1 |
+| `headgear`, `chest`, `arms`, `legs` | 1 each |
+| `gourd`, `drink` | 1 each |
+| `soak` | 4 |
+| `curio` | 4 |
+| `vessel`, `spirit` | 1 each |
+| `transformation` | 1 |
+| `spell` | 4 |
+| `relic` | 6 |
+
+Item names must match the wiki names in `data/catalog.js` to get the wiki image. A name the catalog doesn't know still works: it shows with its initials, or with its image if you list it in `customItems`.
+
+## Images
+
+`img` and `imageOverrides` take any of:
+- a web address (`https://…`)
+- a file in the repo, such as `images/my-pic.png` (put it in the `images/` folder; it's published to Pages too)
+- a `data:` URL (what the app stores when you upload a picture in the app)

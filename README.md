@@ -13,6 +13,14 @@ Double-click **`start.bat`**.
 
 No install, build step or account needed. Item images load from the wiki, so they need an internet connection; everything else works offline.
 
+## Your loadouts live in `data/loadouts.json`
+
+That file is the single source of truth. You can edit it in a text editor, have Claude add builds to it, or change things in the app; it's all the same data. With `start.bat` running, app changes save straight to the file and file edits appear in the app within 2 seconds. The format is in **[data/LOADOUTS.md](data/LOADOUTS.md)**.
+
+On GitHub Pages the site reads the file but can't write to it: changes made on the site stay in that browser until you **Download loadouts.json**, replace the file and push.
+
+The badge at the top right tells you which it is: “● Saving to data/loadouts.json” or “Saved in this browser”.
+
 ## Put it online
 
 See **[DEPLOY.md](DEPLOY.md)**. In short: Settings → Pages → Source = **GitHub Actions**, then every push to `main` goes live at https://army-man-gif.github.io/Wukong/.
@@ -34,6 +42,10 @@ Data is saved in your browser's local storage. Uploaded images are shrunk to 256
 | Path | What |
 |---|---|
 | `index.html`, `css/`, `js/app.js` | The app (plain HTML/CSS/JS, no dependencies) |
+| `data/loadouts.json` | **Your loadouts.** Format in `data/LOADOUTS.md` |
+| `js/store.js` | Data layer: every read/write of loadouts.json goes through it |
+| `tools/server.py` | Local server `start.bat` runs; saves app changes to loadouts.json |
+| `images/` | Your own item pictures, referenced from loadouts.json |
 | `data/catalog.js` | Item list with wiki image links, generated |
 | `tools/fetch_wiki.py` | Rebuilds the catalog from the wiki: `python tools/fetch_wiki.py` |
 | `start.bat` | Local launcher for Windows |

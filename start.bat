@@ -16,11 +16,11 @@ where python >nul 2>nul && set "PY=python"
 if not defined PY where py >nul 2>nul && set "PY=py"
 if not defined PY goto :nopython
 
-echo   Serving %CD% at %URL%
 echo   Keep this window open while you use the app. Close it to stop.
+echo   Changes you make in the app are saved to data\loadouts.json.
 echo.
 start "" "%URL%"
-%PY% -m http.server %PORT% --bind 127.0.0.1
+%PY% "%~dp0tools\server.py" %PORT%
 goto :eof
 
 :nopython

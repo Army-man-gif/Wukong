@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "equipped": "starter",
+  "loadouts": [
+    {
+      "id": "starter",
+      "name": "Destined One (starter)",
+      "notes": "Example loadout. Click any slot to pick an item, or edit data/loadouts.json directly.",
+      "color": "#d6a84a",
+      "tags": [
+        "starter"
+      ],
+      "slots": {
+        "weapon": "Willow Wood Staff",
+        "gourd": "Old Gourd",
+        "transformation": "Red Tides",
+        "spell": [
+          "Immobilize"
+        ]
+      }
+    }
+  ],
+  "customItems": [],
+  "imageOverrides": {}
+}

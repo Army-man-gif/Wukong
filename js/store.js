@@ -1,0 +1,277 @@
+/* Data layer for the Wukong Loadout Presetter.
+ *
+ * data/loadouts.json is the single source of truth for loadouts, custom items
+ * and custom images. Everything reads and writes it through this file.
+ *
+ * Three modes, picked automatically:
+ *  - "file":   started with start.bat (tools/server.py). UI edits are written
+ *              straight back to data/loadouts.json, and hand edits to that file
+ *              show up in the open app within a couple of seconds.
+ *  - "static": GitHub Pages or any plain web server. loadouts.json is read on
+ *              load; UI edits are kept in this browser (localStorage). Use
+ *              "Download loadouts.json" and commit it to publish them.
+ *  - "local":  index.html opened straight from disk (file://). Browsers block
+ *              reading files there, so it's localStorage only.
+ *
+ * View settings (current view, selection, image cache) always stay in
+ * localStorage; they are not part of loadouts.json.
+ */
+window.WukongStore = (() => {
+  "use strict";
+
+  const FILE_URL = "data/loadouts.json";
+  const API_URL = "api/loadouts";
+  const LOCAL_KEY = "wukong-loadouts-v1";   // static/local mode copy of the loadouts.json data
+  const UI_KEY = "wukong-ui-v1";            // view settings
+  const SCHEMA = 1;
+
+  let mode = "local";
+  let version = null;         // file version from the server (mtime), for change detection
+  let fileSig = null;         // signature of the deployed loadouts.json (static mode)
+  let slotCounts = {};        // { weapon: 1, curio: 4, ... } supplied by the app
+  let saveTimer = null;
+  let pending = null;
+  let externalHandler = () => {};
+  let statusHandler = () => {};
+  let pollTimer = null;
+
+  const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+  const sig = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return `${s.length}:${h}`; };
+
+  // ---------- file format <-> in-app state ----------
+  //
+  // In the file, slots are keyed by slot type and hold item names:
+  //   "slots": { "weapon": "Jingubang", "curio": ["Tiger Tendon Belt", null, "Jade Moon Rabbit"] }
+  // In the app, slots are keyed by position: { "curio.0": { cat, name, cid } }.
+
+  function fromFile(json) {
+    const d = json && typeof json === "object" ? json : {};
+    const customItems = (Array.isArray(d.customItems) ? d.customItems : [])
+      .filter(c => c && c.name && c.cat)
+      .map(c => ({ ...c, id: c.id || uid(), img: c.img || "" }));
+    const findCustom = (cat, name) => customItems.find(c => c.cat === cat && c.name === name);
+    const warnings = [];
+
+    const loadouts = (Array.isArray(d.loadouts) ? d.loadouts : []).filter(l => l && typeof l === "object").map((l, i) => {
+      const { slots: fileSlots, ...rest } = l;
+      const label = rest.name || `loadout ${i + 1}`;
+      const slots = {};
+      for (const [cat, val] of Object.entries(fileSlots || {})) {
+        const count = slotCounts[cat];
+        if (!count) { warnings.push(`"${label}": unknown slot type "${cat}"`); continue; }
+        const names = Array.isArray(val) ? val : [val];
+        if (names.length > count) warnings.push(`"${label}": ${cat} lists ${names.length} items but has ${count} slot(s)`);
+        names.slice(0, count).forEach((name, idx) => {
+          if (!name) return;
+          const n = typeof name === "object" ? name.name : String(name);
+          const c = findCustom(cat, n);
+          slots[`${cat}.${idx}`] = c ? { cat, name: n, cid: c.id } : { cat, name: n };
+        });
+      }
+      return {
+        name: `Loadout ${i + 1}`, notes: "", color: "#d6a84a", created: Date.now(), updated: Date.now(),
+        ...rest,
+        id: rest.id || uid(),
+        tags: Array.isArray(rest.tags) ? rest.tags : (rest.tags ? String(rest.tags).split(",").map(t => t.trim()) : []),
+        slots,
+      };
+    });
+
+    const eq = d.equipped ? loadouts.find(l => l.id === d.equipped || l.name === d.equipped) : null;
+    return {
+      data: {
+        loadouts,
+        customItems,
+        imageOverrides: d.imageOverrides && typeof d.imageOverrides === "object" ? d.imageOverrides : {},
+        equippedId: eq ? eq.id : null,
+      },
+      warnings,
+    };
+  }
+
+  function toFile(state) {
+    const eq = state.loadouts.find(l => l.id === state.equippedId);
+    return {
+      schema: SCHEMA,
+      equipped: eq ? eq.id : null,
+      loadouts: state.loadouts.map(l => {
+        const { slots, ...rest } = l;
+        const out = {};
+        for (const [cat, count] of Object.entries(slotCounts)) {
+          const names = Array.from({ length: count }, (_, i) => ((slots || {})[`${cat}.${i}`] || {}).name || null);
+          while (names.length && names[names.length - 1] === null) names.pop();
+          if (!names.length) continue;
+          out[cat] = count === 1 ? names[0] : names;
+        }
+        // id and name first so the file reads nicely; any extra fields are kept.
+        return { id: rest.id, name: rest.name, ...rest, slots: out };
+      }),
+      customItems: (state.customItems || []).map(({ id, name, cat, img, ...rest }) => ({ name, cat, img: img || "", ...rest })),
+      imageOverrides: state.imageOverrides || {},
+    };
+  }
+
+  const pretty = obj => JSON.stringify(obj, null, 2) + "\n";
+
+  // ---------- UI settings ----------
+  function loadUi() {
+    try { return JSON.parse(localStorage.getItem(UI_KEY)) || {}; } catch { return {}; }
+  }
+  function saveUi(state) {
+    const { view, selectedId, compare, wikiImages } = state;
+    try { localStorage.setItem(UI_KEY, JSON.stringify({ view, selectedId, compare, wikiImages })); } catch { /* full */ }
+  }
+
+  // ---------- loading ----------
+  async function fetchOk(url, opts) {
+    const res = await fetch(url, { cache: "no-store", ...opts });
+    if (!res.ok) throw new Error(`${url}: ${res.status}`);
+    return res;
+  }
+
+  async function init({ slots, onExternalChange, onStatus }) {
+    slotCounts = slots;
+    externalHandler = onExternalChange || externalHandler;
+    statusHandler = onStatus || statusHandler;
+    let result = null;
+
+    if (location.protocol !== "file:") {
+      try {
+        // 1) Local save server (start.bat)?
+        const body = await (await fetchOk(API_URL)).json();
+        if (!body || !("data" in body)) throw new Error("not the save server");
+        mode = "file";
+        version = body.version;
+        result = fromFile(body.data);
+        if (body.error) result.error = body.error;
+        startPolling();
+      } catch {
+        // 2) Plain static hosting: read the committed file, overlay this browser's edits.
+        try {
+          const text = await (await fetchOk(FILE_URL)).text();
+          const json = JSON.parse(text);
+          mode = "static";
+          fileSig = sig(text);
+          const local = readLocal();
+          if (local && local.edited) {
+            result = fromFile(local.data);
+            if (local.fileSig !== fileSig) { result.newerFile = true; result.fileText = text; }
+          } else {
+            result = fromFile(json);
+          }
+        } catch (e) { console.warn("Could not read", FILE_URL, e); }
+      }
+    }
+    if (!result) {
+      mode = "local";
+      const local = readLocal();
+      result = fromFile(local ? local.data : null);
+    }
+    result.ui = loadUi();
+    result.mode = mode;
+    return result;
+  }
+
+  function readLocal() {
+    try {
+      const raw = localStorage.getItem(LOCAL_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      // The first version of the app stored its whole state here with position-keyed slots.
+      if (parsed && Array.isArray(parsed.loadouts) && !parsed.data) {
+        return { data: toFile(Object.assign({ customItems: [], imageOverrides: {} }, parsed)), edited: true, fileSig: null };
+      }
+      return parsed;
+    } catch { return null; }
+  }
+
+  // ---------- saving ----------
+  function save(state) {
+    saveUi(state);
+    pending = state;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(flush, mode === "file" ? 350 : 50);
+  }
+
+  async function flush() {
+    if (!pending) return;
+    const state = pending;
+    pending = null;
+    const data = toFile(state);
+    if (mode !== "file") return writeLocal(data);
+    try {
+      const res = await fetch(API_URL, {
+        method: "PUT", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ baseVersion: version, data }),
+      });
+      if (res.status === 409) {
+        // The file was edited on disk since we loaded it: the disk copy wins.
+        const body = await res.json();
+        version = body.version;
+        externalHandler(fromFile(body.data));
+        statusHandler("loadouts.json was edited outside the app, so I reloaded it. Your last change wasn't saved; redo it if you still want it.");
+        return;
+      }
+      if (res.status === 423) {
+        statusHandler(`${(await res.json()).error}. Not saved: fix the file first.`);
+        writeLocal(data);
+        return;
+      }
+      if (!res.ok) throw new Error(`${res.status}`);
+      version = (await res.json()).version;
+      statusHandler(null);
+    } catch (e) {
+      console.error(e);
+      statusHandler("Couldn't save to loadouts.json. Is the start.bat window still open?");
+      writeLocal(data);   // keep a copy in the browser so nothing is lost
+    }
+  }
+
+  function writeLocal(data) {
+    try {
+      localStorage.setItem(LOCAL_KEY, JSON.stringify({ data, edited: true, fileSig }));
+    } catch {
+      statusHandler("Browser storage is full. Remove some uploaded images or export a backup.");
+    }
+  }
+
+  // Static mode: drop this browser's edits and take the published file.
+  function useFile(text) {
+    localStorage.removeItem(LOCAL_KEY);
+    return fromFile(JSON.parse(text));
+  }
+
+  // ---------- watching the file (file mode) ----------
+  function startPolling() {
+    clearInterval(pollTimer);
+    pollTimer = setInterval(async () => {
+      if (pending || document.hidden) return;
+      try {
+        const res = await fetch(`${API_URL}?since=${encodeURIComponent(version)}`, { cache: "no-store" });
+        if (res.status !== 200) return;   // 304 = unchanged
+        const body = await res.json();
+        if (body.version === version) return;
+        version = body.version;
+        if (body.error) return statusHandler(body.error);   // typo in a hand edit: wait for the fix
+        externalHandler(fromFile(body.data));
+        statusHandler(null);
+      } catch { /* server stopped; the next save reports it */ }
+    }, 2000);
+  }
+
+  function download(state) {
+    const blob = new Blob([pretty(toFile(state))], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "loadouts.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  window.addEventListener("beforeunload", () => { if (pending) flush(); });
+
+  return {
+    init, save, flush, download, useFile, fromFile, toFile,
+    get mode() { return mode; },
+  };
+})();

@@ -23,11 +23,13 @@
       <button data-view="compare" role="tab">Compare</button>
     </nav>
     <div class="top-actions">
-      <button id="btn-export" class="ghost" title="Download all loadouts as JSON">Export</button>
+      <span id="mode" class="mode-badge">Loading…</span>
+      <button id="btn-export" class="ghost" title="Download everything as loadouts.json">Download loadouts.json</button>
       <label class="ghost btn-like" title="Load loadouts from a JSON file">Import<input id="file-import" type="file" accept=".json,application/json" hidden></label>
       <button id="btn-images" class="ghost" title="Look up any missing item images on the wiki">Refresh images</button>
     </div>
   </header>
+  <div id="status" class="status-bar" role="alert" hidden></div>
 
   <div class="layout">
     <aside class="sidebar">
@@ -85,6 +87,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="data/catalog.js"></script>
+  <script src="js/store.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

@@ -61,35 +61,27 @@
     wikiImages: {},       // "name" -> url (looked up at runtime)
   });
 
-  let state = load();
+  // All reads/writes of loadouts go through js/store.js (data/loadouts.json).
+  const Store = window.WukongStore;
+  let state = defaultState();
 
-  function load() {
-    try {
-      const raw = localStorage.getItem(STORE_KEY);
-      if (raw) return Object.assign(defaultState(), JSON.parse(raw));
-    } catch (e) { console.warn("Could not read saved data", e); }
-    const s = defaultState();
-    const starter = newLoadout("Destined One (starter)");
-    Object.assign(starter.slots, {
-      "weapon.0": { cat: "weapon", name: "Willow Wood Staff" },
-      "gourd.0": { cat: "gourd", name: "Old Gourd" },
-      "transformation.0": { cat: "transformation", name: "Red Tides" },
-      "spell.0": { cat: "spell", name: "Immobilize" },
-    });
-    starter.tags = ["starter"];
-    starter.notes = "Example loadout. Click any slot to pick an item, or make your own with + New.";
-    s.loadouts.push(starter);
-    s.selectedId = s.equippedId = starter.id;
-    return s;
+  function applyData(data) {
+    state.loadouts = data.loadouts;
+    state.customItems = data.customItems;
+    state.imageOverrides = data.imageOverrides;
+    state.equippedId = data.equippedId;
+    if (!byId(state.selectedId)) state.selectedId = (state.loadouts[0] || {}).id || null;
   }
 
-  function save() {
-    try {
-      localStorage.setItem(STORE_KEY, JSON.stringify(state));
-    } catch (e) {
-      toast("Storage is full. Remove some uploaded images or export a backup.");
-      console.error(e);
-    }
+  function save() { Store.save(state); }
+
+  // Banner under the top bar for save problems and file notices.
+  function setStatus(msg, actions = []) {
+    const bar = $("#status");
+    if (!msg) { bar.hidden = true; bar.innerHTML = ""; return; }
+    bar.innerHTML = `<span>${esc(msg)}</span>${actions.map((a, i) => `<button data-i="${i}">${esc(a.label)}</button>`).join("")}`;
+    bar.querySelectorAll("button").forEach(b => b.addEventListener("click", () => actions[+b.dataset.i].run()));
+    bar.hidden = false;
   }
 
   function newLoadout(name) {
@@ -120,10 +112,8 @@
     if (!ref) return "";
     const ov = state.imageOverrides[`${ref.cat}|${ref.name}`];
     if (ov) return ov;
-    if (ref.cid) {
-      const c = state.customItems.find(x => x.id === ref.cid);
-      if (c && c.img) return c.img;
-    }
+    const c = state.customItems.find(x => x.id === ref.cid) || state.customItems.find(x => x.cat === ref.cat && x.name === ref.name);
+    if (c && c.img) return c.img;
     const hit = (catalogIndex[ref.cat] || []).find(i => i.name === ref.name);
     return (hit && hit.img) || state.wikiImages[ref.name] || "";
   }
@@ -687,37 +677,29 @@
   $("#side-search").addEventListener("input", renderSidebar);
   $("#btn-images").addEventListener("click", refreshWikiImages);
 
-  $("#btn-export").addEventListener("click", () => {
-    const data = { app: "wukong-loadout-presetter", version: 1, exported: new Date().toISOString(),
-      loadouts: state.loadouts, customItems: state.customItems, imageOverrides: state.imageOverrides, equippedId: state.equippedId };
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `wukong-loadouts-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  });
+  $("#btn-export").addEventListener("click", () => Store.download(state));
 
   $("#file-import").addEventListener("change", async e => {
     const file = e.target.files[0];
     e.target.value = "";
     if (!file) return;
     try {
-      const data = JSON.parse(await file.text());
-      if (!Array.isArray(data.loadouts)) throw new Error("No loadouts found in that file.");
+      const { data, warnings } = Store.fromFile(JSON.parse(await file.text()));
+      if (!data.loadouts.length) throw new Error("No loadouts found in that file.");
       const replace = state.loadouts.length && confirm("Replace your current loadouts?\nOK = replace, Cancel = add them alongside.");
-      const incoming = data.loadouts.filter(l => l && typeof l === "object").map(l => ({
-        ...newLoadout(), ...l, slots: l.slots || {}, tags: Array.isArray(l.tags) ? l.tags : [],
-        id: replace ? l.id || uid() : uid(),
-      }));
-      state.loadouts = replace ? incoming : state.loadouts.concat(incoming);
-      const known = new Set(state.customItems.map(c => c.id));
-      for (const c of data.customItems || []) if (c && !known.has(c.id)) state.customItems.push(c);
-      Object.assign(state.imageOverrides, data.imageOverrides || {});
-      if (replace) state.equippedId = data.equippedId || null;
-      state.selectedId = (incoming[0] || {}).id || state.selectedId;
+      if (replace) {
+        applyData(data);
+      } else {
+        const ids = new Set(state.loadouts.map(l => l.id));
+        state.loadouts = state.loadouts.concat(data.loadouts.map(l => (ids.has(l.id) ? { ...l, id: uid() } : l)));
+        const known = new Set(state.customItems.map(c => `${c.cat}|${c.name}`));
+        for (const c of data.customItems) if (!known.has(`${c.cat}|${c.name}`)) state.customItems.push(c);
+        Object.assign(state.imageOverrides, data.imageOverrides);
+      }
+      state.selectedId = data.loadouts[0].id;
       save(); render();
-      toast(`Imported ${incoming.length} loadout(s).`);
+      toast(`Imported ${data.loadouts.length} loadout(s).${warnings.length ? ` ${warnings.length} warning(s) in the console.` : ""}`);
+      warnings.forEach(w => console.warn(w));
     } catch (err) {
       toast(`Import failed: ${err.message}`);
     }
@@ -736,10 +718,47 @@
     }
   });
 
-  // Keep tabs in sync if the app is open twice.
-  window.addEventListener("storage", e => {
-    if (e.key === STORE_KEY && e.newValue) { state = Object.assign(defaultState(), JSON.parse(e.newValue)); render(); }
-  });
+  // ---------- start-up ----------
+  const MODE_TEXT = {
+    file: ["Saving to data/loadouts.json", "Every change is written to data/loadouts.json. Edits made to that file directly appear here within 2 seconds."],
+    static: ["Saved in this browser", "Loaded from data/loadouts.json. Changes are kept in this browser; use “Download loadouts.json” and commit it to make them permanent."],
+    local: ["Saved in this browser", "Opened straight from disk, so loadouts.json can't be read. Run start.bat to save to the file."],
+  };
 
-  render();
+  async function boot() {
+    const slotCounts = {};
+    for (const s of SLOT_LIST) slotCounts[s.cat] = (slotCounts[s.cat] || 0) + 1;
+    const result = await Store.init({
+      slots: slotCounts,
+      onStatus: msg => setStatus(msg),
+      onExternalChange: ({ data, warnings }) => {
+        applyData(data);
+        render();
+        if (picker.open) renderPicker();
+        warnings.forEach(w => console.warn(w));
+        setStatus(warnings.length ? `loadouts.json: ${warnings.join("; ")}` : null,
+          warnings.length ? [{ label: "Dismiss", run: () => setStatus(null) }] : []);
+        toast("Reloaded loadouts.json.");
+      },
+    });
+    const { view, selectedId, compare, wikiImages } = result.ui;
+    Object.assign(state, { view: view || "detail", selectedId, compare: compare || [null, null], wikiImages: wikiImages || {} });
+    applyData(result.data);
+    const [label, tip] = MODE_TEXT[result.mode];
+    $("#mode").textContent = label;
+    $("#mode").title = tip;
+    $("#mode").dataset.mode = result.mode;
+    render();
+    result.warnings.forEach(w => console.warn(w));
+    if (result.error) setStatus(`${result.error}. Fix it and the app reloads on its own; edits here won't save until then.`);
+    else if (result.warnings.length) setStatus(`loadouts.json: ${result.warnings.join("; ")}`, [{ label: "Dismiss", run: () => setStatus(null) }]);
+    else if (result.newerFile) {
+      setStatus("The published loadouts.json has changed since you last edited here.", [
+        { label: "Load published version", run: () => { applyData(Store.useFile(result.fileText).data); setStatus(null); render(); } },
+        { label: "Keep mine", run: () => { save(); setStatus(null); } },
+      ]);
+    }
+  }
+
+  boot();
 })();

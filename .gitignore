@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# local save server backup
+data/loadouts.backup.json
+*.tmp
