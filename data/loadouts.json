@@ -6,6 +6,8 @@
       "id": "spellbinder-tank",
       "name": "Spellbinder Tank",
       "color": "#5f8fbf",
+      "created": 1796513123191,
+      "updated": 1796513123191,
       "tags": [
         "tank",
         "defense",
@@ -101,51 +103,51 @@
       ],
       "alternatives": [
         {
-          "group": "Before the gauntlets are done",
           "slot": "weapon",
           "item": "Spikeshaft Staff",
+          "group": "Before the gauntlets are done",
           "note": "Instead of Qing Mallet in the setup"
         },
         {
-          "group": "Old Heaven set (after maxing all relics across 2 NG+)",
           "slot": "headgear",
           "item": "Golden Feng-Tail Crown (Original)",
+          "group": "Old Heaven set (after maxing all relics across 2 NG+)",
           "note": "Defense scales with relics; Bull King may still be better (tenacity, focus on hit). Useless vs Broken Shell phase 2"
         },
         {
-          "group": "Old Heaven set (after maxing all relics across 2 NG+)",
           "slot": "chest",
           "item": "Gold Suozi Armor (Original)",
+          "group": "Old Heaven set (after maxing all relics across 2 NG+)",
           "note": "Defense scales with relics; Bull King may still be better (tenacity, focus on hit). Useless vs Broken Shell phase 2"
         },
         {
-          "group": "Old Heaven set (after maxing all relics across 2 NG+)",
           "slot": "arms",
           "item": "Dian-Cui Loong-Soaring Bracers (Original)",
+          "group": "Old Heaven set (after maxing all relics across 2 NG+)",
           "note": "Defense scales with relics; Bull King may still be better (tenacity, focus on hit). Useless vs Broken Shell phase 2"
         },
         {
-          "group": "Old Heaven set (after maxing all relics across 2 NG+)",
           "slot": "legs",
           "item": "Lotus Silk Cloudtreaders (Original)",
+          "group": "Old Heaven set (after maxing all relics across 2 NG+)",
           "note": "Defense scales with relics; Bull King may still be better (tenacity, focus on hit). Useless vs Broken Shell phase 2"
         },
         {
-          "group": "Crit instead of damage reduction",
           "slot": "vessel",
           "item": "Weaver's Needle",
+          "group": "Crit instead of damage reduction",
           "note": "Crit chance; unusable while spellbinding"
         },
         {
-          "group": "Curio option",
           "slot": "curio",
           "item": "Gold Sun Crow",
+          "group": "Curio option",
           "note": "With Wind Tamer + Earth Rakshasa; other curios don't matter much"
         },
         {
-          "group": "Curio option",
           "slot": "curio",
           "item": "Jade Moon Rabbit",
+          "group": "Curio option",
           "note": "With Wind Tamer + Earth Rakshasa"
         }
       ]
@@ -154,6 +156,8 @@
       "id": "spellbinder-tank-full-defense",
       "name": "Spellbinder Tank: Full Defense",
       "color": "#3f6e9e",
+      "created": 1796513123191,
+      "updated": 1796513123191,
       "tags": [
         "tank",
         "defense",
@@ -192,6 +196,8 @@
       "id": "spellbinder-poison",
       "name": "Spellbinder Poison",
       "color": "#6fae6a",
+      "created": 1796513123191,
+      "updated": 1796513123191,
       "tags": [
         "poison",
         "crit",
@@ -283,21 +289,21 @@
       ],
       "alternatives": [
         {
-          "group": "Spirit",
           "slot": "spirit",
           "item": "Scorpion Prince (Spirit)",
+          "group": "Spirit",
           "note": "More direct poison but lasts less time; Elder Amourworm is best for crit"
         },
         {
-          "group": "Looks",
           "slot": "weapon",
           "item": "Qing Mallet",
+          "group": "Looks",
           "note": "Looks better; Leeching Centipede Staff is optimal"
         },
         {
-          "group": "Bane-resistant enemies",
           "slot": "curio",
           "item": "Celestial Birthstone Fragment",
+          "group": "Bane-resistant enemies",
           "note": "Not for pure bane immunity (Stone Monkey)"
         }
       ]
@@ -306,6 +312,8 @@
       "id": "speed-zoomies",
       "name": "Speed (Zoomies)",
       "color": "#3fb5a8",
+      "created": 1796513123191,
+      "updated": 1796513123191,
       "tags": [
         "speed",
         "movement",
@@ -344,6 +352,8 @@
       "id": "stunlock-core",
       "name": "Stunlock (Core)",
       "color": "#8e7cc3",
+      "created": 1796513123191,
+      "updated": 1796513123191,
       "tags": [
         "stun",
         "freeze",
@@ -373,9 +383,6 @@
             "chest": "Golden Embroidered Shirt",
             "arms": "Golden Armguard",
             "legs": "Golden Greaves",
-            "relic": [
-              "Envious Tongue"
-            ],
             "drink": "Sunset of the Nine Skies",
             "soak": [
               "Frost-Enduring Chrysanth",
@@ -389,69 +396,72 @@
             "spirit": "Apramana Bat (Spirit)",
             "spell": [
               "Immobilize"
+            ],
+            "relic": [
+              "Envious Tongue"
             ]
           }
         }
       ],
       "alternatives": [
         {
-          "group": "Staff",
           "slot": "weapon",
           "item": "Fanged Cyan Staff",
+          "group": "Staff",
           "note": "Inflicts banes; you get lots of 4-focus attacks"
         },
         {
-          "group": "Staff",
           "slot": "weapon",
           "item": "Jingubang",
+          "group": "Staff",
           "note": "More downtime before the 4-focus without losing value"
         },
         {
-          "group": "Staff",
           "slot": "weapon",
           "item": "Adept Spine-Shooting Fuban Staff",
+          "group": "Staff",
           "note": "Almost certain crits"
         },
         {
-          "group": "Spirit",
           "slot": "spirit",
           "item": "Crow Diviner (Spirit)",
+          "group": "Spirit",
           "note": "Lower qi cost, AoE freeze; slower to freeze"
         },
         {
-          "group": "Spirit",
           "slot": "spirit",
           "item": "Red-Haired Yaksha (Spirit)",
+          "group": "Spirit",
           "note": "Not a stun: buffs heavy attacks, huge damage when maxed"
         },
         {
-          "group": "Spirit",
           "slot": "spirit",
           "item": "Wandering Wight (Spirit)",
+          "group": "Spirit",
           "note": "Usable"
         },
         {
-          "group": "Spirit",
           "slot": "spirit",
           "item": "Top Takes Bottom, Bottom Takes Top (Spirit)",
+          "group": "Spirit",
           "note": "Usable"
         },
         {
-          "group": "Spirit",
           "slot": "spirit",
           "item": "Scorpion Prince (Spirit)",
+          "group": "Spirit",
           "note": "Usable"
         },
         {
-          "group": "Spirit",
           "slot": "spirit",
           "item": "Elder Amourworm (Spirit)",
+          "group": "Spirit",
           "note": "Usable"
         },
         {
-          "group": "Bane-resistant enemies",
           "slot": "curio",
           "item": "Celestial Birthstone Fragment",
+          "group": "Bane-resistant enemies",
           "note": "Not for pure bane immunity (Stone Monkey)"
         }
       ]
@@ -460,6 +470,8 @@
       "id": "stunlock-fanged-cyan",
       "name": "Stunlock: Fanged Cyan",
       "color": "#8e7cc3",
+      "created": 1796513123191,
+      "updated": 1796513123191,
       "tags": [
         "stun",
         "freeze",
@@ -486,13 +498,11 @@
           ],
           "notes": [],
           "slots": {
+            "weapon": "Fanged Cyan Staff",
             "headgear": "Golden Mask of Fury",
             "chest": "Golden Embroidered Shirt",
             "arms": "Golden Armguard",
             "legs": "Golden Greaves",
-            "relic": [
-              "Envious Tongue"
-            ],
             "drink": "Sunset of the Nine Skies",
             "soak": [
               "Frost-Enduring Chrysanth",
@@ -507,7 +517,9 @@
             "spell": [
               "Immobilize"
             ],
-            "weapon": "Fanged Cyan Staff"
+            "relic": [
+              "Envious Tongue"
+            ]
           }
         }
       ],
@@ -517,6 +529,8 @@
       "id": "stunlock-jingubang",
       "name": "Stunlock: Jingubang",
       "color": "#8e7cc3",
+      "created": 1796513123191,
+      "updated": 1796513123191,
       "tags": [
         "stun",
         "freeze",
@@ -542,13 +556,11 @@
           ],
           "notes": [],
           "slots": {
+            "weapon": "Jingubang",
             "headgear": "Golden Mask of Fury",
             "chest": "Golden Embroidered Shirt",
             "arms": "Golden Armguard",
             "legs": "Golden Greaves",
-            "relic": [
-              "Envious Tongue"
-            ],
             "drink": "Sunset of the Nine Skies",
             "soak": [
               "Frost-Enduring Chrysanth",
@@ -563,7 +575,9 @@
             "spell": [
               "Immobilize"
             ],
-            "weapon": "Jingubang"
+            "relic": [
+              "Envious Tongue"
+            ]
           }
         }
       ],
@@ -573,6 +587,8 @@
       "id": "stunlock-fuban",
       "name": "Stunlock: Adept Spine-Shooting Fuban",
       "color": "#8e7cc3",
+      "created": 1796513123191,
+      "updated": 1796513123191,
       "tags": [
         "stun",
         "freeze",
@@ -598,13 +614,11 @@
           ],
           "notes": [],
           "slots": {
+            "weapon": "Adept Spine-Shooting Fuban Staff",
             "headgear": "Golden Mask of Fury",
             "chest": "Golden Embroidered Shirt",
             "arms": "Golden Armguard",
             "legs": "Golden Greaves",
-            "relic": [
-              "Envious Tongue"
-            ],
             "drink": "Sunset of the Nine Skies",
             "soak": [
               "Frost-Enduring Chrysanth",
@@ -619,7 +633,9 @@
             "spell": [
               "Immobilize"
             ],
-            "weapon": "Adept Spine-Shooting Fuban Staff"
+            "relic": [
+              "Envious Tongue"
+            ]
           }
         }
       ],
@@ -629,6 +645,8 @@
       "id": "stunlock-crow-diviner",
       "name": "Stunlock: Crow Diviner",
       "color": "#8e7cc3",
+      "created": 1796513123192,
+      "updated": 1796513123192,
       "tags": [
         "stun",
         "freeze",
@@ -660,9 +678,6 @@
             "chest": "Golden Embroidered Shirt",
             "arms": "Golden Armguard",
             "legs": "Golden Greaves",
-            "relic": [
-              "Envious Tongue"
-            ],
             "drink": "Sunset of the Nine Skies",
             "soak": [
               "Frost-Enduring Chrysanth",
@@ -676,6 +691,9 @@
             "spirit": "Crow Diviner (Spirit)",
             "spell": [
               "Immobilize"
+            ],
+            "relic": [
+              "Envious Tongue"
             ]
           }
         }
@@ -686,6 +704,8 @@
       "id": "stunlock-red-haired-yaksha",
       "name": "Stunlock: Red-Haired Yaksha",
       "color": "#b5382d",
+      "created": 1796513123192,
+      "updated": 1796513123192,
       "tags": [
         "stun",
         "heavy",
@@ -715,9 +735,6 @@
             "chest": "Golden Embroidered Shirt",
             "arms": "Golden Armguard",
             "legs": "Golden Greaves",
-            "relic": [
-              "Envious Tongue"
-            ],
             "drink": "Sunset of the Nine Skies",
             "soak": [
               "Frost-Enduring Chrysanth",
@@ -731,11 +748,148 @@
             "spirit": "Red-Haired Yaksha (Spirit)",
             "spell": [
               "Immobilize"
+            ],
+            "relic": [
+              "Envious Tongue"
             ]
           }
         }
       ],
       "alternatives": []
+    },
+    {
+      "id": "glass-cannon",
+      "name": "Glass Cannon",
+      "color": "#e0402f",
+      "created": 1796513671509,
+      "updated": 1796513671509,
+      "tags": [
+        "glass-cannon",
+        "high-risk",
+        "crit",
+        "cheese",
+        "spellbind"
+      ],
+      "notes": [
+        "Very high skill, high risk: you melt bosses even at the highest New Game+, but one hit kills you.",
+        "Snake Sheriff gives literally 0 defense, and your heals will be tiny because everything is focused on damage.",
+        "Qing Mallet is for seeing through.",
+        "Curios aren't too important here: after Tiger Tendon Belt, 2 Cat Eye Beads and Stone Tiger Tally, fill the rest with Cat Eye Beads and Beast Buddhas, depending on how many slots you have."
+      ],
+      "phases": [
+        {
+          "name": "Setup",
+          "steps": [
+            "Equip the setup gear below (check the curio line-up).",
+            "Use the Incense Trail Talisman to trigger the Preservation Orb glitch.",
+            "Swap the Preservation Orb for a second Back Scratcher.",
+            "Optional: pop a Stamina Enhancing Pill and a Mana Enhancing Pill.",
+            "Cast Spell Binder.",
+            "Go to the next phase: swap to the attack gear."
+          ],
+          "notes": [
+            "Same Spellbinder glitch setup as the Spellbinder Tank."
+          ],
+          "slots": {
+            "weapon": "Qing Mallet",
+            "headgear": "Golden Feng-Tail Crown",
+            "chest": "Red Silk Robe of Opulence",
+            "arms": "Armguard of Opulence",
+            "legs": "Lotus Silk Cloudtreaders",
+            "drink": "Loong Balm",
+            "soak": [
+              "Purple-Veined Peach Pit"
+            ],
+            "curio": [
+              "Thunderflame Seal",
+              "Thunderflame Seal",
+              "Thunderflame Seal",
+              "Back Scratcher",
+              "Preservation Orb"
+            ],
+            "spirit": "Gore-Eye Daoist (Spirit)",
+            "spell": [
+              "Spell Binder"
+            ],
+            "keyitem": [
+              "Incense Trail Talisman"
+            ],
+            "consumable": [
+              "Stamina Enhancing Pill",
+              "Mana Enhancing Pill"
+            ]
+          }
+        },
+        {
+          "name": "Attack",
+          "steps": [
+            "After the spellbinding cheese, switch to this gear.",
+            "Keep Life-Saving Strand and Spell Binder.",
+            "Don't get hit."
+          ],
+          "notes": [],
+          "slots": {
+            "weapon": "Qing Mallet",
+            "headgear": "Yaksha Mask of Outrage",
+            "chest": "Embroidered Shirt of Outrage",
+            "arms": "Yaksha Bracers of Outrage",
+            "legs": "Yaksha Greaves of Outrage",
+            "gourd": "Immortal Blessing Gourd",
+            "drink": "Loong Balm",
+            "soak": [
+              "Tiger Relic",
+              "Tiger Relic",
+              "Tiger Relic",
+              "Guanyin's Willow Leaf"
+            ],
+            "curio": [
+              "Tiger Tendon Belt",
+              "Cat Eye Beads",
+              "Cat Eye Beads",
+              "Stone Tiger Tally",
+              "Beast Buddha"
+            ],
+            "vessel": "Weaver's Needle",
+            "spirit": "Snake Sheriff (Spirit)",
+            "spell": [
+              "Life-Saving Strand",
+              "Spell Binder"
+            ]
+          }
+        }
+      ],
+      "alternatives": [
+        {
+          "slot": "spirit",
+          "item": "Earth Rakshasa (Spirit)",
+          "group": "Less dangerous variant",
+          "note": "Passive damage reduction instead of Snake Sheriff"
+        },
+        {
+          "slot": "vessel",
+          "item": "Wind Tamer",
+          "group": "Less dangerous variant",
+          "note": "Passive damage reduction instead of Weaver's Needle"
+        },
+        {
+          "slot": "gourd",
+          "item": "Supreme Gourd",
+          "group": "Less dangerous variant",
+          "note": "With Loong Balm, for real heals"
+        },
+        {
+          "slot": "drink",
+          "item": "Jade Dew",
+          "group": "Less dangerous variant",
+          "note": "If really unsure: your original gourd's drink at max upgrade"
+        },
+        {
+          "slot": "curio",
+          "item": "Cat Eye Beads",
+          "group": "Curio filler",
+          "note": "Fill extra slots with Cat Eye Beads or Beast Buddhas"
+        }
+      ]
     }
   ],
   "customItems": [
