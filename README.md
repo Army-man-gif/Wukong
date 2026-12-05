@@ -30,7 +30,7 @@ See **[DEPLOY.md](DEPLOY.md)**. In short: Settings → Pages → Source = **GitH
 - **Loadouts**: create, rename, duplicate, delete, clear, colour-code, tag and add notes.
 - **Switch**: click a loadout to open it; **Equip** marks the one you're running (★). Keys `1`–`9` open a loadout, `Shift`+`1`–`9` or double-click equips it, `N` makes a new one.
 - **Move**: drag loadouts in the sidebar, use the ▲▼ buttons, or `Alt`+`↑`/`↓`.
-- **Views**: **Editor** (all slots), **Grid** (cards), **List** (table), **Compare** (two loadouts side by side, differences highlighted).
+- **Views**: **Editor** (all slots), **Grid** (cards), **List** (table), **Compare** (any number of loadouts or variants side by side: gear stat totals per phase with the best in green and worst in red, plus the slots that differ).
 - **Images**: wiki art for every item. Hover an item in the picker and click 🖼 to use your own picture, ↺ to go back to the wiki image. **Refresh images** looks up anything missing on the wiki.
 - **Custom items**: “+ Custom item” in the picker adds anything the wiki doesn't list, with an optional image.
 - **Backup**: **Export** downloads everything as JSON; **Import** loads it back (replace or merge).
@@ -48,6 +48,9 @@ Data is saved in your browser's local storage. Uploaded images are shrunk to 256
 | `images/` | Your own item pictures, referenced from loadouts.json |
 | `data/catalog.js` | Item list with wiki image links, generated |
 | `tools/fetch_wiki.py` | Rebuilds the catalog from the wiki: `python tools/fetch_wiki.py` |
+| `data/stats.js` | Item stats (attack, defense, crit, resistances...) for the Compare view, generated |
+| `tools/fetch_stats.py` | Rebuilds the stats from the wiki: `python tools/fetch_stats.py` |
+| `js/compare.js`, `css/compare.css` | The Compare view |
 | `start.bat` | Local launcher for Windows |
 | `.github/workflows/deploy.yml` | GitHub Pages auto-deploy |
 

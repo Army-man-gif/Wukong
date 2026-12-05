@@ -582,29 +582,9 @@
       </tbody></table>`;
   }
 
+  // N-way stat comparison lives in js/compare.js.
   function renderCompare(main) {
-    let [a, b] = state.compare;
-    if (!byId(a)) a = state.selectedId;
-    if (!byId(b) || b === a) b = (state.loadouts.find(l => l.id !== a) || {}).id || null;
-    state.compare = [a, b];
-    const opts = sel => state.loadouts.map(l => `<option value="${l.id}" ${l.id === sel ? "selected" : ""}>${esc(l.name)}</option>`).join("");
-    const A = byId(a), B = byId(b);
-    const cell = ref => ref ? `<span class="cell-item">${thumb(ref, "sm")}${esc(ref.name)}</span>` : '<span class="none">—</span>';
-    let diffs = 0;
-    const rows = SLOT_LIST.map(s => {
-      const ra = A && F(A)[s.key], rb = B && F(B)[s.key];
-      const diff = (ra && ra.name) !== (rb && rb.name);
-      if (diff) diffs++;
-      return `<tr class="${diff ? "diff" : ""}"><td class="slotname">${esc(s.label)}</td><td>${cell(ra)}</td><td>${cell(rb)}</td></tr>`;
-    }).join("");
-    main.innerHTML = `<div class="compare-pick">
-        <select data-cmp="0" aria-label="First loadout">${opts(a)}</select>
-        <button data-act="swap" title="Swap sides">⇄</button>
-        <select data-cmp="1" aria-label="Second loadout">${B ? opts(b) : "<option>Need a second loadout</option>"}</select>
-        <span class="hint">${diffs} slot${diffs === 1 ? "" : "s"} differ</span>
-      </div>
-      <table class="compare"><thead><tr><th>Slot</th><th>${A ? esc(A.name) : ""}</th><th>${B ? esc(B.name) : ""}</th></tr></thead>
-      <tbody>${rows}</tbody></table>`;
+    window.WukongCompare.render(main, { state, SLOT_LIST, esc, thumb, save, rerender: render });
   }
 
   // ---------- main area events ----------
@@ -623,7 +603,7 @@
       if (a === "delete") return deleteLoadout(rowId || l.id);
       if (a === "up" || a === "down") return moveLoadout(rowId, a === "up" ? -1 : 1);
       if (a === "open") return select(rowId, "detail");
-      if (a === "compare") { state.compare = [l.id, null]; state.view = "compare"; save(); return render(); }
+      if (a === "compare") { state.compare = [{ id: l.id }]; state.view = "compare"; save(); return render(); }
       if (a === "swap") { state.compare.reverse(); save(); return render(); }
       if (a === "phase") { state.phaseSel[l.id] = +act.dataset.i; return render(); }
       if (a === "phase-add") {

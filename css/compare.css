@@ -1,0 +1,59 @@
+/* Compare view (js/compare.js) */
+.cmp { display: flex; flex-direction: column; gap: 12px; }
+.cmp-empty { color: var(--muted); padding: 24px; }
+.cmp-bar { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.cmp-bar label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+.cmp-bar select, .cmp-phase { background: var(--bg2, var(--bg)); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; }
+.cmp-check input { accent-color: var(--gold); }
+
+.cmp-scroll { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line); background: var(--panel); }
+.cmp-table { border-collapse: separate; border-spacing: 0; table-layout: fixed; width: max(100%, calc(150px + var(--n, 2) * 250px)); }
+.cmp-table th, .cmp-table td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.cmp-table thead th { background: var(--panel2, var(--panel)); }
+.cmp-corner, .cmp-label { position: sticky; left: 0; background: var(--panel2, var(--panel)); z-index: 2; }
+.cmp-corner, .cmp-label { width: 150px; }
+.cmp-label { color: var(--muted); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .8px; }
+
+.cmp-col { border-top: 3px solid var(--c); }
+.cmp-colhead { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.cmp-name { color: var(--text); font-weight: 600; font-size: 14px; flex: 1; }
+.cmp-base { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--bg); background: var(--gold); border-radius: 4px; padding: 2px 6px; font-weight: 700; }
+.cmp-colhead .icon { background: none; border: 0; color: var(--muted); cursor: pointer; padding: 2px 4px; }
+.cmp-colhead .icon:hover:not(:disabled) { color: var(--red); }
+.cmp-colhead .icon:disabled { opacity: .3; cursor: default; }
+.cmp .link { background: none; border: 0; padding: 0; color: var(--gold); font-size: 11px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.cmp-phase { width: 100%; margin-bottom: 6px; font-size: 12px; }
+.cmp-alts { font-size: 12px; font-weight: 400; color: var(--muted); }
+.cmp-alts summary { cursor: pointer; color: var(--gold); }
+.cmp-alts label { display: flex; gap: 6px; align-items: flex-start; margin: 4px 0; color: var(--text); cursor: pointer; }
+.cmp-alts em { color: var(--muted); font-style: normal; }
+.cmp-alts input { accent-color: var(--gold); margin-top: 2px; }
+.cmp-alts .link { margin-top: 4px; }
+
+.cmp-section th { background: #241f18; color: var(--gold); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+.cmp-section small { color: var(--muted); text-transform: none; letter-spacing: 0; font-weight: 400; margin-left: 8px; }
+
+.cmp-stat { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cmp-num { font-size: 16px; font-weight: 600; color: var(--text); }
+.cmp-stat.best { background: rgba(92,184,92,.14); box-shadow: inset 3px 0 0 #5cb85c; }
+.cmp-stat.best .cmp-num { color: #7fd77f; }
+.cmp-stat.worst { background: rgba(217,83,79,.13); box-shadow: inset 3px 0 0 #d9534f; }
+.cmp-stat.worst .cmp-num { color: #f08a86; }
+.cmp-delta { margin-left: 8px; font-size: 12px; color: var(--muted); }
+.cmp-delta.up { color: #7fd77f; }
+.cmp-delta.down { color: #f08a86; }
+
+.cmp-gear .cell-item { display: flex; align-items: center; gap: 8px; overflow-wrap: anywhere; }
+.cmp-gear small { display: block; color: var(--muted); font-size: 11px; }
+.cmp-gear.none { color: #5d5345; }
+.cmp-gear.swapped { box-shadow: inset 3px 0 0 var(--gold); }
+.cmp-table tr.diff .cmp-label::after { content: " ●"; color: var(--gold); }
+
+.cmp-effects { font-size: 12px; }
+.cmp-effects summary { cursor: pointer; color: var(--gold); }
+.cmp-effects ul { margin: 6px 0 0; padding-left: 16px; color: var(--muted); }
+.cmp-effects li { margin-bottom: 4px; white-space: normal; }
+.cmp-effects b { color: var(--text); font-weight: 600; }
+.cmp-note { color: var(--muted); font-style: italic; }
+.cmp-foot { color: var(--muted); font-size: 12px; margin: 0; max-width: 760px; }
+.cmp-foot code { color: var(--gold); }
