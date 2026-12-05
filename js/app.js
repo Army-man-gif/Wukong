@@ -74,6 +74,7 @@
     state.loadouts = data.loadouts;
     state.customItems = data.customItems;
     state.imageOverrides = data.imageOverrides;
+    state.itemGates = data.itemGates || {};
     state.equippedId = data.equippedId;
     if (!byId(state.selectedId)) state.selectedId = (state.loadouts[0] || {}).id || null;
   }
@@ -104,7 +105,39 @@
 
   // ---------- phases ----------
   // Each loadout has one or more phases (e.g. Setup -> Active), each with its own slots and steps.
-  function newPhase(name, slots = {}) { return { id: uid(), name, slots, steps: [], notes: "" }; }
+  function newPhase(name, slots = {}, na = []) { return { id: uid(), name, slots, na, steps: [], notes: "" }; }
+  // Slot keys marked "not relevant to this build" in a phase (stored as "none" in loadouts.json).
+  const naOf = ph => (ph.na = ph.na || []);
+  const isNa = (ph, key) => !ph.slots[key] && naOf(ph).includes(key);
+  const setNa = (ph, key, on) => { ph.na = naOf(ph).filter(k => k !== key); if (on) { ph.na.push(key); delete ph.slots[key]; } };
+
+  // ---------- gating: when a build / phase / item becomes available ----------
+  const NG_LABELS = ["NG", "NG+1", "NG+2", "NG+3"];
+  const gateParts = g => {
+    if (!g) return [];
+    const out = [];
+    if (g.chapter) out.push(`Ch ${g.chapter}+`);
+    if (g.ng !== undefined && g.ng !== null && g.ng !== "") out.push(NG_LABELS[+g.ng] || `NG+${g.ng}`);
+    if (g.secret) out.push(`🔒 ${g.secret}`);
+    return out;
+  };
+  // Latest chapter / NG cycle any item in the build needs, from itemGates.
+  function itemGateSummary(l) {
+    let chapter = 0, ng = -1;
+    const names = [];
+    for (const ph of l.phases) for (const ref of Object.values(ph.slots)) {
+      const g = ref && (state.itemGates || {})[ref.name];
+      if (!g) continue;
+      if (+g.chapter > chapter) chapter = +g.chapter;
+      if (g.ng !== undefined && g.ng !== null && g.ng !== "" && +g.ng > ng) ng = +g.ng;
+      names.push(ref.name);
+    }
+    return { chapter, ng, names: [...new Set(names)] };
+  }
+  function gateChips(g, cls = "") {
+    const parts = gateParts(g);
+    return parts.length ? `<span class="gates ${cls}">${parts.map(p => `<span class="gate">${esc(p)}</span>`).join("")}</span>` : "";
+  }
   const phaseIndex = l => Math.min(state.phaseSel[l.id] || 0, l.phases.length - 1);
   const phaseOf = l => l.phases[phaseIndex(l)];
   const S = l => phaseOf(l).slots;                       // slots of the phase being edited
@@ -113,7 +146,7 @@
   // Put a picked item where the picker was opened for: a slot, or an alternative.
   function pickInto(l, ref) {
     const alt = pickerSlot.alt;
-    if (!alt) { S(l)[pickerSlot.key] = ref; return; }
+    if (!alt) { setNa(phaseOf(l), pickerSlot.key, false); S(l)[pickerSlot.key] = ref; return; }
     const existing = alt.id && l.alternatives.find(a => a.id === alt.id);
     if (existing) Object.assign(existing, { slot: ref.cat, item: ref.name, cid: ref.cid });
     else l.alternatives.push({ id: uid(), slot: ref.cat, item: ref.name, cid: ref.cid, note: "", group: "" });
@@ -312,12 +345,13 @@
     const items = state.loadouts.filter(l => !q || l.name.toLowerCase().includes(q) || l.tags.some(t => t.toLowerCase().includes(q)));
     list.innerHTML = items.map(l => {
       const n = Object.values(F(l)).filter(Boolean).length;
+      const na = naOf(l.phases[l.phases.length - 1]).length;
       const pos = state.loadouts.indexOf(l);
       return `<li class="loadout-item ${l.id === state.selectedId ? "selected" : ""}" draggable="${q ? "false" : "true"}" data-id="${l.id}" tabindex="0">
         <span class="swatch" style="background:${esc(l.color)}"></span>
         <div class="li-body">
           <div class="li-name">${pos < 9 ? `<span style="color:var(--muted)">${pos + 1}.</span> ` : ""}${esc(l.name)}${l.id === state.equippedId ? '<span class="equipped-badge" title="Equipped">★ equipped</span>' : ""}</div>
-          <div class="li-meta">${n}/${SLOT_LIST.length} slots${l.tags.length ? " · " + esc(l.tags.join(", ")) : ""}</div>
+          <div class="li-meta">${n}/${SLOT_LIST.length - naOf(l.phases[l.phases.length - 1]).length} slots${l.tags.length ? " · " + esc(l.tags.join(", ")) : ""}</div>
         </div>
         <div class="li-btns">
           <button data-act="up" title="Move up" aria-label="Move ${esc(l.name)} up">▲</button>
@@ -416,6 +450,7 @@
             <input class="search tag-input" data-field="tags" value="${esc(l.tags.join(", "))}" placeholder="Tags, comma separated (e.g. tank, cheese, poison)" aria-label="Tags">
             ${tagChips(l.tags)}
           </div>
+          ${gateEditor(l)}
         </div>
         <div class="editor-actions">
           <button class="equipped-btn ${isEq ? "on" : ""}" data-act="equip">${isEq ? "★ Equipped" : "☆ Equip"}</button>
@@ -439,9 +474,11 @@
             <input class="phase-name" data-pfield="name" value="${esc(ph.name)}" maxlength="40" aria-label="Phase name">
             ${prev ? `<span class="hint">Highlighted slots changed since “${esc(prev.name)}”.</span>` : ""}
             <span class="spacer"></span>
+            <button data-act="na-all" title="Mark every slot that isn't filled yet as not relevant to this build">Empty → not relevant</button>
             <button data-act="clear">Clear this phase</button>
             ${multi ? '<button class="danger" data-act="phase-del">Delete phase</button>' : ""}
           </div>
+          ${multi ? phaseGateEditor(ph) : ""}
           <div class="groups">
             ${GROUPS.map(g => `<section class="group"><h3>${esc(g.title)}</h3><div class="slots">
               ${SLOT_LIST.filter(s => s.group === g.title).map(s => slotHtml(l, s, prev)).join("")}
@@ -458,6 +495,38 @@
       ${altSection(l)}
 
       ${textPanel("notes", "Build notes", l.notes ? l.notes.split("\n") : [], "Why it works, boss matchups, variants. One point per line.", false, "wide")}`;
+  }
+
+  // Build gating: chapter, NG cycle and any gauntlet/secret it needs.
+  function chapterOpts(cur) {
+    return `<option value="">Unknown</option>${[1, 2, 3, 4, 5, 6].map(c => `<option value="${c}" ${+cur === c ? "selected" : ""}>Chapter ${c}</option>`).join("")}`;
+  }
+  function ngOpts(cur) {
+    const has = cur !== undefined && cur !== null && cur !== "";
+    return `<option value="">Unknown</option>${NG_LABELS.map((n, i) => `<option value="${i}" ${has && +cur === i ? "selected" : ""}>${n}</option>`).join("")}`;
+  }
+  function gateEditor(l) {
+    const g = l.gating || {};
+    const items = itemGateSummary(l);
+    const hints = [];
+    if (items.chapter && items.chapter > (+g.chapter || 0)) hints.push(`items need Chapter ${items.chapter}+`);
+    if (items.ng >= 0 && items.ng > (g.ng === undefined || g.ng === "" || g.ng === null ? -1 : +g.ng)) hints.push(`items need ${NG_LABELS[items.ng]}`);
+    return `<div class="meta-row gate-row">
+      <span class="gate-label">Available from</span>
+      <select data-gate="chapter" aria-label="Chapter the build becomes available">${chapterOpts(g.chapter)}</select>
+      <select data-gate="ng" aria-label="New Game cycle the build needs">${ngOpts(g.ng)}</select>
+      <input class="search gate-secret" data-gate="secret" value="${esc(g.secret || "")}" placeholder="Needs a gauntlet / secret? (blank if none)" aria-label="Gauntlet or secret required">
+      ${hints.length ? `<span class="hint" title="${esc(items.names.join(", "))}">Heads up: ${esc(hints.join(", "))}</span>` : ""}
+    </div>`;
+  }
+  function phaseGateEditor(ph) {
+    const g = ph.gating || {};
+    return `<div class="meta-row gate-row phase-gate">
+      <span class="gate-label">This phase needs</span>
+      <select data-pgate="chapter" aria-label="Chapter this phase needs">${chapterOpts(g.chapter)}</select>
+      <select data-pgate="ng" aria-label="NG cycle this phase needs">${ngOpts(g.ng)}</select>
+      <input class="search gate-secret" data-pgate="secret" value="${esc(g.secret || "")}" placeholder="Gauntlet / secret for this phase" aria-label="Gauntlet or secret this phase needs">
+    </div>`;
   }
 
   // A read view that turns into a textarea when you click Edit.
@@ -506,15 +575,24 @@
 
   function slotHtml(l, s, prev) {
     const ref = S(l)[s.key];
+    const na = isNa(phaseOf(l), s.key);
     const before = prev && prev.slots[s.key];
-    const changed = prev && (ref && ref.name) !== (before && before.name);
+    const changed = prev && (ref && ref.name) !== (before && before.name) && !(na && !before);
     const badge = !changed ? "" : !ref ? "removed" : before ? "swapped" : "added";
     const link = wikiLink(ref);
-    return `<div class="slot ${ref ? "filled" : ""} ${changed ? "changed" : ""}" data-slot="${s.key}" tabindex="0" role="button" aria-label="${esc(s.label)}: ${esc(ref ? ref.name : "empty")}${badge ? ", " + badge : ""}">
+    const gate = ref && gateParts((state.itemGates || {})[ref.name]);
+    if (na) return `<div class="slot na ${changed ? "changed" : ""}" data-slot="${s.key}" tabindex="0" role="button" aria-label="${esc(s.label)}: not relevant to this build" title="Not relevant to this build. Click to pick an item.">
       <span class="slot-label">${esc(s.label)}</span>
       ${badge ? `<span class="slot-badge ${badge}">${badge}</span>` : ""}
+      <span class="thumb na-mark" aria-hidden="true">—</span>
+      <span class="slot-name">Not relevant</span>
+    </div>`;
+    return `<div class="slot ${ref ? "filled" : "unfilled"} ${changed ? "changed" : ""}" data-slot="${s.key}" tabindex="0" role="button" aria-label="${esc(s.label)}: ${esc(ref ? ref.name : "not filled yet")}${badge ? ", " + badge : ""}">
+      <span class="slot-label">${esc(s.label)}</span>
+      ${badge ? `<span class="slot-badge ${badge}">${badge}</span>` : ""}
+      ${gate && gate.length ? `<span class="slot-gate" title="Available: ${esc(gate.join(", "))}">${esc(gate[0])}</span>` : ""}
       ${thumb(ref)}
-      <span class="slot-name">${ref ? esc(ref.name) : '<span style="color:var(--muted)">Empty</span>'}</span>
+      <span class="slot-name">${ref ? esc(ref.name) : '<span style="color:var(--muted)">Not filled yet</span>'}</span>
       ${changed && before ? `<span class="slot-was" title="Before: ${esc(before.name)}">was ${esc(before.name)}</span>` : ""}
       ${ref ? `<button class="slot-x" data-act="unslot" title="Remove" aria-label="Remove ${esc(ref.name)}">✕</button>` : ""}
       ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener" class="hint" style="font-size:10px" data-act="wiki">wiki ↗</a>` : ""}
@@ -547,9 +625,10 @@
       return `<article class="card" style="--accent:${esc(l.color)}" data-id="${l.id}" tabindex="0">
         <h3><span>${esc(l.name)}</span>${l.id === state.equippedId ? '<span class="equipped-badge">★</span>' : ""}</h3>
         <div class="hero">${thumb(w)}<div><div>${w ? esc(w.name) : '<span style="color:var(--muted)">No staff</span>'}</div>
-          <div class="stats">${n}/${SLOT_LIST.length} slots filled${l.phases.length > 1 ? ` · <span class="phase-pill">${l.phases.map(p => esc(p.name)).join(" → ")}</span>` : ""}</div></div></div>
+          <div class="stats">${n}/${SLOT_LIST.length - na} slots filled${na ? ` · ${na} not relevant` : ""}${l.phases.length > 1 ? ` · <span class="phase-pill">${l.phases.map(p => esc(p.name)).join(" → ")}</span>` : ""}</div></div></div>
         <div class="icons">${loadoutIcons(l)}</div>
         ${l.tags.length ? tagChips(l.tags) : ""}
+        ${gateChips(l.gating)}
         ${l.phases.some(p => p.steps.length) ? `<div class="stats">${l.phases.reduce((n, p) => n + p.steps.length, 0)} steps · ${(l.alternatives || []).length} alternatives</div>` : ""}
       </article>`;
     }).join("")}</div>`;
@@ -609,7 +688,7 @@
       if (a === "phase-add") {
         const cur = phaseOf(l);
         const first = l.phases.length === 1 && cur.name === "Main";
-        const copy = newPhase(first ? "Active" : `Phase ${l.phases.length + 1}`, JSON.parse(JSON.stringify(cur.slots)));
+        const copy = newPhase(first ? "Active" : `Phase ${l.phases.length + 1}`, JSON.parse(JSON.stringify(cur.slots)), [...naOf(cur)]);
         if (first) cur.name = "Setup";
         l.phases.splice(phaseIndex(l) + 1, 0, copy);
         state.phaseSel[l.id] = phaseIndex(l) + 1;
@@ -646,10 +725,16 @@
       }
       if (a === "clear") {
         const ph = phaseOf(l);
-        if (confirm(`Empty every slot in the "${ph.name}" phase of "${l.name}"?`)) { ph.slots = {}; touch(l); save(); render(); }
+        if (confirm(`Empty every slot in the "${ph.name}" phase of "${l.name}"?`)) { ph.slots = {}; ph.na = []; touch(l); save(); render(); }
         return;
       }
-      if (a === "unslot") {
+      if (a === "na-all") {
+          const ph = phaseOf(l);
+          SLOT_LIST.forEach(sl => { if (!ph.slots[sl.key]) setNa(ph, sl.key, true); });
+          touch(l); save(); render();
+          return;
+        }
+        if (a === "unslot") {
         e.stopPropagation();
         const key = act.closest(".slot").dataset.slot;
         delete S(l)[key]; touch(l); save(); render();
@@ -691,7 +776,23 @@
     else l[f] = e.target.value;
     touch(l); save(); renderSidebar();
   });
-  main.addEventListener("change", e => {
+  const setGate = (obj, k, v) => {
+      obj.gating = { ...(obj.gating || {}) };
+      if (v === "" || v === null) delete obj.gating[k];
+      else obj.gating[k] = k === "secret" ? v : +v;
+      if (!Object.keys(obj.gating).length) delete obj.gating;
+    };
+    const onGate = e => {
+      const t = e.target, lo = selected();
+      if (!lo || !(t.dataset.gate || t.dataset.pgate)) return false;
+      if (t.tagName === "SELECT" ? e.type !== "change" : e.type !== "input") return true;
+      setGate(t.dataset.gate ? lo : phaseOf(lo), t.dataset.gate || t.dataset.pgate, t.value.trim());
+      touch(lo); save(); renderSidebar();
+      return true;
+    };
+    main.addEventListener("input", e => { onGate(e); }, true);
+    main.addEventListener("change", e => {
+      if (onGate(e)) return;
     const i = e.target.dataset.cmp;
     if (i !== undefined) { state.compare[+i] = e.target.value; save(); render(); }
     if (e.target.dataset.field === "name" && !e.target.value.trim()) {
@@ -778,7 +879,12 @@
   $("#picker-clear").addEventListener("click", () => {
     const l = selected();
     if (pickerSlot.alt) { picker.close(); return; }
-    delete S(l)[pickerSlot.key]; touch(l); save(); picker.close(); render();
+    delete S(l)[pickerSlot.key]; setNa(phaseOf(l), pickerSlot.key, false); touch(l); save(); picker.close(); render();
+  });
+  $("#picker-na").addEventListener("click", () => {
+    const l = selected();
+    if (pickerSlot.alt) { picker.close(); return; }
+    setNa(phaseOf(l), pickerSlot.key, true); touch(l); save(); picker.close(); render();
   });
   $("#picker-custom").addEventListener("click", () => openCustom(pickerSlot.cat));
 

@@ -270,3 +270,24 @@ table.compare { width: 100%; border-collapse: collapse; background: var(--panel)
   .sidebar { border-right: none; border-bottom: 1px solid var(--line); max-height: 260px; }
   .top-actions { margin-left: 0; }
 }
+
+/* Slot states: filled (solid), not filled yet (dashed, default), not relevant (faded, striped) */
+.slot.unfilled .thumb { opacity: .55; }
+.slot.na {
+  border-style: solid; border-color: #26201a; opacity: .45;
+  background: repeating-linear-gradient(135deg, var(--bg2) 0 8px, #15120e 8px 16px);
+}
+.slot.na:hover { opacity: .8; }
+.slot.na .na-mark { background: transparent; border: 1px dashed #3a3128; color: var(--muted); font-size: 28px; font-weight: 400; }
+.slot.na .slot-name { color: var(--muted); font-style: italic; }
+.slot-gate { position: absolute; top: 2px; left: 2px; font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 6px;
+  background: #3a2a14; color: var(--gold); border: 1px solid #5a4220; }
+
+/* Gating: when a build or phase becomes available */
+.gate-row { margin-top: 6px; gap: 8px; flex-wrap: wrap; align-items: center; }
+.gate-row .gate-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+.gate-row select { background: var(--bg2); color: inherit; border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; }
+.gate-row .gate-secret { min-width: 260px; flex: 1; }
+.phase-gate { margin: 0 0 10px; }
+.gates { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.gate { font-size: 11px; padding: 1px 7px; border-radius: 10px; background: #2a2116; border: 1px solid #5a4220; color: var(--gold); }

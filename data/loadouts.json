@@ -44,9 +44,13 @@
             "chest": "Red Silk Robe of Opulence",
             "arms": "Armguard of Opulence",
             "legs": "Lotus Silk Cloudtreaders",
+            "gourd": "none",
             "drink": "Loong Balm",
             "soak": [
-              "Purple-Veined Peach Pit"
+              "Purple-Veined Peach Pit",
+              "none",
+              "none",
+              "none"
             ],
             "curio": [
               "Thunderflame Seal",
@@ -55,17 +59,29 @@
               "Back Scratcher",
               "Preservation Orb"
             ],
+            "vessel": "none",
             "spirit": "Gore-Eye Daoist (Spirit)",
+            "transformation": "none",
             "spell": [
-              "Spell Binder"
+              "Spell Binder",
+              "none",
+              "none",
+              "none"
             ],
+            "relic": "none",
             "keyitem": [
-              "Incense Trail Talisman"
+              "Incense Trail Talisman",
+              "none"
             ],
             "consumable": [
               "Stamina Enhancing Pill",
-              "Mana Enhancing Pill"
+              "Mana Enhancing Pill",
+              "none",
+              "none"
             ]
+          },
+          "gating": {
+            "secret": "Gauntlets done for Qing Mallet (Spikeshaft Staff until then)"
           }
         },
         {
@@ -82,9 +98,13 @@
             "chest": "Bull King's Shan Wen Armor",
             "arms": "Bull King's Bracers",
             "legs": "Bull King's Greaves",
+            "gourd": "none",
             "drink": "Loong Balm",
             "soak": [
-              "Purple-Veined Peach Pit"
+              "Purple-Veined Peach Pit",
+              "none",
+              "none",
+              "none"
             ],
             "curio": [
               "Thunderflame Seal",
@@ -95,9 +115,16 @@
             ],
             "vessel": "Wind Tamer",
             "spirit": "Earth Rakshasa (Spirit)",
+            "transformation": "none",
             "spell": [
-              "Spell Binder"
-            ]
+              "Spell Binder",
+              "none",
+              "none",
+              "none"
+            ],
+            "relic": "none",
+            "keyitem": "none",
+            "consumable": "none"
           }
         }
       ],
@@ -174,9 +201,13 @@
         "chest": "Bull King's Shan Wen Armor",
         "arms": "Bull King's Bracers",
         "legs": "Bull King's Greaves",
+        "gourd": "none",
         "drink": "Loong Balm",
         "soak": [
-          "Purple-Veined Peach Pit"
+          "Purple-Veined Peach Pit",
+          "none",
+          "none",
+          "none"
         ],
         "curio": [
           "Gold Spikeplate",
@@ -185,10 +216,18 @@
           "White Seashell Waist Chain",
           "White Seashell Waist Chain"
         ],
+        "vessel": "none",
         "spirit": "Wandering Wight (Spirit)",
+        "transformation": "none",
         "spell": [
-          "Spell Binder"
-        ]
+          "Spell Binder",
+          "none",
+          "none",
+          "none"
+        ],
+        "relic": "none",
+        "keyitem": "none",
+        "consumable": "none"
       },
       "alternatives": []
     },
@@ -230,10 +269,13 @@
             "chest": "Red Silk Robe of Opulence",
             "arms": "Armguard of Opulence",
             "legs": "Lotus Silk Cloudtreaders",
+            "gourd": "none",
             "drink": "Loong Balm",
             "soak": [
               "Deathstinger",
-              "Tiger Relic"
+              "Tiger Relic",
+              "none",
+              "none"
             ],
             "curio": [
               "Back Scratcher",
@@ -242,16 +284,25 @@
               "Thunderflame Seal",
               "Preservation Orb"
             ],
+            "vessel": "none",
             "spirit": "Gore-Eye Daoist (Spirit)",
+            "transformation": "none",
             "spell": [
-              "Spell Binder"
+              "Spell Binder",
+              "none",
+              "none",
+              "none"
             ],
+            "relic": "none",
             "keyitem": [
-              "Incense Trail Talisman"
+              "Incense Trail Talisman",
+              "none"
             ],
             "consumable": [
               "Stamina Enhancing Pill",
-              "Mana Enhancing Pill"
+              "Mana Enhancing Pill",
+              "none",
+              "none"
             ]
           }
         },
@@ -268,10 +319,13 @@
             "chest": "Centipede Qiang-Jin Armor",
             "arms": "Venomous Armguard",
             "legs": "Centipede Gaiters of Transcendence",
+            "gourd": "none",
             "drink": "Loong Balm",
             "soak": [
               "Deathstinger",
-              "Tiger Relic"
+              "Tiger Relic",
+              "none",
+              "none"
             ],
             "curio": [
               "Back Scratcher",
@@ -280,10 +334,18 @@
               "Back Scratcher",
               "Thunderflame Seal"
             ],
+            "vessel": "none",
             "spirit": "Elder Amourworm (Spirit)",
+            "transformation": "none",
             "spell": [
-              "Spell Binder"
-            ]
+              "Spell Binder",
+              "none",
+              "none",
+              "none"
+            ],
+            "relic": "none",
+            "keyitem": "none",
+            "consumable": "none"
           }
         }
       ],
@@ -333,16 +395,27 @@
           ],
           "notes": [],
           "slots": {
+            "weapon": "none",
             "headgear": "Pilgrim's Headband",
             "chest": "Pilgrim's Garb",
             "arms": "Pilgrim's Wristwraps",
             "legs": "Pilgrim's Legwraps",
+            "gourd": "none",
             "drink": "Bluebridge Romance",
             "soak": [
               "Deathstinger",
-              "Double-Combed Rooster Blood"
+              "Double-Combed Rooster Blood",
+              "none",
+              "none"
             ],
-            "spirit": "Centipede Guai (Spirit)"
+            "curio": "none",
+            "vessel": "none",
+            "spirit": "Centipede Guai (Spirit)",
+            "transformation": "none",
+            "spell": "none",
+            "relic": "none",
+            "keyitem": "none",
+            "consumable": "none"
           }
         }
       ],
@@ -379,27 +452,45 @@
           ],
           "notes": [],
           "slots": {
+            "weapon": "none",
             "headgear": "Golden Mask of Fury",
             "chest": "Golden Embroidered Shirt",
             "arms": "Golden Armguard",
             "legs": "Golden Greaves",
+            "gourd": "none",
             "drink": "Sunset of the Nine Skies",
             "soak": [
               "Frost-Enduring Chrysanth",
-              "Purple-Veined Peach Pit"
+              "Purple-Veined Peach Pit",
+              "none",
+              "none"
             ],
             "curio": [
               "Cat Eye Beads",
-              "Beast Buddha"
+              "Beast Buddha",
+              "none",
+              "none",
+              "none"
             ],
             "vessel": "Plantain Fan",
             "spirit": "Apramana Bat (Spirit)",
+            "transformation": "none",
             "spell": [
-              "Immobilize"
+              "Immobilize",
+              "none",
+              "none",
+              "none"
             ],
             "relic": [
-              "Envious Tongue"
-            ]
+              "Envious Tongue",
+              "none",
+              "none",
+              "none",
+              "none",
+              "none"
+            ],
+            "keyitem": "none",
+            "consumable": "none"
           }
         }
       ],
@@ -464,7 +555,10 @@
           "group": "Bane-resistant enemies",
           "note": "Not for pure bane immunity (Stone Monkey)"
         }
-      ]
+      ],
+      "gating": {
+        "chapter": 5
+      }
     },
     {
       "id": "stunlock-fanged-cyan",
@@ -503,27 +597,47 @@
             "chest": "Golden Embroidered Shirt",
             "arms": "Golden Armguard",
             "legs": "Golden Greaves",
+            "gourd": "none",
             "drink": "Sunset of the Nine Skies",
             "soak": [
               "Frost-Enduring Chrysanth",
-              "Purple-Veined Peach Pit"
+              "Purple-Veined Peach Pit",
+              "none",
+              "none"
             ],
             "curio": [
               "Cat Eye Beads",
-              "Beast Buddha"
+              "Beast Buddha",
+              "none",
+              "none",
+              "none"
             ],
             "vessel": "Plantain Fan",
             "spirit": "Apramana Bat (Spirit)",
+            "transformation": "none",
             "spell": [
-              "Immobilize"
+              "Immobilize",
+              "none",
+              "none",
+              "none"
             ],
             "relic": [
-              "Envious Tongue"
-            ]
+              "Envious Tongue",
+              "none",
+              "none",
+              "none",
+              "none",
+              "none"
+            ],
+            "keyitem": "none",
+            "consumable": "none"
           }
         }
       ],
-      "alternatives": []
+      "alternatives": [],
+      "gating": {
+        "chapter": 5
+      }
     },
     {
       "id": "stunlock-jingubang",
@@ -561,27 +675,47 @@
             "chest": "Golden Embroidered Shirt",
             "arms": "Golden Armguard",
             "legs": "Golden Greaves",
+            "gourd": "none",
             "drink": "Sunset of the Nine Skies",
             "soak": [
               "Frost-Enduring Chrysanth",
-              "Purple-Veined Peach Pit"
+              "Purple-Veined Peach Pit",
+              "none",
+              "none"
             ],
             "curio": [
               "Cat Eye Beads",
-              "Beast Buddha"
+              "Beast Buddha",
+              "none",
+              "none",
+              "none"
             ],
             "vessel": "Plantain Fan",
             "spirit": "Apramana Bat (Spirit)",
+            "transformation": "none",
             "spell": [
-              "Immobilize"
+              "Immobilize",
+              "none",
+              "none",
+              "none"
             ],
             "relic": [
-              "Envious Tongue"
-            ]
+              "Envious Tongue",
+              "none",
+              "none",
+              "none",
+              "none",
+              "none"
+            ],
+            "keyitem": "none",
+            "consumable": "none"
           }
         }
       ],
-      "alternatives": []
+      "alternatives": [],
+      "gating": {
+        "chapter": 5
+      }
     },
     {
       "id": "stunlock-fuban",
@@ -619,27 +753,47 @@
             "chest": "Golden Embroidered Shirt",
             "arms": "Golden Armguard",
             "legs": "Golden Greaves",
+            "gourd": "none",
             "drink": "Sunset of the Nine Skies",
             "soak": [
               "Frost-Enduring Chrysanth",
-              "Purple-Veined Peach Pit"
+              "Purple-Veined Peach Pit",
+              "none",
+              "none"
             ],
             "curio": [
               "Cat Eye Beads",
-              "Beast Buddha"
+              "Beast Buddha",
+              "none",
+              "none",
+              "none"
             ],
             "vessel": "Plantain Fan",
             "spirit": "Apramana Bat (Spirit)",
+            "transformation": "none",
             "spell": [
-              "Immobilize"
+              "Immobilize",
+              "none",
+              "none",
+              "none"
             ],
             "relic": [
-              "Envious Tongue"
-            ]
+              "Envious Tongue",
+              "none",
+              "none",
+              "none",
+              "none",
+              "none"
+            ],
+            "keyitem": "none",
+            "consumable": "none"
           }
         }
       ],
-      "alternatives": []
+      "alternatives": [],
+      "gating": {
+        "chapter": 5
+      }
     },
     {
       "id": "stunlock-crow-diviner",
@@ -674,31 +828,52 @@
           ],
           "notes": [],
           "slots": {
+            "weapon": "none",
             "headgear": "Golden Mask of Fury",
             "chest": "Golden Embroidered Shirt",
             "arms": "Golden Armguard",
             "legs": "Golden Greaves",
+            "gourd": "none",
             "drink": "Sunset of the Nine Skies",
             "soak": [
               "Frost-Enduring Chrysanth",
-              "Purple-Veined Peach Pit"
+              "Purple-Veined Peach Pit",
+              "none",
+              "none"
             ],
             "curio": [
               "Cat Eye Beads",
-              "Beast Buddha"
+              "Beast Buddha",
+              "none",
+              "none",
+              "none"
             ],
             "vessel": "Plantain Fan",
             "spirit": "Crow Diviner (Spirit)",
+            "transformation": "none",
             "spell": [
-              "Immobilize"
+              "Immobilize",
+              "none",
+              "none",
+              "none"
             ],
             "relic": [
-              "Envious Tongue"
-            ]
+              "Envious Tongue",
+              "none",
+              "none",
+              "none",
+              "none",
+              "none"
+            ],
+            "keyitem": "none",
+            "consumable": "none"
           }
         }
       ],
-      "alternatives": []
+      "alternatives": [],
+      "gating": {
+        "chapter": 5
+      }
     },
     {
       "id": "stunlock-red-haired-yaksha",
@@ -731,31 +906,52 @@
           ],
           "notes": [],
           "slots": {
+            "weapon": "none",
             "headgear": "Golden Mask of Fury",
             "chest": "Golden Embroidered Shirt",
             "arms": "Golden Armguard",
             "legs": "Golden Greaves",
+            "gourd": "none",
             "drink": "Sunset of the Nine Skies",
             "soak": [
               "Frost-Enduring Chrysanth",
-              "Purple-Veined Peach Pit"
+              "Purple-Veined Peach Pit",
+              "none",
+              "none"
             ],
             "curio": [
               "Cat Eye Beads",
-              "Beast Buddha"
+              "Beast Buddha",
+              "none",
+              "none",
+              "none"
             ],
             "vessel": "Plantain Fan",
             "spirit": "Red-Haired Yaksha (Spirit)",
+            "transformation": "none",
             "spell": [
-              "Immobilize"
+              "Immobilize",
+              "none",
+              "none",
+              "none"
             ],
             "relic": [
-              "Envious Tongue"
-            ]
+              "Envious Tongue",
+              "none",
+              "none",
+              "none",
+              "none",
+              "none"
+            ],
+            "keyitem": "none",
+            "consumable": "none"
           }
         }
       ],
-      "alternatives": []
+      "alternatives": [],
+      "gating": {
+        "chapter": 5
+      }
     },
     {
       "id": "glass-cannon",
@@ -796,9 +992,13 @@
             "chest": "Red Silk Robe of Opulence",
             "arms": "Armguard of Opulence",
             "legs": "Lotus Silk Cloudtreaders",
+            "gourd": "none",
             "drink": "Loong Balm",
             "soak": [
-              "Purple-Veined Peach Pit"
+              "Purple-Veined Peach Pit",
+              "none",
+              "none",
+              "none"
             ],
             "curio": [
               "Thunderflame Seal",
@@ -807,16 +1007,25 @@
               "Back Scratcher",
               "Preservation Orb"
             ],
+            "vessel": "none",
             "spirit": "Gore-Eye Daoist (Spirit)",
+            "transformation": "none",
             "spell": [
-              "Spell Binder"
+              "Spell Binder",
+              "none",
+              "none",
+              "none"
             ],
+            "relic": "none",
             "keyitem": [
-              "Incense Trail Talisman"
+              "Incense Trail Talisman",
+              "none"
             ],
             "consumable": [
               "Stamina Enhancing Pill",
-              "Mana Enhancing Pill"
+              "Mana Enhancing Pill",
+              "none",
+              "none"
             ]
           }
         },
@@ -851,10 +1060,16 @@
             ],
             "vessel": "Weaver's Needle",
             "spirit": "Snake Sheriff (Spirit)",
+            "transformation": "none",
             "spell": [
               "Life-Saving Strand",
-              "Spell Binder"
-            ]
+              "Spell Binder",
+              "none",
+              "none"
+            ],
+            "relic": "none",
+            "keyitem": "none",
+            "consumable": "none"
           }
         }
       ],
@@ -909,5 +1124,18 @@
       "img": ""
     }
   ],
-  "imageOverrides": {}
+  "imageOverrides": {},
+  "itemGates": {
+    "Envious Tongue": {
+      "chapter": 5,
+      "note": "Reward for beating Chapter 4"
+    },
+    "Incense Trail Talisman": {
+      "chapter": 1,
+      "note": "Given by the Keeper of Black Wind Mountain"
+    },
+    "Qing Mallet": {
+      "secret": "Finish the gauntlets"
+    }
+  }
 }

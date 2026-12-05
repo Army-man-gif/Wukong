@@ -121,3 +121,27 @@ Item names must match the wiki names in `data/catalog.js` to get the wiki image.
 - a web address (`https://…`)
 - a file in the repo, such as `images/my-pic.png` (put it in the `images/` folder; it's published to Pages too)
 - a `data:` URL (what the app stores when you upload a picture in the app)
+
+## Not relevant vs not filled yet
+
+- Leave a slot out (or `null`) when it just hasn't been filled in yet. It shows as a dashed "Not filled yet" slot.
+- Set it to `"none"` when it doesn't matter for the build. It shows as a faded "—  Not relevant" slot.
+  `"relic": "none"` marks every relic slot; inside a list, `["Cat Eye Beads", "none", "none"]` marks single slots.
+
+## Gating: when a build becomes available
+
+Optional on a loadout and on any phase:
+
+```json
+"gating": { "chapter": 5, "ng": 1, "secret": "Finish the gauntlets" }
+```
+
+- `chapter`: 1 to 6, the earliest chapter the build works in. Leave it out if unknown.
+- `ng`: New Game cycle, 0 = first playthrough (NG), 1 = NG+1, up to 3. Leave it out if unknown.
+- `secret`: a gauntlet, secret area or quest it needs, as plain text.
+
+Item gates live once at the top level, keyed by item name, and show as a small badge on the slot:
+
+```json
+"itemGates": { "Envious Tongue": { "chapter": 5, "note": "Reward for beating Chapter 4" } }
+```

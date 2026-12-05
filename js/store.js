@@ -35,6 +35,8 @@ window.WukongStore = (() => {
   let statusHandler = () => {};
   let pollTimer = null;
 
+  const NONE = "none";
+  const isNone = v => typeof v === "string" && ["none", "-", "—", "n/a"].includes(v.trim().toLowerCase());
   const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
   const sig = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return `${s.length}:${h}`; };
 
@@ -52,18 +54,22 @@ window.WukongStore = (() => {
     const findCustom = (cat, name) => customItems.find(c => c.cat === cat && c.name === name);
     const warnings = [];
 
-    const parseSlots = (fileSlots, label) => {
+    // A slot set to "none" means "not relevant to this build" (shown as a faded "—"),
+    // which is different from a slot that's simply missing (not filled in yet).
+    // "relic": "none" marks every relic slot as not relevant.
+    const parseSlots = (fileSlots, label, na) => {
       const slots = {};
       for (const [key, val] of Object.entries(fileSlots || {})) {
         // Older saves keyed slots by position ("curio.0": {name}); accept those too.
         const [cat, pos] = key.includes(".") ? key.split(".") : [key, null];
         const count = slotCounts[cat];
         if (!count) { warnings.push(`${label}: unknown slot type "${cat}"`); continue; }
-        const names = pos !== null ? [] : Array.isArray(val) ? val : [val];
+        const names = pos !== null ? [] : Array.isArray(val) ? val : isNone(val) ? Array(count).fill(NONE) : [val];
         if (pos !== null) names[+pos] = val;
         if (names.length > count) warnings.push(`${label}: ${cat} lists ${names.length} items but has ${count} slot(s)`);
         names.slice(0, count).forEach((name, idx) => {
           if (!name) return;
+          if (isNone(name)) { if (na) na.push(`${cat}.${idx}`); return; }
           const n = typeof name === "object" ? name.name : String(name);
           const c = findCustom(cat, n);
           slots[`${cat}.${idx}`] = c ? { cat, name: n, cid: c.id } : { cat, name: n };
@@ -80,9 +86,10 @@ window.WukongStore = (() => {
       const phases = Array.isArray(filePhases) && filePhases.length
         ? filePhases.map((p, j) => {
           const { name, slots, steps, notes, ...prest } = p || {};
-          return { ...prest, id: uid(), name: name || `Phase ${j + 1}`, slots: parseSlots(slots, `${label} › ${name || j + 1}`), steps: lines(steps), notes: text(notes) };
+          const na = [];
+          return { ...prest, id: uid(), name: name || `Phase ${j + 1}`, slots: parseSlots(slots, `${label} › ${name || j + 1}`, na), na, steps: lines(steps), notes: text(notes) };
         })
-        : [{ id: uid(), name: "Main", slots: parseSlots(fileSlots, label), steps: [], notes: "" }];
+        : (() => { const na = []; return [{ id: uid(), name: "Main", slots: parseSlots(fileSlots, label, na), na, steps: [], notes: "" }]; })();
       const alternatives = (Array.isArray(fileAlts) ? fileAlts : []).filter(a => a && a.item).map(a => {
         const slot = a.slot || "weapon";
         if (!slotCounts[slot]) warnings.push(`${label}: alternative "${a.item}" has unknown slot type "${slot}"`);
@@ -106,6 +113,7 @@ window.WukongStore = (() => {
         loadouts,
         customItems,
         imageOverrides: d.imageOverrides && typeof d.imageOverrides === "object" ? d.imageOverrides : {},
+        itemGates: d.itemGates && typeof d.itemGates === "object" ? d.itemGates : {},
         equippedId: eq ? eq.id : null,
       },
       warnings,
@@ -119,13 +127,15 @@ window.WukongStore = (() => {
       equipped: eq ? eq.id : null,
       loadouts: state.loadouts.map(l => {
         const { slots: _old, phases, alternatives, notes, ...rest } = l;
-        const slotsOut = slots => {
+        const slotsOut = (slots, na) => {
           const out = {};
+          const skip = new Set(na || []);
           for (const [cat, count] of Object.entries(slotCounts)) {
-            const names = Array.from({ length: count }, (_, i) => ((slots || {})[`${cat}.${i}`] || {}).name || null);
+            const names = Array.from({ length: count }, (_, i) =>
+              ((slots || {})[`${cat}.${i}`] || {}).name || (skip.has(`${cat}.${i}`) ? NONE : null));
             while (names.length && names[names.length - 1] === null) names.pop();
             if (!names.length) continue;
-            out[cat] = count === 1 ? names[0] : names;
+            out[cat] = count === 1 || (names.length === count && names.every(isNone)) ? names[0] : names;
           }
           return out;
         };
@@ -134,9 +144,9 @@ window.WukongStore = (() => {
         out.notes = notes ? notes.split("\n").filter(x => x.trim()) : [];
         const ph = phases || [];
         const simple = ph.length === 1 && ph[0].name === "Main" && !ph[0].steps.length && !ph[0].notes;
-        if (simple) out.slots = slotsOut(ph[0].slots);
-        else out.phases = ph.map(({ id, name, slots, steps, notes: pn, ...prest }) => ({
-          name, ...prest, steps: steps || [], notes: pn ? pn.split("\n").filter(x => x.trim()) : [], slots: slotsOut(slots),
+        if (simple) out.slots = slotsOut(ph[0].slots, ph[0].na);
+        else out.phases = ph.map(({ id, name, slots, na, steps, notes: pn, ...prest }) => ({
+          name, ...prest, steps: steps || [], notes: pn ? pn.split("\n").filter(x => x.trim()) : [], slots: slotsOut(slots, na),
         }));
         out.alternatives = (alternatives || []).map(({ id, cid, slot, item, note, group, ...arest }) => {
           const a = { slot, item, ...arest };
@@ -148,6 +158,8 @@ window.WukongStore = (() => {
       }),
       customItems: (state.customItems || []).map(({ id, name, cat, img, ...rest }) => ({ name, cat, img: img || "", ...rest })),
       imageOverrides: state.imageOverrides || {},
+      // When an item becomes available: { "Envious Tongue": { "chapter": 5, "ng": 0, "secret": "", "note": "" } }
+      itemGates: state.itemGates || {},
     };
   }
 
