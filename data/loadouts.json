@@ -15,7 +15,9 @@
       ],
       "notes": [
         "Defensive build that turns into a huge Spell Binder hit through the Preservation Orb glitch.",
-        "Bull King set is for max attack. After maxing every relic across 2 New Game+ runs, the Old Heaven set is the armour upgrade, but Bull King may still win because of its tenacity and focus generation on hit.",
+        "Bull King set is for max attack. After maxing every relic across 2 New Game+ runs, the Old Heaven set becomes an option, but Bull King may still win because of its tenacity and focus generation on hit.",
+        "Old Heaven set (the wiki calls it Old Monkey King's Armor Set): same piece names as the Great Sage set but Common rarity, from a chest near the Verdant Path Shrine in Chapter 6. Its 4-piece bonus raises Defense for every Great Sage's Talent (relic node) you've awakened.",
+        "Incense Trail Talisman is a key item: the Keeper of Black Wind Mountain gives it to you in Chapter 1, and it teleports you back to the last shrine you touched. Using it is what triggers the Preservation Orb glitch.",
         "Against Great Sage's Broken Shell phase 2 he takes your relics, so the Old Heaven set's advantage is moot there: stay on Bull King.",
         "Earth Rakshasa and Wind Tamer are both passive damage reduction. Weaver's Needle works for crit chance instead, but you can't use the spirit or vessel while spellbinding anyway.",
         "Spells are optional: with or without, up to you."
@@ -55,8 +57,10 @@
             "spell": [
               "Spell Binder"
             ],
+            "keyitem": [
+              "Incense Trail Talisman"
+            ],
             "consumable": [
-              "Incense Trail Talisman",
               "Stamina Enhancing Pill",
               "Mana Enhancing Pill"
             ]
@@ -103,10 +107,28 @@
           "note": "Instead of Qing Mallet in the setup"
         },
         {
-          "group": "Armour upgrade",
+          "group": "Old Heaven set (after maxing all relics across 2 NG+)",
+          "slot": "headgear",
+          "item": "Golden Feng-Tail Crown (Original)",
+          "note": "Defense scales with relics; Bull King may still be better (tenacity, focus on hit). Useless vs Broken Shell phase 2"
+        },
+        {
+          "group": "Old Heaven set (after maxing all relics across 2 NG+)",
           "slot": "chest",
-          "item": "Old Heaven Set",
-          "note": "After maxing all relics across 2 NG+; Bull King may still be better (tenacity, focus on hit)"
+          "item": "Gold Suozi Armor (Original)",
+          "note": "Defense scales with relics; Bull King may still be better (tenacity, focus on hit). Useless vs Broken Shell phase 2"
+        },
+        {
+          "group": "Old Heaven set (after maxing all relics across 2 NG+)",
+          "slot": "arms",
+          "item": "Dian-Cui Loong-Soaring Bracers (Original)",
+          "note": "Defense scales with relics; Bull King may still be better (tenacity, focus on hit). Useless vs Broken Shell phase 2"
+        },
+        {
+          "group": "Old Heaven set (after maxing all relics across 2 NG+)",
+          "slot": "legs",
+          "item": "Lotus Silk Cloudtreaders (Original)",
+          "note": "Defense scales with relics; Bull King may still be better (tenacity, focus on hit). Useless vs Broken Shell phase 2"
         },
         {
           "group": "Crit instead of damage reduction",
@@ -218,8 +240,10 @@
             "spell": [
               "Spell Binder"
             ],
+            "keyitem": [
+              "Incense Trail Talisman"
+            ],
             "consumable": [
-              "Incense Trail Talisman",
               "Stamina Enhancing Pill",
               "Mana Enhancing Pill"
             ]
@@ -327,8 +351,8 @@
       ],
       "notes": [
         "Pick any staff: each one makes a slightly different build (see Alternatives, or the Stunlock variants).",
-        "Full golden set. Doesn't need to be mythical, but looks good.",
-        "Soaks barely matter: the soak-based relic that gives 5% more healing per soak slot carries the weaker healing.",
+        "Full Golden Armor Set (Golden Mask of Fury, Golden Embroidered Shirt, Golden Armguard, Golden Greaves). Not the Great Sage set. Doesn't need to be mythical, but looks good.",
+        "Soaks barely matter: Envious Tongue's Tongue of a Connoisseur node (5% more healing per soak slot) carries the weaker healing. You get Envious Tongue after beating Chapter 4.",
         "Cat Eye Beads and Beast Buddha for crit chance.",
         "Apramana Bat is the most optimal spirit: it's a hard freeze every time.",
         "Great Sage's Broken Shell, and Erlang after 2+ successful stuns, build up resistance: switch to Immobilize and cycle that until the immunity wears off, then go back to the stunlock.",
@@ -345,10 +369,13 @@
           ],
           "notes": [],
           "slots": {
-            "headgear": "Golden Feng-Tail Crown",
-            "chest": "Gold Suozi Armor",
-            "arms": "Dian-Cui Loong-Soaring Bracers",
-            "legs": "Lotus Silk Cloudtreaders",
+            "headgear": "Golden Mask of Fury",
+            "chest": "Golden Embroidered Shirt",
+            "arms": "Golden Armguard",
+            "legs": "Golden Greaves",
+            "relic": [
+              "Envious Tongue"
+            ],
             "drink": "Sunset of the Nine Skies",
             "soak": [
               "Frost-Enduring Chrysanth",
@@ -441,8 +468,8 @@
       ],
       "notes": [
         "Fanged Cyan Staff inflicts banes, and this build does a lot of 4-focus attacks.",
-        "Full golden set. Doesn't need to be mythical, but looks good.",
-        "Soaks barely matter: the soak-based relic that gives 5% more healing per soak slot carries the weaker healing.",
+        "Full Golden Armor Set (Golden Mask of Fury, Golden Embroidered Shirt, Golden Armguard, Golden Greaves). Not the Great Sage set. Doesn't need to be mythical, but looks good.",
+        "Soaks barely matter: Envious Tongue's Tongue of a Connoisseur node (5% more healing per soak slot) carries the weaker healing. You get Envious Tongue after beating Chapter 4.",
         "Cat Eye Beads and Beast Buddha for crit chance.",
         "Apramana Bat is the most optimal spirit: it's a hard freeze every time.",
         "Great Sage's Broken Shell, and Erlang after 2+ successful stuns, build up resistance: switch to Immobilize and cycle that until the immunity wears off, then go back to the stunlock.",
@@ -459,10 +486,13 @@
           ],
           "notes": [],
           "slots": {
-            "headgear": "Golden Feng-Tail Crown",
-            "chest": "Gold Suozi Armor",
-            "arms": "Dian-Cui Loong-Soaring Bracers",
-            "legs": "Lotus Silk Cloudtreaders",
+            "headgear": "Golden Mask of Fury",
+            "chest": "Golden Embroidered Shirt",
+            "arms": "Golden Armguard",
+            "legs": "Golden Greaves",
+            "relic": [
+              "Envious Tongue"
+            ],
             "drink": "Sunset of the Nine Skies",
             "soak": [
               "Frost-Enduring Chrysanth",
@@ -494,8 +524,8 @@
       ],
       "notes": [
         "Jingubang gives you more downtime before the 4-focus without losing value.",
-        "Full golden set. Doesn't need to be mythical, but looks good.",
-        "Soaks barely matter: the soak-based relic that gives 5% more healing per soak slot carries the weaker healing.",
+        "Full Golden Armor Set (Golden Mask of Fury, Golden Embroidered Shirt, Golden Armguard, Golden Greaves). Not the Great Sage set. Doesn't need to be mythical, but looks good.",
+        "Soaks barely matter: Envious Tongue's Tongue of a Connoisseur node (5% more healing per soak slot) carries the weaker healing. You get Envious Tongue after beating Chapter 4.",
         "Cat Eye Beads and Beast Buddha for crit chance.",
         "Apramana Bat is the most optimal spirit: it's a hard freeze every time.",
         "Great Sage's Broken Shell, and Erlang after 2+ successful stuns, build up resistance: switch to Immobilize and cycle that until the immunity wears off, then go back to the stunlock.",
@@ -512,10 +542,13 @@
           ],
           "notes": [],
           "slots": {
-            "headgear": "Golden Feng-Tail Crown",
-            "chest": "Gold Suozi Armor",
-            "arms": "Dian-Cui Loong-Soaring Bracers",
-            "legs": "Lotus Silk Cloudtreaders",
+            "headgear": "Golden Mask of Fury",
+            "chest": "Golden Embroidered Shirt",
+            "arms": "Golden Armguard",
+            "legs": "Golden Greaves",
+            "relic": [
+              "Envious Tongue"
+            ],
             "drink": "Sunset of the Nine Skies",
             "soak": [
               "Frost-Enduring Chrysanth",
@@ -547,8 +580,8 @@
       ],
       "notes": [
         "Adept Spine-Shooting Fuban Staff is almost definitely a crit.",
-        "Full golden set. Doesn't need to be mythical, but looks good.",
-        "Soaks barely matter: the soak-based relic that gives 5% more healing per soak slot carries the weaker healing.",
+        "Full Golden Armor Set (Golden Mask of Fury, Golden Embroidered Shirt, Golden Armguard, Golden Greaves). Not the Great Sage set. Doesn't need to be mythical, but looks good.",
+        "Soaks barely matter: Envious Tongue's Tongue of a Connoisseur node (5% more healing per soak slot) carries the weaker healing. You get Envious Tongue after beating Chapter 4.",
         "Cat Eye Beads and Beast Buddha for crit chance.",
         "Apramana Bat is the most optimal spirit: it's a hard freeze every time.",
         "Great Sage's Broken Shell, and Erlang after 2+ successful stuns, build up resistance: switch to Immobilize and cycle that until the immunity wears off, then go back to the stunlock.",
@@ -565,10 +598,13 @@
           ],
           "notes": [],
           "slots": {
-            "headgear": "Golden Feng-Tail Crown",
-            "chest": "Gold Suozi Armor",
-            "arms": "Dian-Cui Loong-Soaring Bracers",
-            "legs": "Lotus Silk Cloudtreaders",
+            "headgear": "Golden Mask of Fury",
+            "chest": "Golden Embroidered Shirt",
+            "arms": "Golden Armguard",
+            "legs": "Golden Greaves",
+            "relic": [
+              "Envious Tongue"
+            ],
             "drink": "Sunset of the Nine Skies",
             "soak": [
               "Frost-Enduring Chrysanth",
@@ -602,8 +638,8 @@
       "notes": [
         "Crow Diviner costs less qi and freezes an area. It's less immediate than Apramana Bat, but the AoE arguably makes it better.",
         "Needs a bit more skill.",
-        "Full golden set. Doesn't need to be mythical, but looks good.",
-        "Soaks barely matter: the soak-based relic that gives 5% more healing per soak slot carries the weaker healing.",
+        "Full Golden Armor Set (Golden Mask of Fury, Golden Embroidered Shirt, Golden Armguard, Golden Greaves). Not the Great Sage set. Doesn't need to be mythical, but looks good.",
+        "Soaks barely matter: Envious Tongue's Tongue of a Connoisseur node (5% more healing per soak slot) carries the weaker healing. You get Envious Tongue after beating Chapter 4.",
         "Cat Eye Beads and Beast Buddha for crit chance.",
         "Apramana Bat is the most optimal spirit: it's a hard freeze every time.",
         "Great Sage's Broken Shell, and Erlang after 2+ successful stuns, build up resistance: switch to Immobilize and cycle that until the immunity wears off, then go back to the stunlock.",
@@ -620,10 +656,13 @@
           ],
           "notes": [],
           "slots": {
-            "headgear": "Golden Feng-Tail Crown",
-            "chest": "Gold Suozi Armor",
-            "arms": "Dian-Cui Loong-Soaring Bracers",
-            "legs": "Lotus Silk Cloudtreaders",
+            "headgear": "Golden Mask of Fury",
+            "chest": "Golden Embroidered Shirt",
+            "arms": "Golden Armguard",
+            "legs": "Golden Greaves",
+            "relic": [
+              "Envious Tongue"
+            ],
             "drink": "Sunset of the Nine Skies",
             "soak": [
               "Frost-Enduring Chrysanth",
@@ -654,8 +693,8 @@
       ],
       "notes": [
         "Damage build on the stunlock frame, not a freeze: Red-Haired Yaksha buffs your heavy attacks and does huge damage when maxed.",
-        "Full golden set. Doesn't need to be mythical, but looks good.",
-        "Soaks barely matter: the soak-based relic that gives 5% more healing per soak slot carries the weaker healing.",
+        "Full Golden Armor Set (Golden Mask of Fury, Golden Embroidered Shirt, Golden Armguard, Golden Greaves). Not the Great Sage set. Doesn't need to be mythical, but looks good.",
+        "Soaks barely matter: Envious Tongue's Tongue of a Connoisseur node (5% more healing per soak slot) carries the weaker healing. You get Envious Tongue after beating Chapter 4.",
         "Cat Eye Beads and Beast Buddha for crit chance.",
         "Apramana Bat is the most optimal spirit: it's a hard freeze every time.",
         "Great Sage's Broken Shell, and Erlang after 2+ successful stuns, build up resistance: switch to Immobilize and cycle that until the immunity wears off, then go back to the stunlock.",
@@ -672,10 +711,13 @@
           ],
           "notes": [],
           "slots": {
-            "headgear": "Golden Feng-Tail Crown",
-            "chest": "Gold Suozi Armor",
-            "arms": "Dian-Cui Loong-Soaring Bracers",
-            "legs": "Lotus Silk Cloudtreaders",
+            "headgear": "Golden Mask of Fury",
+            "chest": "Golden Embroidered Shirt",
+            "arms": "Golden Armguard",
+            "legs": "Golden Greaves",
+            "relic": [
+              "Envious Tongue"
+            ],
             "drink": "Sunset of the Nine Skies",
             "soak": [
               "Frost-Enduring Chrysanth",
@@ -698,11 +740,6 @@
   ],
   "customItems": [
     {
-      "name": "Incense Trail Talisman",
-      "cat": "consumable",
-      "img": ""
-    },
-    {
       "name": "Stamina Enhancing Pill",
       "cat": "consumable",
       "img": ""
@@ -713,8 +750,8 @@
       "img": ""
     },
     {
-      "name": "Old Heaven Set",
-      "cat": "chest",
+      "name": "Incense Trail Talisman",
+      "cat": "keyitem",
       "img": ""
     }
   ],

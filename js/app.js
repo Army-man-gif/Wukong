@@ -25,6 +25,7 @@
     transformation: { label: "Transformation", src: "spell", filter: n => TRANSFORMS.has(n) },
     spell: { label: "Spell", src: "spell", filter: n => !TRANSFORMS.has(n) },
     relic: { label: "Relic", src: "relic" },
+    keyitem: { label: "Key item", src: null },
     consumable: { label: "Consumable", src: null },
   };
 
@@ -36,7 +37,7 @@
     { title: "Vessel & Spirit", slots: [["vessel", 1], ["spirit", 1]] },
     { title: "Spells", slots: [["transformation", 1], ["spell", 4]] },
     { title: "Relics", slots: [["relic", 6]] },
-    { title: "Consumables", slots: [["consumable", 4]] },
+    { title: "Items used", slots: [["keyitem", 2], ["consumable", 4]] },
   ];
 
   // Flat list of every slot: { key: "curio.0", cat: "curio", label: "Curio 1" }

@@ -110,7 +110,8 @@ A slot type with one slot takes a name. One with several takes a list, in slot o
 | `transformation` | 1 |
 | `spell` | 4 |
 | `relic` | 6 |
-| `consumable` | 4 (pills, talismans: things you use during the setup; add them as `customItems`) |
+| `keyitem` | 2 (key items such as the Incense Trail Talisman; add them as `customItems`) |
+| `consumable` | 4 (pills and other items you use; add them as `customItems`) |
 
 Item names must match the wiki names in `data/catalog.js` to get the wiki image. A name the catalog doesn't know still works: it shows with its initials, or with its image if you list it in `customItems`.
 
