@@ -52,15 +52,16 @@ window.WukongStore = (() => {
     const findCustom = (cat, name) => customItems.find(c => c.cat === cat && c.name === name);
     const warnings = [];
 
-    const loadouts = (Array.isArray(d.loadouts) ? d.loadouts : []).filter(l => l && typeof l === "object").map((l, i) => {
-      const { slots: fileSlots, ...rest } = l;
-      const label = rest.name || `loadout ${i + 1}`;
+    const parseSlots = (fileSlots, label) => {
       const slots = {};
-      for (const [cat, val] of Object.entries(fileSlots || {})) {
+      for (const [key, val] of Object.entries(fileSlots || {})) {
+        // Older saves keyed slots by position ("curio.0": {name}); accept those too.
+        const [cat, pos] = key.includes(".") ? key.split(".") : [key, null];
         const count = slotCounts[cat];
-        if (!count) { warnings.push(`"${label}": unknown slot type "${cat}"`); continue; }
-        const names = Array.isArray(val) ? val : [val];
-        if (names.length > count) warnings.push(`"${label}": ${cat} lists ${names.length} items but has ${count} slot(s)`);
+        if (!count) { warnings.push(`${label}: unknown slot type "${cat}"`); continue; }
+        const names = pos !== null ? [] : Array.isArray(val) ? val : [val];
+        if (pos !== null) names[+pos] = val;
+        if (names.length > count) warnings.push(`${label}: ${cat} lists ${names.length} items but has ${count} slot(s)`);
         names.slice(0, count).forEach((name, idx) => {
           if (!name) return;
           const n = typeof name === "object" ? name.name : String(name);
@@ -68,12 +69,34 @@ window.WukongStore = (() => {
           slots[`${cat}.${idx}`] = c ? { cat, name: n, cid: c.id } : { cat, name: n };
         });
       }
+      return slots;
+    };
+    const lines = v => Array.isArray(v) ? v.map(String).filter(x => x.trim()) : v ? String(v).split("\n").filter(x => x.trim()) : [];
+    const text = v => Array.isArray(v) ? v.join("\n") : (v || "");
+
+    const loadouts = (Array.isArray(d.loadouts) ? d.loadouts : []).filter(l => l && typeof l === "object").map((l, i) => {
+      const { slots: fileSlots, phases: filePhases, alternatives: fileAlts, ...rest } = l;
+      const label = `"${rest.name || `loadout ${i + 1}`}"`;
+      const phases = Array.isArray(filePhases) && filePhases.length
+        ? filePhases.map((p, j) => {
+          const { name, slots, steps, notes, ...prest } = p || {};
+          return { ...prest, id: uid(), name: name || `Phase ${j + 1}`, slots: parseSlots(slots, `${label} › ${name || j + 1}`), steps: lines(steps), notes: text(notes) };
+        })
+        : [{ id: uid(), name: "Main", slots: parseSlots(fileSlots, label), steps: [], notes: "" }];
+      const alternatives = (Array.isArray(fileAlts) ? fileAlts : []).filter(a => a && a.item).map(a => {
+        const slot = a.slot || "weapon";
+        if (!slotCounts[slot]) warnings.push(`${label}: alternative "${a.item}" has unknown slot type "${slot}"`);
+        const c = findCustom(slot, a.item);
+        return { ...a, id: uid(), slot, item: String(a.item), note: a.note || "", group: a.group || "", cid: c ? c.id : undefined };
+      });
       return {
-        name: `Loadout ${i + 1}`, notes: "", color: "#d6a84a", created: Date.now(), updated: Date.now(),
+        name: `Loadout ${i + 1}`, color: "#d6a84a", created: Date.now(), updated: Date.now(),
         ...rest,
+        notes: text(rest.notes),
         id: rest.id || uid(),
         tags: Array.isArray(rest.tags) ? rest.tags : (rest.tags ? String(rest.tags).split(",").map(t => t.trim()) : []),
-        slots,
+        phases,
+        alternatives,
       };
     });
 
@@ -95,16 +118,33 @@ window.WukongStore = (() => {
       schema: SCHEMA,
       equipped: eq ? eq.id : null,
       loadouts: state.loadouts.map(l => {
-        const { slots, ...rest } = l;
-        const out = {};
-        for (const [cat, count] of Object.entries(slotCounts)) {
-          const names = Array.from({ length: count }, (_, i) => ((slots || {})[`${cat}.${i}`] || {}).name || null);
-          while (names.length && names[names.length - 1] === null) names.pop();
-          if (!names.length) continue;
-          out[cat] = count === 1 ? names[0] : names;
-        }
-        // id and name first so the file reads nicely; any extra fields are kept.
-        return { id: rest.id, name: rest.name, ...rest, slots: out };
+        const { slots: _old, phases, alternatives, notes, ...rest } = l;
+        const slotsOut = slots => {
+          const out = {};
+          for (const [cat, count] of Object.entries(slotCounts)) {
+            const names = Array.from({ length: count }, (_, i) => ((slots || {})[`${cat}.${i}`] || {}).name || null);
+            while (names.length && names[names.length - 1] === null) names.pop();
+            if (!names.length) continue;
+            out[cat] = count === 1 ? names[0] : names;
+          }
+          return out;
+        };
+        const out = { id: rest.id, name: rest.name, ...rest };
+        // Notes are written as a list of lines: easier to read and edit in the file.
+        out.notes = notes ? notes.split("\n").filter(x => x.trim()) : [];
+        const ph = phases || [];
+        const simple = ph.length === 1 && ph[0].name === "Main" && !ph[0].steps.length && !ph[0].notes;
+        if (simple) out.slots = slotsOut(ph[0].slots);
+        else out.phases = ph.map(({ id, name, slots, steps, notes: pn, ...prest }) => ({
+          name, ...prest, steps: steps || [], notes: pn ? pn.split("\n").filter(x => x.trim()) : [], slots: slotsOut(slots),
+        }));
+        out.alternatives = (alternatives || []).map(({ id, cid, slot, item, note, group, ...arest }) => {
+          const a = { slot, item, ...arest };
+          if (group) a.group = group;
+          if (note) a.note = note;
+          return a;
+        });
+        return out;
       }),
       customItems: (state.customItems || []).map(({ id, name, cat, img, ...rest }) => ({ name, cat, img: img || "", ...rest })),
       imageOverrides: state.imageOverrides || {},
@@ -179,7 +219,8 @@ window.WukongStore = (() => {
       const parsed = JSON.parse(raw);
       // The first version of the app stored its whole state here with position-keyed slots.
       if (parsed && Array.isArray(parsed.loadouts) && !parsed.data) {
-        return { data: toFile(Object.assign({ customItems: [], imageOverrides: {} }, parsed)), edited: true, fileSig: null };
+        const loadouts = parsed.loadouts.map(l => ({ ...l, phases: [{ name: "Main", slots: l.slots || {}, steps: [], notes: "" }] }));
+        return { data: toFile(Object.assign({ customItems: [], imageOverrides: {} }, parsed, { loadouts })), edited: true, fileSig: null };
       }
       return parsed;
     } catch { return null; }

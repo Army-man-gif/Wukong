@@ -47,6 +47,39 @@
 
 (The item names above are only to show the shape; use the exact names the app's picker shows.)
 
+## Phases, steps and alternatives
+
+A build that changes gear partway through (like a glitch setup and then the attack) uses `phases` instead of `slots`. Each phase lists its full gear, so the app can highlight what changed from the phase before:
+
+```json
+{
+  "id": "spellbinder-tank",
+  "name": "Spellbinder Tank",
+  "tags": ["tank", "cheese", "glitch"],
+  "notes": ["Why it works, one point per line."],
+  "phases": [
+    {
+      "name": "Setup",
+      "steps": ["Use the Incense Trail Talisman to trigger the glitch", "Swap Preservation Orb for a Back Scratcher"],
+      "notes": [],
+      "slots": { "weapon": "Qing Mallet", "curio": ["Thunderflame Seal", "Thunderflame Seal", "Thunderflame Seal", "Back Scratcher", "Preservation Orb"] }
+    },
+    {
+      "name": "Attack",
+      "steps": ["Switch to Dark Iron Staff and the Bull King set"],
+      "slots": { "weapon": "Dark Iron Staff", "curio": ["Thunderflame Seal", "Thunderflame Seal", "Thunderflame Seal", "Back Scratcher", "Back Scratcher"] }
+    }
+  ],
+  "alternatives": [
+    { "group": "Before the gauntlets are done", "slot": "weapon", "item": "Spikeshaft Staff", "note": "Instead of Qing Mallet" }
+  ]
+}
+```
+
+- `steps` are shown as a numbered list for that phase. `notes` (on a phase or the loadout) are a list of points.
+- `alternatives` are other items that also work, shown in groups with a note. `slot` is a slot type from the table below.
+- A loadout with just `slots` is a single phase. The app writes it back that way unless you add steps or a second phase.
+
 ## Fields
 
 | Field | Meaning |
@@ -72,11 +105,12 @@ A slot type with one slot takes a name. One with several takes a list, in slot o
 | `headgear`, `chest`, `arms`, `legs` | 1 each |
 | `gourd`, `drink` | 1 each |
 | `soak` | 4 |
-| `curio` | 4 |
+| `curio` | 5 |
 | `vessel`, `spirit` | 1 each |
 | `transformation` | 1 |
 | `spell` | 4 |
 | `relic` | 6 |
+| `consumable` | 4 (pills, talismans: things you use during the setup; add them as `customItems`) |
 
 Item names must match the wiki names in `data/catalog.js` to get the wiki image. A name the catalog doesn't know still works: it shows with its initials, or with its image if you list it in `customItems`.
 

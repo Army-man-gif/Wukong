@@ -1,25 +1,722 @@
 {
   "schema": 1,
-  "equipped": "starter",
+  "equipped": "spellbinder-tank",
   "loadouts": [
     {
-      "id": "starter",
-      "name": "Destined One (starter)",
-      "notes": "Example loadout. Click any slot to pick an item, or edit data/loadouts.json directly.",
-      "color": "#d6a84a",
+      "id": "spellbinder-tank",
+      "name": "Spellbinder Tank",
+      "color": "#5f8fbf",
       "tags": [
-        "starter"
+        "tank",
+        "defense",
+        "cheese",
+        "glitch",
+        "spellbind"
+      ],
+      "notes": [
+        "Defensive build that turns into a huge Spell Binder hit through the Preservation Orb glitch.",
+        "Bull King set is for max attack. After maxing every relic across 2 New Game+ runs, the Old Heaven set is the armour upgrade, but Bull King may still win because of its tenacity and focus generation on hit.",
+        "Against Great Sage's Broken Shell phase 2 he takes your relics, so the Old Heaven set's advantage is moot there: stay on Bull King.",
+        "Earth Rakshasa and Wind Tamer are both passive damage reduction. Weaver's Needle works for crit chance instead, but you can't use the spirit or vessel while spellbinding anyway.",
+        "Spells are optional: with or without, up to you."
+      ],
+      "phases": [
+        {
+          "name": "Setup",
+          "steps": [
+            "Equip the setup gear below (check the curio line-up).",
+            "Use the Incense Trail Talisman to trigger the Preservation Orb glitch.",
+            "Swap the Preservation Orb for a second Back Scratcher.",
+            "Optional: pop a Stamina Enhancing Pill and a Mana Enhancing Pill.",
+            "Cast Spell Binder.",
+            "Go to the next phase: swap to the attack gear."
+          ],
+          "notes": [
+            "Use Spikeshaft Staff instead of Qing Mallet if you haven't finished the gauntlets."
+          ],
+          "slots": {
+            "weapon": "Qing Mallet",
+            "headgear": "Golden Feng-Tail Crown",
+            "chest": "Red Silk Robe of Opulence",
+            "arms": "Armguard of Opulence",
+            "legs": "Lotus Silk Cloudtreaders",
+            "drink": "Loong Balm",
+            "soak": [
+              "Purple-Veined Peach Pit"
+            ],
+            "curio": [
+              "Thunderflame Seal",
+              "Thunderflame Seal",
+              "Thunderflame Seal",
+              "Back Scratcher",
+              "Preservation Orb"
+            ],
+            "spirit": "Gore-Eye Daoist (Spirit)",
+            "spell": [
+              "Spell Binder"
+            ],
+            "consumable": [
+              "Incense Trail Talisman",
+              "Stamina Enhancing Pill",
+              "Mana Enhancing Pill"
+            ]
+          }
+        },
+        {
+          "name": "Attack",
+          "steps": [
+            "Switch to Dark Iron Staff and the full Bull King set for max attack.",
+            "Keep Loong Balm with crit-chance soaks and Purple-Veined Peach Pit.",
+            "Hit with the spellbound attacks."
+          ],
+          "notes": [],
+          "slots": {
+            "weapon": "Dark Iron Staff",
+            "headgear": "Bull King's Mask",
+            "chest": "Bull King's Shan Wen Armor",
+            "arms": "Bull King's Bracers",
+            "legs": "Bull King's Greaves",
+            "drink": "Loong Balm",
+            "soak": [
+              "Purple-Veined Peach Pit"
+            ],
+            "curio": [
+              "Thunderflame Seal",
+              "Thunderflame Seal",
+              "Thunderflame Seal",
+              "Back Scratcher",
+              "Back Scratcher"
+            ],
+            "vessel": "Wind Tamer",
+            "spirit": "Earth Rakshasa (Spirit)",
+            "spell": [
+              "Spell Binder"
+            ]
+          }
+        }
+      ],
+      "alternatives": [
+        {
+          "group": "Before the gauntlets are done",
+          "slot": "weapon",
+          "item": "Spikeshaft Staff",
+          "note": "Instead of Qing Mallet in the setup"
+        },
+        {
+          "group": "Armour upgrade",
+          "slot": "chest",
+          "item": "Old Heaven Set",
+          "note": "After maxing all relics across 2 NG+; Bull King may still be better (tenacity, focus on hit)"
+        },
+        {
+          "group": "Crit instead of damage reduction",
+          "slot": "vessel",
+          "item": "Weaver's Needle",
+          "note": "Crit chance; unusable while spellbinding"
+        },
+        {
+          "group": "Curio option",
+          "slot": "curio",
+          "item": "Gold Sun Crow",
+          "note": "With Wind Tamer + Earth Rakshasa; other curios don't matter much"
+        },
+        {
+          "group": "Curio option",
+          "slot": "curio",
+          "item": "Jade Moon Rabbit",
+          "note": "With Wind Tamer + Earth Rakshasa"
+        }
+      ]
+    },
+    {
+      "id": "spellbinder-tank-full-defense",
+      "name": "Spellbinder Tank: Full Defense",
+      "color": "#3f6e9e",
+      "tags": [
+        "tank",
+        "defense",
+        "spellbind"
+      ],
+      "notes": [
+        "Max-defense version of the Spellbinder Tank.",
+        "You HAVE to use Dark Iron Staff: it converts your defense into attack, which is what makes this work.",
+        "Spell Binder is the strongest attack with the cheese, but spells are optional here."
       ],
       "slots": {
-        "weapon": "Willow Wood Staff",
-        "gourd": "Old Gourd",
-        "transformation": "Red Tides",
+        "weapon": "Dark Iron Staff",
+        "headgear": "Bull King's Mask",
+        "chest": "Bull King's Shan Wen Armor",
+        "arms": "Bull King's Bracers",
+        "legs": "Bull King's Greaves",
+        "drink": "Loong Balm",
+        "soak": [
+          "Purple-Veined Peach Pit"
+        ],
+        "curio": [
+          "Gold Spikeplate",
+          "Gold Spikeplate",
+          "Gold Spikeplate",
+          "White Seashell Waist Chain",
+          "White Seashell Waist Chain"
+        ],
+        "spirit": "Wandering Wight (Spirit)",
         "spell": [
-          "Immobilize"
+          "Spell Binder"
         ]
-      }
+      },
+      "alternatives": []
+    },
+    {
+      "id": "spellbinder-poison",
+      "name": "Spellbinder Poison",
+      "color": "#6fae6a",
+      "tags": [
+        "poison",
+        "crit",
+        "cheese",
+        "glitch",
+        "spellbind"
+      ],
+      "notes": [
+        "Same glitch setup as the Spellbinder Tank, built around poisoning yourself for crit chance.",
+        "Deathstinger and Tiger Relic in Loong Balm poison you on purpose.",
+        "Focus here is crit chance from stamina, so the curios lean on Back Scratchers instead of Thunderflame Seals.",
+        "Leeching Centipede Staff is the most optimal: it heals you from varied combos. Qing Mallet looks better but is weaker here.",
+        "Celestial Birthstone Fragment helps against enemies with high bane resistance, but not ones with pure bane immunity like Stone Monkey."
+      ],
+      "phases": [
+        {
+          "name": "Setup",
+          "steps": [
+            "Equip the setup gear below (check the curio line-up).",
+            "Use the Incense Trail Talisman to trigger the Preservation Orb glitch.",
+            "Swap the Preservation Orb for another Back Scratcher.",
+            "Optional: pop a Stamina Enhancing Pill and a Mana Enhancing Pill.",
+            "Cast Spell Binder.",
+            "Go to the next phase: swap to the attack gear."
+          ],
+          "notes": [],
+          "slots": {
+            "weapon": "Qing Mallet",
+            "headgear": "Golden Feng-Tail Crown",
+            "chest": "Red Silk Robe of Opulence",
+            "arms": "Armguard of Opulence",
+            "legs": "Lotus Silk Cloudtreaders",
+            "drink": "Loong Balm",
+            "soak": [
+              "Deathstinger",
+              "Tiger Relic"
+            ],
+            "curio": [
+              "Back Scratcher",
+              "Back Scratcher",
+              "Back Scratcher",
+              "Thunderflame Seal",
+              "Preservation Orb"
+            ],
+            "spirit": "Gore-Eye Daoist (Spirit)",
+            "spell": [
+              "Spell Binder"
+            ],
+            "consumable": [
+              "Incense Trail Talisman",
+              "Stamina Enhancing Pill",
+              "Mana Enhancing Pill"
+            ]
+          }
+        },
+        {
+          "name": "Attack",
+          "steps": [
+            "Switch to the Centipede set with Venomous Armguard and the Leeching Centipede Staff.",
+            "Hit with the spellbound attacks; the staff heals you from combos."
+          ],
+          "notes": [],
+          "slots": {
+            "weapon": "Leeching Centipede Staff",
+            "headgear": "Centipede Hat of Transcendence",
+            "chest": "Centipede Qiang-Jin Armor",
+            "arms": "Venomous Armguard",
+            "legs": "Centipede Gaiters of Transcendence",
+            "drink": "Loong Balm",
+            "soak": [
+              "Deathstinger",
+              "Tiger Relic"
+            ],
+            "curio": [
+              "Back Scratcher",
+              "Back Scratcher",
+              "Back Scratcher",
+              "Back Scratcher",
+              "Thunderflame Seal"
+            ],
+            "spirit": "Elder Amourworm (Spirit)",
+            "spell": [
+              "Spell Binder"
+            ]
+          }
+        }
+      ],
+      "alternatives": [
+        {
+          "group": "Spirit",
+          "slot": "spirit",
+          "item": "Scorpion Prince (Spirit)",
+          "note": "More direct poison but lasts less time; Elder Amourworm is best for crit"
+        },
+        {
+          "group": "Looks",
+          "slot": "weapon",
+          "item": "Qing Mallet",
+          "note": "Looks better; Leeching Centipede Staff is optimal"
+        },
+        {
+          "group": "Bane-resistant enemies",
+          "slot": "curio",
+          "item": "Celestial Birthstone Fragment",
+          "note": "Not for pure bane immunity (Stone Monkey)"
+        }
+      ]
+    },
+    {
+      "id": "speed-zoomies",
+      "name": "Speed (Zoomies)",
+      "color": "#3fb5a8",
+      "tags": [
+        "speed",
+        "movement",
+        "poison"
+      ],
+      "notes": [
+        "Bluebridge Romance with Deathstinger and Double-Combed Rooster Blood: the Rooster Blood instantly cleanses the poison and gives the movement boost.",
+        "Full Pilgrim set. Doesn't need to be mythical, but it looks cool.",
+        "Vessel doesn't really matter."
+      ],
+      "phases": [
+        {
+          "name": "Main",
+          "steps": [
+            "Drink.",
+            "Go zoomies."
+          ],
+          "notes": [],
+          "slots": {
+            "headgear": "Pilgrim's Headband",
+            "chest": "Pilgrim's Garb",
+            "arms": "Pilgrim's Wristwraps",
+            "legs": "Pilgrim's Legwraps",
+            "drink": "Bluebridge Romance",
+            "soak": [
+              "Deathstinger",
+              "Double-Combed Rooster Blood"
+            ],
+            "spirit": "Centipede Guai (Spirit)"
+          }
+        }
+      ],
+      "alternatives": []
+    },
+    {
+      "id": "stunlock-core",
+      "name": "Stunlock (Core)",
+      "color": "#8e7cc3",
+      "tags": [
+        "stun",
+        "freeze",
+        "crit"
+      ],
+      "notes": [
+        "Pick any staff: each one makes a slightly different build (see Alternatives, or the Stunlock variants).",
+        "Full golden set. Doesn't need to be mythical, but looks good.",
+        "Soaks barely matter: the soak-based relic that gives 5% more healing per soak slot carries the weaker healing.",
+        "Cat Eye Beads and Beast Buddha for crit chance.",
+        "Apramana Bat is the most optimal spirit: it's a hard freeze every time.",
+        "Great Sage's Broken Shell, and Erlang after 2+ successful stuns, build up resistance: switch to Immobilize and cycle that until the immunity wears off, then go back to the stunlock.",
+        "Celestial Birthstone Fragment is good against enemies with high bane resistance (not pure immunity like Stone Monkey)."
+      ],
+      "phases": [
+        {
+          "name": "Main",
+          "steps": [
+            "Plantain Fan.",
+            "Apramana Bat to freeze.",
+            "4-focus heavy slam.",
+            "Repeat."
+          ],
+          "notes": [],
+          "slots": {
+            "headgear": "Golden Feng-Tail Crown",
+            "chest": "Gold Suozi Armor",
+            "arms": "Dian-Cui Loong-Soaring Bracers",
+            "legs": "Lotus Silk Cloudtreaders",
+            "drink": "Sunset of the Nine Skies",
+            "soak": [
+              "Frost-Enduring Chrysanth",
+              "Purple-Veined Peach Pit"
+            ],
+            "curio": [
+              "Cat Eye Beads",
+              "Beast Buddha"
+            ],
+            "vessel": "Plantain Fan",
+            "spirit": "Apramana Bat (Spirit)",
+            "spell": [
+              "Immobilize"
+            ]
+          }
+        }
+      ],
+      "alternatives": [
+        {
+          "group": "Staff",
+          "slot": "weapon",
+          "item": "Fanged Cyan Staff",
+          "note": "Inflicts banes; you get lots of 4-focus attacks"
+        },
+        {
+          "group": "Staff",
+          "slot": "weapon",
+          "item": "Jingubang",
+          "note": "More downtime before the 4-focus without losing value"
+        },
+        {
+          "group": "Staff",
+          "slot": "weapon",
+          "item": "Adept Spine-Shooting Fuban Staff",
+          "note": "Almost certain crits"
+        },
+        {
+          "group": "Spirit",
+          "slot": "spirit",
+          "item": "Crow Diviner (Spirit)",
+          "note": "Lower qi cost, AoE freeze; slower to freeze"
+        },
+        {
+          "group": "Spirit",
+          "slot": "spirit",
+          "item": "Red-Haired Yaksha (Spirit)",
+          "note": "Not a stun: buffs heavy attacks, huge damage when maxed"
+        },
+        {
+          "group": "Spirit",
+          "slot": "spirit",
+          "item": "Wandering Wight (Spirit)",
+          "note": "Usable"
+        },
+        {
+          "group": "Spirit",
+          "slot": "spirit",
+          "item": "Top Takes Bottom, Bottom Takes Top (Spirit)",
+          "note": "Usable"
+        },
+        {
+          "group": "Spirit",
+          "slot": "spirit",
+          "item": "Scorpion Prince (Spirit)",
+          "note": "Usable"
+        },
+        {
+          "group": "Spirit",
+          "slot": "spirit",
+          "item": "Elder Amourworm (Spirit)",
+          "note": "Usable"
+        },
+        {
+          "group": "Bane-resistant enemies",
+          "slot": "curio",
+          "item": "Celestial Birthstone Fragment",
+          "note": "Not for pure bane immunity (Stone Monkey)"
+        }
+      ]
+    },
+    {
+      "id": "stunlock-fanged-cyan",
+      "name": "Stunlock: Fanged Cyan",
+      "color": "#8e7cc3",
+      "tags": [
+        "stun",
+        "freeze",
+        "bane",
+        "crit"
+      ],
+      "notes": [
+        "Fanged Cyan Staff inflicts banes, and this build does a lot of 4-focus attacks.",
+        "Full golden set. Doesn't need to be mythical, but looks good.",
+        "Soaks barely matter: the soak-based relic that gives 5% more healing per soak slot carries the weaker healing.",
+        "Cat Eye Beads and Beast Buddha for crit chance.",
+        "Apramana Bat is the most optimal spirit: it's a hard freeze every time.",
+        "Great Sage's Broken Shell, and Erlang after 2+ successful stuns, build up resistance: switch to Immobilize and cycle that until the immunity wears off, then go back to the stunlock.",
+        "Celestial Birthstone Fragment is good against enemies with high bane resistance (not pure immunity like Stone Monkey)."
+      ],
+      "phases": [
+        {
+          "name": "Main",
+          "steps": [
+            "Plantain Fan.",
+            "Apramana Bat to freeze.",
+            "4-focus heavy slam.",
+            "Repeat."
+          ],
+          "notes": [],
+          "slots": {
+            "headgear": "Golden Feng-Tail Crown",
+            "chest": "Gold Suozi Armor",
+            "arms": "Dian-Cui Loong-Soaring Bracers",
+            "legs": "Lotus Silk Cloudtreaders",
+            "drink": "Sunset of the Nine Skies",
+            "soak": [
+              "Frost-Enduring Chrysanth",
+              "Purple-Veined Peach Pit"
+            ],
+            "curio": [
+              "Cat Eye Beads",
+              "Beast Buddha"
+            ],
+            "vessel": "Plantain Fan",
+            "spirit": "Apramana Bat (Spirit)",
+            "spell": [
+              "Immobilize"
+            ],
+            "weapon": "Fanged Cyan Staff"
+          }
+        }
+      ],
+      "alternatives": []
+    },
+    {
+      "id": "stunlock-jingubang",
+      "name": "Stunlock: Jingubang",
+      "color": "#8e7cc3",
+      "tags": [
+        "stun",
+        "freeze",
+        "crit"
+      ],
+      "notes": [
+        "Jingubang gives you more downtime before the 4-focus without losing value.",
+        "Full golden set. Doesn't need to be mythical, but looks good.",
+        "Soaks barely matter: the soak-based relic that gives 5% more healing per soak slot carries the weaker healing.",
+        "Cat Eye Beads and Beast Buddha for crit chance.",
+        "Apramana Bat is the most optimal spirit: it's a hard freeze every time.",
+        "Great Sage's Broken Shell, and Erlang after 2+ successful stuns, build up resistance: switch to Immobilize and cycle that until the immunity wears off, then go back to the stunlock.",
+        "Celestial Birthstone Fragment is good against enemies with high bane resistance (not pure immunity like Stone Monkey)."
+      ],
+      "phases": [
+        {
+          "name": "Main",
+          "steps": [
+            "Plantain Fan.",
+            "Apramana Bat to freeze.",
+            "4-focus heavy slam.",
+            "Repeat."
+          ],
+          "notes": [],
+          "slots": {
+            "headgear": "Golden Feng-Tail Crown",
+            "chest": "Gold Suozi Armor",
+            "arms": "Dian-Cui Loong-Soaring Bracers",
+            "legs": "Lotus Silk Cloudtreaders",
+            "drink": "Sunset of the Nine Skies",
+            "soak": [
+              "Frost-Enduring Chrysanth",
+              "Purple-Veined Peach Pit"
+            ],
+            "curio": [
+              "Cat Eye Beads",
+              "Beast Buddha"
+            ],
+            "vessel": "Plantain Fan",
+            "spirit": "Apramana Bat (Spirit)",
+            "spell": [
+              "Immobilize"
+            ],
+            "weapon": "Jingubang"
+          }
+        }
+      ],
+      "alternatives": []
+    },
+    {
+      "id": "stunlock-fuban",
+      "name": "Stunlock: Adept Spine-Shooting Fuban",
+      "color": "#8e7cc3",
+      "tags": [
+        "stun",
+        "freeze",
+        "crit"
+      ],
+      "notes": [
+        "Adept Spine-Shooting Fuban Staff is almost definitely a crit.",
+        "Full golden set. Doesn't need to be mythical, but looks good.",
+        "Soaks barely matter: the soak-based relic that gives 5% more healing per soak slot carries the weaker healing.",
+        "Cat Eye Beads and Beast Buddha for crit chance.",
+        "Apramana Bat is the most optimal spirit: it's a hard freeze every time.",
+        "Great Sage's Broken Shell, and Erlang after 2+ successful stuns, build up resistance: switch to Immobilize and cycle that until the immunity wears off, then go back to the stunlock.",
+        "Celestial Birthstone Fragment is good against enemies with high bane resistance (not pure immunity like Stone Monkey)."
+      ],
+      "phases": [
+        {
+          "name": "Main",
+          "steps": [
+            "Plantain Fan.",
+            "Apramana Bat to freeze.",
+            "4-focus heavy slam.",
+            "Repeat."
+          ],
+          "notes": [],
+          "slots": {
+            "headgear": "Golden Feng-Tail Crown",
+            "chest": "Gold Suozi Armor",
+            "arms": "Dian-Cui Loong-Soaring Bracers",
+            "legs": "Lotus Silk Cloudtreaders",
+            "drink": "Sunset of the Nine Skies",
+            "soak": [
+              "Frost-Enduring Chrysanth",
+              "Purple-Veined Peach Pit"
+            ],
+            "curio": [
+              "Cat Eye Beads",
+              "Beast Buddha"
+            ],
+            "vessel": "Plantain Fan",
+            "spirit": "Apramana Bat (Spirit)",
+            "spell": [
+              "Immobilize"
+            ],
+            "weapon": "Adept Spine-Shooting Fuban Staff"
+          }
+        }
+      ],
+      "alternatives": []
+    },
+    {
+      "id": "stunlock-crow-diviner",
+      "name": "Stunlock: Crow Diviner",
+      "color": "#8e7cc3",
+      "tags": [
+        "stun",
+        "freeze",
+        "aoe",
+        "crit"
+      ],
+      "notes": [
+        "Crow Diviner costs less qi and freezes an area. It's less immediate than Apramana Bat, but the AoE arguably makes it better.",
+        "Needs a bit more skill.",
+        "Full golden set. Doesn't need to be mythical, but looks good.",
+        "Soaks barely matter: the soak-based relic that gives 5% more healing per soak slot carries the weaker healing.",
+        "Cat Eye Beads and Beast Buddha for crit chance.",
+        "Apramana Bat is the most optimal spirit: it's a hard freeze every time.",
+        "Great Sage's Broken Shell, and Erlang after 2+ successful stuns, build up resistance: switch to Immobilize and cycle that until the immunity wears off, then go back to the stunlock.",
+        "Celestial Birthstone Fragment is good against enemies with high bane resistance (not pure immunity like Stone Monkey)."
+      ],
+      "phases": [
+        {
+          "name": "Main",
+          "steps": [
+            "Plantain Fan.",
+            "Crow Diviner to freeze the area.",
+            "4-focus heavy slam.",
+            "Repeat."
+          ],
+          "notes": [],
+          "slots": {
+            "headgear": "Golden Feng-Tail Crown",
+            "chest": "Gold Suozi Armor",
+            "arms": "Dian-Cui Loong-Soaring Bracers",
+            "legs": "Lotus Silk Cloudtreaders",
+            "drink": "Sunset of the Nine Skies",
+            "soak": [
+              "Frost-Enduring Chrysanth",
+              "Purple-Veined Peach Pit"
+            ],
+            "curio": [
+              "Cat Eye Beads",
+              "Beast Buddha"
+            ],
+            "vessel": "Plantain Fan",
+            "spirit": "Crow Diviner (Spirit)",
+            "spell": [
+              "Immobilize"
+            ]
+          }
+        }
+      ],
+      "alternatives": []
+    },
+    {
+      "id": "stunlock-red-haired-yaksha",
+      "name": "Stunlock: Red-Haired Yaksha",
+      "color": "#b5382d",
+      "tags": [
+        "stun",
+        "heavy",
+        "damage"
+      ],
+      "notes": [
+        "Damage build on the stunlock frame, not a freeze: Red-Haired Yaksha buffs your heavy attacks and does huge damage when maxed.",
+        "Full golden set. Doesn't need to be mythical, but looks good.",
+        "Soaks barely matter: the soak-based relic that gives 5% more healing per soak slot carries the weaker healing.",
+        "Cat Eye Beads and Beast Buddha for crit chance.",
+        "Apramana Bat is the most optimal spirit: it's a hard freeze every time.",
+        "Great Sage's Broken Shell, and Erlang after 2+ successful stuns, build up resistance: switch to Immobilize and cycle that until the immunity wears off, then go back to the stunlock.",
+        "Celestial Birthstone Fragment is good against enemies with high bane resistance (not pure immunity like Stone Monkey)."
+      ],
+      "phases": [
+        {
+          "name": "Main",
+          "steps": [
+            "Plantain Fan.",
+            "Red-Haired Yaksha to buff heavy attacks.",
+            "4-focus heavy slam.",
+            "Cycle the two and repeat."
+          ],
+          "notes": [],
+          "slots": {
+            "headgear": "Golden Feng-Tail Crown",
+            "chest": "Gold Suozi Armor",
+            "arms": "Dian-Cui Loong-Soaring Bracers",
+            "legs": "Lotus Silk Cloudtreaders",
+            "drink": "Sunset of the Nine Skies",
+            "soak": [
+              "Frost-Enduring Chrysanth",
+              "Purple-Veined Peach Pit"
+            ],
+            "curio": [
+              "Cat Eye Beads",
+              "Beast Buddha"
+            ],
+            "vessel": "Plantain Fan",
+            "spirit": "Red-Haired Yaksha (Spirit)",
+            "spell": [
+              "Immobilize"
+            ]
+          }
+        }
+      ],
+      "alternatives": []
     }
   ],
-  "customItems": [],
+  "customItems": [
+    {
+      "name": "Incense Trail Talisman",
+      "cat": "consumable",
+      "img": ""
+    },
+    {
+      "name": "Stamina Enhancing Pill",
+      "cat": "consumable",
+      "img": ""
+    },
+    {
+      "name": "Mana Enhancing Pill",
+      "cat": "consumable",
+      "img": ""
+    },
+    {
+      "name": "Old Heaven Set",
+      "cat": "chest",
+      "img": ""
+    }
+  ],
   "imageOverrides": {}
 }

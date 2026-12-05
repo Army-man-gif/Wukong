@@ -25,16 +25,18 @@
     transformation: { label: "Transformation", src: "spell", filter: n => TRANSFORMS.has(n) },
     spell: { label: "Spell", src: "spell", filter: n => !TRANSFORMS.has(n) },
     relic: { label: "Relic", src: "relic" },
+    consumable: { label: "Consumable", src: null },
   };
 
   const GROUPS = [
     { title: "Weapon", slots: [["weapon", 1]] },
     { title: "Armor", slots: [["headgear", 1], ["chest", 1], ["arms", 1], ["legs", 1]] },
     { title: "Gourd & Drinks", slots: [["gourd", 1], ["drink", 1], ["soak", 4]] },
-    { title: "Curios", slots: [["curio", 4]] },
+    { title: "Curios", slots: [["curio", 5]] },
     { title: "Vessel & Spirit", slots: [["vessel", 1], ["spirit", 1]] },
     { title: "Spells", slots: [["transformation", 1], ["spell", 4]] },
     { title: "Relics", slots: [["relic", 6]] },
+    { title: "Consumables", slots: [["consumable", 4]] },
   ];
 
   // Flat list of every slot: { key: "curio.0", cat: "curio", label: "Curio 1" }
@@ -59,6 +61,8 @@
     customItems: [],      // { id, name, cat, img }
     imageOverrides: {},   // "cat|name" -> dataURL (user-uploaded art for wiki items)
     wikiImages: {},       // "name" -> url (looked up at runtime)
+    phaseSel: {},         // loadout id -> phase index being viewed (not saved)
+    editing: {},          // which text panels are in edit mode (not saved)
   });
 
   // All reads/writes of loadouts go through js/store.js (data/loadouts.json).
@@ -89,13 +93,30 @@
     return {
       id: uid(), name: name || "New loadout", notes: "", tags: [],
       color: colors[Math.floor(Math.random() * colors.length)],
-      slots: {}, created: Date.now(), updated: Date.now(),
+      phases: [newPhase("Main")], alternatives: [], created: Date.now(), updated: Date.now(),
     };
   }
 
   const byId = id => state.loadouts.find(l => l.id === id);
   const selected = () => byId(state.selectedId) || state.loadouts[0] || null;
   const touch = l => { l.updated = Date.now(); };
+
+  // ---------- phases ----------
+  // Each loadout has one or more phases (e.g. Setup -> Active), each with its own slots and steps.
+  function newPhase(name, slots = {}) { return { id: uid(), name, slots, steps: [], notes: "" }; }
+  const phaseIndex = l => Math.min(state.phaseSel[l.id] || 0, l.phases.length - 1);
+  const phaseOf = l => l.phases[phaseIndex(l)];
+  const S = l => phaseOf(l).slots;                       // slots of the phase being edited
+  const F = l => l.phases[l.phases.length - 1].slots;    // final phase: what the build ends up as
+
+  // Put a picked item where the picker was opened for: a slot, or an alternative.
+  function pickInto(l, ref) {
+    const alt = pickerSlot.alt;
+    if (!alt) { S(l)[pickerSlot.key] = ref; return; }
+    const existing = alt.id && l.alternatives.find(a => a.id === alt.id);
+    if (existing) Object.assign(existing, { slot: ref.cat, item: ref.name, cid: ref.cid });
+    else l.alternatives.push({ id: uid(), slot: ref.cat, item: ref.name, cid: ref.cid, note: "", group: "" });
+  }
 
   // ---------- items & images ----------
   const catalogIndex = {};
@@ -181,7 +202,7 @@
     for (const cat of Object.keys(CATS)) {
       for (const it of catalogIndex[cat]) if (!it.img && !state.wikiImages[it.name]) missing.push(it.name);
     }
-    for (const l of state.loadouts) for (const ref of Object.values(l.slots)) {
+    for (const l of state.loadouts) for (const ref of l.phases.flatMap(ph => Object.values(ph.slots)).concat(l.alternatives || [])) {
       if (ref && !ref.cid && !imageFor(ref)) missing.push(ref.name);
     }
     const names = [...new Set(missing)];
@@ -289,7 +310,7 @@
     const list = $("#loadout-list");
     const items = state.loadouts.filter(l => !q || l.name.toLowerCase().includes(q) || l.tags.some(t => t.toLowerCase().includes(q)));
     list.innerHTML = items.map(l => {
-      const n = Object.values(l.slots).filter(Boolean).length;
+      const n = Object.values(F(l)).filter(Boolean).length;
       const pos = state.loadouts.indexOf(l);
       return `<li class="loadout-item ${l.id === state.selectedId ? "selected" : ""}" draggable="${q ? "false" : "true"}" data-id="${l.id}" tabindex="0">
         <span class="swatch" style="background:${esc(l.color)}"></span>
@@ -381,61 +402,154 @@
     if (!l) return;
     state.selectedId = l.id;
     const isEq = l.id === state.equippedId;
+    const pi = phaseIndex(l);
+    const ph = l.phases[pi];
+    const prev = pi > 0 ? l.phases[pi - 1] : null;
+    const multi = l.phases.length > 1;
     main.innerHTML = `
       <div class="editor-head">
         <div class="title-block">
           <input class="name-input" data-field="name" value="${esc(l.name)}" maxlength="80" aria-label="Loadout name">
           <div class="meta-row">
             <input type="color" data-field="color" value="${esc(l.color)}" title="Accent colour" aria-label="Accent colour">
-            <input class="search tag-input" data-field="tags" value="${esc(l.tags.join(", "))}" placeholder="Tags, comma separated (e.g. boss, NG+, spirit build)" aria-label="Tags">
+            <input class="search tag-input" data-field="tags" value="${esc(l.tags.join(", "))}" placeholder="Tags, comma separated (e.g. tank, cheese, poison)" aria-label="Tags">
+            ${tagChips(l.tags)}
           </div>
         </div>
         <div class="editor-actions">
           <button class="equipped-btn ${isEq ? "on" : ""}" data-act="equip">${isEq ? "★ Equipped" : "☆ Equip"}</button>
           <button data-act="dup">Duplicate</button>
           <button data-act="compare">Compare</button>
-          <button data-act="clear">Clear slots</button>
           <button class="danger" data-act="delete">Delete</button>
         </div>
       </div>
-      <div class="groups">
-        ${GROUPS.map(g => `<section class="group"><h3>${esc(g.title)}</h3><div class="slots">
-          ${SLOT_LIST.filter(s => s.group === g.title).map(s => slotHtml(l, s)).join("")}
-        </div></section>`).join("")}
+
+      <nav class="phase-bar" aria-label="Phases">
+        <span class="phase-label">${multi ? "Phases" : "Phase"}</span>
+        ${l.phases.map((p, i) => `${i ? '<span class="phase-arrow" aria-hidden="true">→</span>' : ""}
+          <button class="phase-tab ${i === pi ? "on" : ""}" data-act="phase" data-i="${i}" aria-pressed="${i === pi}">
+            <span class="phase-num">${i + 1}</span>${esc(p.name)}</button>`).join("")}
+        <button class="ghost phase-add" data-act="phase-add" title="Add a phase that starts as a copy of this one">+ Next phase</button>
+      </nav>
+
+      <div class="editor-body">
+        <div class="editor-main">
+          <div class="phase-head">
+            <input class="phase-name" data-pfield="name" value="${esc(ph.name)}" maxlength="40" aria-label="Phase name">
+            ${prev ? `<span class="hint">Highlighted slots changed since “${esc(prev.name)}”.</span>` : ""}
+            <span class="spacer"></span>
+            <button data-act="clear">Clear this phase</button>
+            ${multi ? '<button class="danger" data-act="phase-del">Delete phase</button>' : ""}
+          </div>
+          <div class="groups">
+            ${GROUPS.map(g => `<section class="group"><h3>${esc(g.title)}</h3><div class="slots">
+              ${SLOT_LIST.filter(s => s.group === g.title).map(s => slotHtml(l, s, prev)).join("")}
+            </div></section>`).join("")}
+          </div>
+        </div>
+
+        <aside class="editor-side">
+          ${textPanel("steps", `Steps · ${esc(ph.name)}`, ph.steps, "One step per line, in order. E.g.\nUse Incense Trail Talisman to trigger the glitch\nSwap Preservation Orb for Back Scratcher", true)}
+          ${textPanel("pnotes", `Notes · ${esc(ph.name)}`, ph.notes ? ph.notes.split("\n") : [], "Anything specific to this phase.", false)}
+        </aside>
       </div>
-      <div class="notes">
-        <label for="notes">Notes</label>
-        <textarea id="notes" data-field="notes" placeholder="Rotation, which boss it's for, stance, spirit timing…">${esc(l.notes)}</textarea>
-      </div>`;
+
+      ${altSection(l)}
+
+      ${textPanel("notes", "Build notes", l.notes ? l.notes.split("\n") : [], "Why it works, boss matchups, variants. One point per line.", false, "wide")}`;
   }
 
-  function slotHtml(l, s) {
-    const ref = l.slots[s.key];
+  // A read view that turns into a textarea when you click Edit.
+  function textPanel(key, title, lines, placeholder, numbered, cls = "") {
+    const editing = state.editing[key];
+    const items = lines.filter(x => String(x).trim());
+    const List = numbered ? "ol" : "ul";
+    return `<section class="panel ${cls}" data-panel="${key}">
+      <header><h3>${title}</h3><button class="ghost small" data-act="edit" data-key="${key}">${editing ? "Done" : "Edit"}</button></header>
+      ${editing
+        ? `<textarea data-text="${key}" rows="${Math.max(4, items.length + 2)}" placeholder="${esc(placeholder)}">${esc(items.join("\n"))}</textarea>
+           <p class="hint">One ${numbered ? "step" : "point"} per line.</p>`
+        : items.length
+          ? `<${List} class="${numbered ? "steps" : "points"}">${items.map(t => `<li>${esc(t)}</li>`).join("")}</${List}>`
+          : `<p class="hint empty-panel">Nothing yet. Click Edit to add.</p>`}
+    </section>`;
+  }
+
+  function altSection(l) {
+    const alts = l.alternatives || [];
+    const groups = [...new Set(alts.map(a => a.group || "Alternatives"))];
+    return `<section class="panel wide alts">
+      <header><h3>Alternatives &amp; swaps</h3>
+        <div class="alt-add">
+          <select id="alt-cat" aria-label="Slot type for new alternative">${Object.entries(CATS).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join("")}</select>
+          <button class="ghost small" data-act="alt-add">+ Add</button>
+        </div>
+      </header>
+      ${alts.length ? groups.map(g => `<div class="alt-group">
+        <h4>${esc(g)}</h4>
+        <div class="alt-list">${alts.filter(a => (a.group || "Alternatives") === g).map(a => {
+          const ref = { cat: a.slot, name: a.item, cid: a.cid };
+          return `<div class="alt" data-aid="${a.id}">
+            <button class="alt-thumb" data-act="alt-pick" title="Change item">${thumb(ref, "sm")}</button>
+            <div class="alt-body">
+              <div class="alt-title"><span class="alt-slot">${esc((CATS[a.slot] || {}).label || a.slot)}</span> ${esc(a.item)}</div>
+              <input class="alt-note" data-afield="note" value="${esc(a.note || "")}" placeholder="When or why to use it" aria-label="Note for ${esc(a.item)}">
+            </div>
+            <input class="alt-groupname" data-afield="group" value="${esc(a.group || "")}" placeholder="Group" title="Group (e.g. Full-defense variant)" aria-label="Group for ${esc(a.item)}">
+            <button class="icon" data-act="alt-del" title="Remove" aria-label="Remove ${esc(a.item)}">✕</button>
+          </div>`;
+        }).join("")}</div></div>`).join("")
+        : '<p class="hint empty-panel">Other staffs, spirits or armour that also work. Pick a slot type and click + Add.</p>'}
+    </section>`;
+  }
+
+  function slotHtml(l, s, prev) {
+    const ref = S(l)[s.key];
+    const before = prev && prev.slots[s.key];
+    const changed = prev && (ref && ref.name) !== (before && before.name);
+    const badge = !changed ? "" : !ref ? "removed" : before ? "swapped" : "added";
     const link = wikiLink(ref);
-    return `<div class="slot ${ref ? "filled" : ""}" data-slot="${s.key}" tabindex="0" role="button" aria-label="${esc(s.label)}: ${esc(ref ? ref.name : "empty")}">
+    return `<div class="slot ${ref ? "filled" : ""} ${changed ? "changed" : ""}" data-slot="${s.key}" tabindex="0" role="button" aria-label="${esc(s.label)}: ${esc(ref ? ref.name : "empty")}${badge ? ", " + badge : ""}">
       <span class="slot-label">${esc(s.label)}</span>
+      ${badge ? `<span class="slot-badge ${badge}">${badge}</span>` : ""}
       ${thumb(ref)}
       <span class="slot-name">${ref ? esc(ref.name) : '<span style="color:var(--muted)">Empty</span>'}</span>
+      ${changed && before ? `<span class="slot-was" title="Before: ${esc(before.name)}">was ${esc(before.name)}</span>` : ""}
       ${ref ? `<button class="slot-x" data-act="unslot" title="Remove" aria-label="Remove ${esc(ref.name)}">✕</button>` : ""}
       ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener" class="hint" style="font-size:10px" data-act="wiki">wiki ↗</a>` : ""}
     </div>`;
   }
 
+  // Coloured chips for well-known build tags; anything else gets the default style.
+  const TAG_COLORS = {
+    tank: "#5f8fbf", defense: "#5f8fbf", cheese: "#c0392b", glitch: "#c0392b", spellbind: "#9a6fc4",
+    poison: "#6fae6a", speed: "#3fb5a8", movement: "#3fb5a8", stun: "#8e7cc3", freeze: "#7fb3d5",
+    crit: "#d6a84a", frost: "#7fb3d5", starter: "#8a7f6c", boss: "#c97a3a",
+  };
+  function tagChips(tags) {
+    return `<span class="tags">${tags.map(t => {
+      const c = TAG_COLORS[t.toLowerCase()];
+      return `<span class="tag" ${c ? `style="--tag:${c}"` : ""}>${esc(t)}</span>`;
+    }).join("")}</span>`;
+  }
+
   function loadoutIcons(l, size = "xs") {
-    return SLOT_LIST.filter(s => s.cat !== "weapon" && l.slots[s.key])
-      .map(s => `<span title="${esc(s.label)}: ${esc(l.slots[s.key].name)}">${thumb(l.slots[s.key], size)}</span>`).join("");
+    const sl = F(l);
+    return SLOT_LIST.filter(s => s.cat !== "weapon" && sl[s.key])
+      .map(s => `<span title="${esc(s.label)}: ${esc(sl[s.key].name)}">${thumb(sl[s.key], size)}</span>`).join("");
   }
 
   function renderGrid(main) {
     main.innerHTML = `<div class="cards">${state.loadouts.map(l => {
-      const w = l.slots["weapon.0"];
-      const n = Object.values(l.slots).filter(Boolean).length;
+      const w = F(l)["weapon.0"];
+      const n = Object.values(F(l)).filter(Boolean).length;
       return `<article class="card" style="--accent:${esc(l.color)}" data-id="${l.id}" tabindex="0">
         <h3><span>${esc(l.name)}</span>${l.id === state.equippedId ? '<span class="equipped-badge">★</span>' : ""}</h3>
         <div class="hero">${thumb(w)}<div><div>${w ? esc(w.name) : '<span style="color:var(--muted)">No staff</span>'}</div>
-          <div class="stats">${n}/${SLOT_LIST.length} slots filled</div></div></div>
+          <div class="stats">${n}/${SLOT_LIST.length} slots filled${l.phases.length > 1 ? ` · <span class="phase-pill">${l.phases.map(p => esc(p.name)).join(" → ")}</span>` : ""}</div></div></div>
         <div class="icons">${loadoutIcons(l)}</div>
-        ${l.tags.length ? `<div class="tags">${l.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
+        ${l.tags.length ? tagChips(l.tags) : ""}
+        ${l.phases.some(p => p.steps.length) ? `<div class="stats">${l.phases.reduce((n, p) => n + p.steps.length, 0)} steps · ${(l.alternatives || []).length} alternatives</div>` : ""}
       </article>`;
     }).join("")}</div>`;
   }
@@ -443,17 +557,18 @@
   function renderList(main) {
     const cell = ref => ref ? `<span class="cell-item">${thumb(ref, "sm")}${esc(ref.name)}</span>` : '<span style="color:var(--muted)">—</span>';
     main.innerHTML = `<table class="list"><thead><tr>
-        <th>#</th><th>Name</th><th>Staff</th><th>Spirit</th><th>Transformation</th><th>Curios</th><th>Tags</th><th>Updated</th><th></th>
+        <th>#</th><th>Name</th><th>Staff</th><th>Spirit</th><th>Transformation</th><th>Curios</th><th>Phases</th><th>Tags</th><th>Updated</th><th></th>
       </tr></thead><tbody>
       ${state.loadouts.map((l, i) => `<tr data-id="${l.id}">
         <td>${i + 1}</td>
         <td><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${esc(l.color)};margin-right:6px"></span>
           <a href="#" data-act="open" style="color:inherit">${esc(l.name)}</a>${l.id === state.equippedId ? '<span class="equipped-badge">★</span>' : ""}</td>
-        <td>${cell(l.slots["weapon.0"])}</td>
-        <td>${cell(l.slots["spirit.0"])}</td>
-        <td>${cell(l.slots["transformation.0"])}</td>
-        <td><span class="cell-item">${[0, 1, 2, 3].map(k => l.slots["curio." + k]).filter(Boolean).map(r => `<span title="${esc(r.name)}">${thumb(r, "xs")}</span>`).join("") || '<span style="color:var(--muted)">—</span>'}</span></td>
-        <td><div class="tags">${l.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div></td>
+        <td>${cell(F(l)["weapon.0"])}</td>
+        <td>${cell(F(l)["spirit.0"])}</td>
+        <td>${cell(F(l)["transformation.0"])}</td>
+        <td><span class="cell-item">${[0, 1, 2, 3, 4].map(k => F(l)["curio." + k]).filter(Boolean).map(r => `<span title="${esc(r.name)}">${thumb(r, "xs")}</span>`).join("") || '<span style="color:var(--muted)">—</span>'}</span></td>
+        <td style="font-size:12px;color:var(--muted)">${l.phases.map(p => esc(p.name)).join(" → ")}</td>
+        <td>${tagChips(l.tags)}</td>
         <td style="color:var(--muted);font-size:12px">${new Date(l.updated).toLocaleDateString()}</td>
         <td><div class="row-btns">
           <button data-act="up" title="Move up" aria-label="Move up">▲</button>
@@ -476,7 +591,7 @@
     const cell = ref => ref ? `<span class="cell-item">${thumb(ref, "sm")}${esc(ref.name)}</span>` : '<span class="none">—</span>';
     let diffs = 0;
     const rows = SLOT_LIST.map(s => {
-      const ra = A && A.slots[s.key], rb = B && B.slots[s.key];
+      const ra = A && F(A)[s.key], rb = B && F(B)[s.key];
       const diff = (ra && ra.name) !== (rb && rb.name);
       if (diff) diffs++;
       return `<tr class="${diff ? "diff" : ""}"><td class="slotname">${esc(s.label)}</td><td>${cell(ra)}</td><td>${cell(rb)}</td></tr>`;
@@ -509,14 +624,54 @@
       if (a === "open") return select(rowId, "detail");
       if (a === "compare") { state.compare = [l.id, null]; state.view = "compare"; save(); return render(); }
       if (a === "swap") { state.compare.reverse(); save(); return render(); }
+      if (a === "phase") { state.phaseSel[l.id] = +act.dataset.i; return render(); }
+      if (a === "phase-add") {
+        const cur = phaseOf(l);
+        const first = l.phases.length === 1 && cur.name === "Main";
+        const copy = newPhase(first ? "Active" : `Phase ${l.phases.length + 1}`, JSON.parse(JSON.stringify(cur.slots)));
+        if (first) cur.name = "Setup";
+        l.phases.splice(phaseIndex(l) + 1, 0, copy);
+        state.phaseSel[l.id] = phaseIndex(l) + 1;
+        touch(l); save(); render();
+        toast("New phase starts as a copy. Change what gets swapped; changed slots are highlighted.");
+        return;
+      }
+      if (a === "phase-del") {
+        const ph = phaseOf(l);
+        if (l.phases.length < 2 || !confirm(`Delete the "${ph.name}" phase?`)) return;
+        l.phases.splice(phaseIndex(l), 1);
+        state.phaseSel[l.id] = Math.max(0, phaseIndex(l) - 1);
+        touch(l); save(); render();
+        return;
+      }
+      if (a === "edit") {
+        const k = act.dataset.key;
+        state.editing[k] = !state.editing[k];
+        render();
+        if (state.editing[k]) { const t = $(`[data-text="${k}"]`); if (t) t.focus(); }
+        return;
+      }
+      if (a === "alt-add") return openPicker(null, { cat: $("#alt-cat").value });
+      if (a === "alt-pick") {
+        const aid = act.closest("[data-aid]").dataset.aid;
+        const al = l.alternatives.find(x => x.id === aid);
+        return openPicker(null, { cat: CATS[al.slot] ? al.slot : "weapon", id: aid });
+      }
+      if (a === "alt-del") {
+        const aid = act.closest("[data-aid]").dataset.aid;
+        l.alternatives = l.alternatives.filter(x => x.id !== aid);
+        touch(l); save(); render();
+        return;
+      }
       if (a === "clear") {
-        if (confirm(`Empty every slot in "${l.name}"?`)) { l.slots = {}; touch(l); save(); render(); }
+        const ph = phaseOf(l);
+        if (confirm(`Empty every slot in the "${ph.name}" phase of "${l.name}"?`)) { ph.slots = {}; touch(l); save(); render(); }
         return;
       }
       if (a === "unslot") {
         e.stopPropagation();
         const key = act.closest(".slot").dataset.slot;
-        delete l.slots[key]; touch(l); save(); render();
+        delete S(l)[key]; touch(l); save(); render();
         return;
       }
     }
@@ -534,6 +689,20 @@
     else if ((e.key === "Delete" || e.key === "Backspace") && slot) { /* handled below */ }
   });
   main.addEventListener("input", e => {
+    const t = e.target;
+    const lo = selected();
+    if (lo && t.dataset.pfield === "name") { phaseOf(lo).name = t.value || "Phase"; touch(lo); return save(); }
+    if (lo && t.dataset.text) {
+      if (t.dataset.text === "steps") phaseOf(lo).steps = t.value.split("\n").map(x => x.trim()).filter(Boolean);
+      else if (t.dataset.text === "pnotes") phaseOf(lo).notes = t.value.trim();
+      else lo.notes = t.value.trim();
+      touch(lo); return save();
+    }
+    if (lo && t.dataset.afield) {
+      const al = lo.alternatives.find(x => x.id === t.closest("[data-aid]").dataset.aid);
+      if (al) { al[t.dataset.afield] = t.value; touch(lo); save(); }
+      return;
+    }
     const f = e.target.dataset.field;
     const l = selected();
     if (!f || !l) return;
@@ -553,8 +722,10 @@
   let pickerSlot = null;
   const picker = $("#picker");
 
-  function openPicker(slotKey) {
-    pickerSlot = SLOT_LIST.find(s => s.key === slotKey);
+  function openPicker(slotKey, alt) {
+    pickerSlot = alt
+      ? { key: null, cat: alt.cat, label: `alternative ${CATS[alt.cat].label.toLowerCase()}`, alt }
+      : SLOT_LIST.find(s => s.key === slotKey);
     $("#picker-title").textContent = `Choose ${pickerSlot.label}`;
     $("#picker-search").value = "";
     renderPicker();
@@ -564,11 +735,11 @@
 
   function renderPicker() {
     const l = selected();
-    const cur = l.slots[pickerSlot.key];
+    const cur = S(l)[pickerSlot.key];
     const q = $("#picker-search").value.trim().toLowerCase();
     // Items already used in a sibling slot of the same type (e.g. other curios) are marked
     const used = new Set(SLOT_LIST.filter(s => s.cat === pickerSlot.cat && s.key !== pickerSlot.key)
-      .map(s => l.slots[s.key] && l.slots[s.key].name).filter(Boolean));
+      .map(s => S(l)[s.key] && S(l)[s.key].name).filter(Boolean));
     const items = itemsFor(pickerSlot.cat).filter(it => !q || it.name.toLowerCase().includes(q));
     $("#picker-grid").innerHTML = items.map(it => {
       const ref = { cat: pickerSlot.cat, name: it.name, cid: it.cid };
@@ -620,12 +791,13 @@
       return;
     }
     const l = selected();
-    l.slots[pickerSlot.key] = cid ? { cat: pickerSlot.cat, name, cid } : { cat: pickerSlot.cat, name };
+    pickInto(l, cid ? { cat: pickerSlot.cat, name, cid } : { cat: pickerSlot.cat, name });
     touch(l); save(); picker.close(); render();
   });
   $("#picker-clear").addEventListener("click", () => {
     const l = selected();
-    delete l.slots[pickerSlot.key]; touch(l); save(); picker.close(); render();
+    if (pickerSlot.alt) { picker.close(); return; }
+    delete S(l)[pickerSlot.key]; touch(l); save(); picker.close(); render();
   });
   $("#picker-custom").addEventListener("click", () => openCustom(pickerSlot.cat));
 
@@ -660,7 +832,7 @@
     // If opened from a slot of the same type, put the new item straight into it.
     if (picker.open && pickerSlot && pickerSlot.cat === cat) {
       const l = selected();
-      l.slots[pickerSlot.key] = { cat, name, cid: item.id };
+      pickInto(l, { cat, name, cid: item.id }, true);
       touch(l);
       picker.close();
     }
