@@ -1,0 +1,77 @@
+name: Merge approved community builds
+
+# Checks Supabase for builds approved in the Admin tab and appends them to data/loadouts.json.
+# Runs every 5 minutes (GitHub may delay scheduled runs), on demand from the Actions tab, or
+# straight away when something sends a repository_dispatch "build-approved" event (for example
+# a Supabase database webhook; see DEPLOY.md).
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [build-approved]
+
+permissions:
+  contents: write
+  actions: write   # to start the Pages deploy after adding builds
+
+concurrency:
+  group: merge-approved-builds
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+      SUPABASE_ADMIN_TOKEN: ${{ secrets.SUPABASE_ADMIN_TOKEN }}
+    steps:
+      - name: Skip if not configured
+        id: cfg
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ] || [ -z "$SUPABASE_ADMIN_TOKEN" ]; then
+            echo "Supabase secrets not set; nothing to do."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.cfg.outputs.ok == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.cfg.outputs.ok == 'true'
+        with:
+          node-version: 20
+
+      - name: Add approved builds to loadouts.json
+        if: steps.cfg.outputs.ok == 'true'
+        run: node tools/merge_approved.mjs merge
+
+      - name: Commit and push
+        id: push
+        if: steps.cfg.outputs.ok == 'true'
+        run: |
+          if git diff --quiet -- data/loadouts.json; then
+            echo "No new builds."
+            exit 0
+          fi
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/loadouts.json
+          git commit -m "Add approved community builds"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Mark merged in Supabase
+        if: steps.cfg.outputs.ok == 'true'
+        run: node tools/merge_approved.mjs mark
+
+      # Pushes made with the built-in token don't start other workflows, so start the deploy by hand.
+      - name: Publish the site
+        if: steps.push.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref "${GITHUB_REF_NAME}"

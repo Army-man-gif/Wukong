@@ -49,3 +49,84 @@ New items on the wiki? Run this from the repo folder, then commit and push:
 ```powershell
 python tools/fetch_wiki.py
 ```
+
+## Community submissions (Supabase)
+
+Visitors can send a build from the **Submit a build** tab without an account. Submissions land in a Supabase table; you approve or reject them in the **Admin** tab, and a GitHub Action copies approved builds into `data/loadouts.json` and republishes the site.
+
+```
+visitor ──submit──▶ Supabase pending_builds (status: pending)
+you (Admin tab) ──approve──▶ status: approved
+GitHub Action (every 5 min) ──▶ appends to data/loadouts.json, commits, redeploys ──▶ status: merged
+```
+
+### 1. Supabase URL and anon key
+
+1. In Supabase, open your project → **Project Settings** → **API** (or **Data API**).
+2. Copy the **Project URL** (`https://<ref>.supabase.co`, without `/rest/v1/`) and the **anon public** key.
+3. Put both in `js/config.js` as `SUPABASE_URL` and `SUPABASE_ANON_KEY`. They're already filled in for this project.
+
+The anon key is meant to be public. The database rules only let it add pending builds; it can't read or change anything.
+
+### 2. Create the table and rules
+
+1. Supabase → **SQL Editor** → **New query**.
+2. Paste all of [`supabase/setup.sql`](supabase/setup.sql) and click **Run**. It's safe to run again, and it adapts a `pending_builds` table you already made (adds missing columns, replaces its old policies).
+3. Make an admin token: any long random string, 24+ characters. One way, in PowerShell:
+   ```powershell
+   [guid]::NewGuid().ToString("N") + [guid]::NewGuid().ToString("N")
+   ```
+4. Save it in Supabase by running this in the SQL Editor (with your token pasted in):
+   ```sql
+   insert into private.admin_token (id, token) values (1, 'YOUR-TOKEN')
+   on conflict (id) do update set token = excluded.token;
+   ```
+   Keep the token somewhere safe (a password manager). Don't commit it.
+
+What the rules do: anyone can **insert** a row, but only with status `pending`. **Reading** and **updating** rows need the request header `x-admin-token` to match the saved token. Nobody can delete through the API.
+
+### 3. Admin PIN
+
+Change `ADMIN_PIN` in `js/config.js` from `change-me` to your own PIN, then commit and push.
+
+The PIN only hides the Admin tab from casual visitors. Since `js/config.js` is public, it isn't real protection: the admin token from step 2 is. After the PIN, the Admin tab asks for the token once per browser session (tick **Remember on this device** to keep it).
+
+### 4. GitHub Action secrets
+
+The workflow [`.github/workflows/approve-build.yml`](.github/workflows/approve-build.yml) needs three secrets. On GitHub: repo → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**:
+
+| Name | Value |
+|---|---|
+| `SUPABASE_URL` | the Project URL from step 1 |
+| `SUPABASE_ANON_KEY` | the anon key from step 1 |
+| `SUPABASE_ADMIN_TOKEN` | the admin token from step 2 |
+
+Also check **Settings** → **Actions** → **General** → **Workflow permissions** is set to **Read and write permissions**, so the Action can commit `loadouts.json`.
+
+Until the secrets exist, the workflow runs and exits without doing anything.
+
+### Reviewing
+
+1. Open the site → **Admin** → PIN → token.
+2. Each pending build shows its items, tags, gating and notes. **Copy to my loadouts** opens it in your editor (in your browser only) so you can look closer.
+3. **Approve** or **Reject**. Approved builds move to "Approved, waiting to merge". Within about 5 minutes (GitHub can delay scheduled runs, sometimes 15+ minutes) the Action adds them to `loadouts.json`, marks them merged and redeploys. To skip the wait: **Actions** tab → **Merge approved community builds** → **Run workflow**.
+
+After the Action commits, run `git pull` before editing `loadouts.json` locally.
+
+### Optional: merge straight away with a Supabase webhook
+
+Instead of waiting for the 5-minute schedule, Supabase can poke GitHub when a row changes:
+
+1. On GitHub make a **fine-grained personal access token** for this repo only, with **Contents: Read and write**.
+2. Supabase → **Database** → **Webhooks** → **Create a new hook**: table `pending_builds`, event **Update**, type **HTTP Request**, method `POST`, URL `https://api.github.com/repos/Army-man-gif/Wukong/dispatches`.
+3. Headers: `Authorization: Bearer <your token>`, `Accept: application/vnd.github+json`, `Content-Type: application/json`.
+4. Body: `{"event_type": "build-approved"}`.
+
+The schedule keeps running as a backup either way.
+
+### Troubleshooting submissions
+
+- **"column … does not exist"** in the Admin tab or on submit: run `supabase/setup.sql` again.
+- **"null value in column …"** on submit: your old table has a required column this app doesn't fill. If it holds nothing you need, run `drop table public.pending_builds;` and then `setup.sql` again.
+- **Admin tab shows an empty list but you know there are submissions**: the token is wrong. Click **Forget token** and enter it again.
+- **Action fails with 401/403 from Supabase**: check the three secrets match `js/config.js` and the saved token.

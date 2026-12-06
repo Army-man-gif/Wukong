@@ -54,9 +54,9 @@ window.WukongStore = (() => {
     const findCustom = (cat, name) => customItems.find(c => c.cat === cat && c.name === name);
     const warnings = [];
 
-    // A slot set to "none" means "not relevant to this build" (shown as a faded "—"),
-    // which is different from a slot that's simply missing (not filled in yet).
-    // "relic": "none" marks every relic slot as not relevant.
+    // "Not relevant to this build" is a tag on a slot, separate from a slot that's simply
+    // missing (not filled in yet). "none" = not relevant and empty; "relic": "none" tags every
+    // relic slot; { "name": "Jingubang", "relevant": false } = an item that's there but doesn't matter.
     const parseSlots = (fileSlots, label, na) => {
       const slots = {};
       for (const [key, val] of Object.entries(fileSlots || {})) {
@@ -70,6 +70,7 @@ window.WukongStore = (() => {
         names.slice(0, count).forEach((name, idx) => {
           if (!name) return;
           if (isNone(name)) { if (na) na.push(`${cat}.${idx}`); return; }
+          if (typeof name === "object" && name.relevant === false && na) na.push(`${cat}.${idx}`);
           const n = typeof name === "object" ? name.name : String(name);
           const c = findCustom(cat, n);
           slots[`${cat}.${idx}`] = c ? { cat, name: n, cid: c.id } : { cat, name: n };
@@ -132,7 +133,8 @@ window.WukongStore = (() => {
           const skip = new Set(na || []);
           for (const [cat, count] of Object.entries(slotCounts)) {
             const names = Array.from({ length: count }, (_, i) =>
-              ((slots || {})[`${cat}.${i}`] || {}).name || (skip.has(`${cat}.${i}`) ? NONE : null));
+              { const n = ((slots || {})[`${cat}.${i}`] || {}).name, k = skip.has(`${cat}.${i}`);
+                return n ? (k ? { name: n, relevant: false } : n) : k ? NONE : null; });
             while (names.length && names[names.length - 1] === null) names.pop();
             if (!names.length) continue;
             out[cat] = count === 1 || (names.length === count && names.every(isNone)) ? names[0] : names;

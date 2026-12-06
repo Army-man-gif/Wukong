@@ -108,8 +108,10 @@
   function newPhase(name, slots = {}, na = []) { return { id: uid(), name, slots, na, steps: [], notes: "" }; }
   // Slot keys marked "not relevant to this build" in a phase (stored as "none" in loadouts.json).
   const naOf = ph => (ph.na = ph.na || []);
-  const isNa = (ph, key) => !ph.slots[key] && naOf(ph).includes(key);
-  const setNa = (ph, key, on) => { ph.na = naOf(ph).filter(k => k !== key); if (on) { ph.na.push(key); delete ph.slots[key]; } };
+  const isNa = (ph, key) => naOf(ph).includes(key);
+  const setNa = (ph, key, on) => { ph.na = naOf(ph).filter(k => k !== key); if (on) ph.na.push(key); };
+  // Slots that are tagged not relevant and have nothing in them don't count towards "x/y filled".
+  const naEmpty = ph => naOf(ph).filter(k => !ph.slots[k]).length;
 
   // ---------- gating: when a build / phase / item becomes available ----------
   const NG_LABELS = ["NG", "NG+1", "NG+2", "NG+3"];
@@ -125,8 +127,8 @@
   function itemGateSummary(l) {
     let chapter = 0, ng = -1;
     const names = [];
-    for (const ph of l.phases) for (const ref of Object.values(ph.slots)) {
-      const g = ref && (state.itemGates || {})[ref.name];
+    for (const ph of l.phases) for (const [key, ref] of Object.entries(ph.slots)) {
+      const g = ref && !isNa(ph, key) && (state.itemGates || {})[ref.name];
       if (!g) continue;
       if (+g.chapter > chapter) chapter = +g.chapter;
       if (g.ng !== undefined && g.ng !== null && g.ng !== "" && +g.ng > ng) ng = +g.ng;
@@ -146,7 +148,7 @@
   // Put a picked item where the picker was opened for: a slot, or an alternative.
   function pickInto(l, ref) {
     const alt = pickerSlot.alt;
-    if (!alt) { setNa(phaseOf(l), pickerSlot.key, false); S(l)[pickerSlot.key] = ref; return; }
+    if (!alt) { S(l)[pickerSlot.key] = ref; return; }
     const existing = alt.id && l.alternatives.find(a => a.id === alt.id);
     if (existing) Object.assign(existing, { slot: ref.cat, item: ref.name, cid: ref.cid });
     else l.alternatives.push({ id: uid(), slot: ref.cat, item: ref.name, cid: ref.cid, note: "", group: "" });
@@ -345,13 +347,13 @@
     const items = state.loadouts.filter(l => !q || l.name.toLowerCase().includes(q) || l.tags.some(t => t.toLowerCase().includes(q)));
     list.innerHTML = items.map(l => {
       const n = Object.values(F(l)).filter(Boolean).length;
-      const na = naOf(l.phases[l.phases.length - 1]).length;
+      const na = naEmpty(l.phases[l.phases.length - 1]);
       const pos = state.loadouts.indexOf(l);
       return `<li class="loadout-item ${l.id === state.selectedId ? "selected" : ""}" draggable="${q ? "false" : "true"}" data-id="${l.id}" tabindex="0">
         <span class="swatch" style="background:${esc(l.color)}"></span>
         <div class="li-body">
           <div class="li-name">${pos < 9 ? `<span style="color:var(--muted)">${pos + 1}.</span> ` : ""}${esc(l.name)}${l.id === state.equippedId ? '<span class="equipped-badge" title="Equipped">★ equipped</span>' : ""}</div>
-          <div class="li-meta">${n}/${SLOT_LIST.length - naOf(l.phases[l.phases.length - 1]).length} slots${l.tags.length ? " · " + esc(l.tags.join(", ")) : ""}</div>
+          <div class="li-meta">${n}/${SLOT_LIST.length - naEmpty(l.phases[l.phases.length - 1])} slots${l.tags.length ? " · " + esc(l.tags.join(", ")) : ""}</div>
         </div>
         <div class="li-btns">
           <button data-act="up" title="Move up" aria-label="Move ${esc(l.name)} up">▲</button>
@@ -424,6 +426,8 @@
     document.querySelectorAll(".views button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.view === state.view)));
     renderSidebar();
     const main = $("#main");
+    const community = { submit: renderSubmit, admin: renderAdmin }[state.view];
+    if (community) return community(main);
     if (!state.loadouts.length) {
       main.innerHTML = `<div class="empty"><h2>No loadouts yet</h2><p>Make your first build for the Destined One.</p>
         <button class="primary" data-act="new">+ Create loadout</button></div>`;
@@ -456,6 +460,7 @@
           <button class="equipped-btn ${isEq ? "on" : ""}" data-act="equip">${isEq ? "★ Equipped" : "☆ Equip"}</button>
           <button data-act="dup">Duplicate</button>
           <button data-act="compare">Compare</button>
+          <button data-act="share" title="Send this build to the community review queue">Submit</button>
           <button class="danger" data-act="delete">Delete</button>
         </div>
       </div>
@@ -581,18 +586,13 @@
     const badge = !changed ? "" : !ref ? "removed" : before ? "swapped" : "added";
     const link = wikiLink(ref);
     const gate = ref && gateParts((state.itemGates || {})[ref.name]);
-    if (na) return `<div class="slot na ${changed ? "changed" : ""}" data-slot="${s.key}" tabindex="0" role="button" aria-label="${esc(s.label)}: not relevant to this build" title="Not relevant to this build. Click to pick an item.">
-      <span class="slot-label">${esc(s.label)}</span>
-      ${badge ? `<span class="slot-badge ${badge}">${badge}</span>` : ""}
-      <span class="thumb na-mark" aria-hidden="true">—</span>
-      <span class="slot-name">Not relevant</span>
-    </div>`;
-    return `<div class="slot ${ref ? "filled" : "unfilled"} ${changed ? "changed" : ""}" data-slot="${s.key}" tabindex="0" role="button" aria-label="${esc(s.label)}: ${esc(ref ? ref.name : "not filled yet")}${badge ? ", " + badge : ""}">
+    return `<div class="slot ${ref ? "filled" : na ? "na-empty" : "unfilled"} ${na ? "na" : ""} ${changed ? "changed" : ""}" data-slot="${s.key}" tabindex="0" role="button" aria-label="${esc(s.label)}: ${esc(ref ? ref.name : na ? "nothing needed" : "not filled yet")}${na ? ", not relevant to this build" : ""}${badge ? ", " + badge : ""}">
+      ${na ? '<span class="na-tag" title="Not relevant to this build: anything works here">Not relevant</span>' : ""}
       <span class="slot-label">${esc(s.label)}</span>
       ${badge ? `<span class="slot-badge ${badge}">${badge}</span>` : ""}
       ${gate && gate.length ? `<span class="slot-gate" title="Available: ${esc(gate.join(", "))}">${esc(gate[0])}</span>` : ""}
-      ${thumb(ref)}
-      <span class="slot-name">${ref ? esc(ref.name) : '<span style="color:var(--muted)">Not filled yet</span>'}</span>
+      ${ref || !na ? thumb(ref) : '<span class="thumb na-mark" aria-hidden="true">—</span>'}
+      <span class="slot-name">${ref ? esc(ref.name) : na ? '<span style="color:var(--muted)">Anything</span>' : '<span style="color:var(--muted)">Not filled yet</span>'}</span>
       ${changed && before ? `<span class="slot-was" title="Before: ${esc(before.name)}">was ${esc(before.name)}</span>` : ""}
       ${ref ? `<button class="slot-x" data-act="unslot" title="Remove" aria-label="Remove ${esc(ref.name)}">✕</button>` : ""}
       ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener" class="hint" style="font-size:10px" data-act="wiki">wiki ↗</a>` : ""}
@@ -661,6 +661,11 @@
       </tbody></table>`;
   }
 
+  // Community submissions and the admin review panel live in js/community.js.
+  const communityCtx = () => ({ state, SLOT_LIST, GROUPS, CATS, itemsFor, esc, thumb, toast, rerender: render, Store, save });
+  function renderSubmit(main) { window.WukongCommunity.renderSubmit(main, communityCtx()); }
+  function renderAdmin(main) { window.WukongCommunity.renderAdmin(main, communityCtx()); }
+
   // N-way stat comparison lives in js/compare.js.
   function renderCompare(main) {
     window.WukongCompare.render(main, { state, SLOT_LIST, esc, thumb, save, rerender: render });
@@ -683,7 +688,8 @@
       if (a === "up" || a === "down") return moveLoadout(rowId, a === "up" ? -1 : 1);
       if (a === "open") return select(rowId, "detail");
       if (a === "compare") { state.compare = [{ id: l.id }]; state.view = "compare"; save(); return render(); }
-      if (a === "swap") { state.compare.reverse(); save(); return render(); }
+      if (a === "share") { window.WukongCommunity.startFrom(l, communityCtx()); state.view = "submit"; save(); return render(); }
+        if (a === "swap") { state.compare.reverse(); save(); return render(); }
       if (a === "phase") { state.phaseSel[l.id] = +act.dataset.i; return render(); }
       if (a === "phase-add") {
         const cur = phaseOf(l);
@@ -809,6 +815,11 @@
       ? { key: null, cat: alt.cat, label: `alternative ${CATS[alt.cat].label.toLowerCase()}`, alt }
       : SLOT_LIST.find(s => s.key === slotKey);
     $("#picker-title").textContent = `Choose ${pickerSlot.label}`;
+    const naBtn = $("#picker-na");
+    const tagged = !alt && isNa(phaseOf(selected()), slotKey);
+    naBtn.hidden = !!alt;
+    naBtn.textContent = tagged ? "Mark as relevant" : "Mark not relevant";
+    naBtn.classList.toggle("on", tagged);
     $("#picker-search").value = "";
     renderPicker();
     picker.showModal();
@@ -884,7 +895,7 @@
   $("#picker-na").addEventListener("click", () => {
     const l = selected();
     if (pickerSlot.alt) { picker.close(); return; }
-    setNa(phaseOf(l), pickerSlot.key, true); touch(l); save(); picker.close(); render();
+    setNa(phaseOf(l), pickerSlot.key, !isNa(phaseOf(l), pickerSlot.key)); touch(l); save(); picker.close(); render();
   });
   $("#picker-custom").addEventListener("click", () => openCustom(pickerSlot.cat));
 

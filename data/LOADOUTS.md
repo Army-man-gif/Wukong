@@ -124,9 +124,13 @@ Item names must match the wiki names in `data/catalog.js` to get the wiki image.
 
 ## Not relevant vs not filled yet
 
+"Not relevant" is a tag on a slot: the slot still works normally, the tag just says the build doesn't care what goes there.
+
 - Leave a slot out (or `null`) when it just hasn't been filled in yet. It shows as a dashed "Not filled yet" slot.
-- Set it to `"none"` when it doesn't matter for the build. It shows as a faded "—  Not relevant" slot.
-  `"relic": "none"` marks every relic slot; inside a list, `["Cat Eye Beads", "none", "none"]` marks single slots.
+- `"none"`: not relevant, nothing in it. `"relic": "none"` tags every relic slot; inside a list, `["Cat Eye Beads", "none"]` tags single slots.
+- `{ "name": "Agate Jar", "relevant": false }`: an item is there, but anything works in that slot.
+
+In the app, open a slot and use "Mark not relevant" / "Mark as relevant". "Not filled yet" clears both the item and the tag.
 
 ## Gating: when a build becomes available
 
