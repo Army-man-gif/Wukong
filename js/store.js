@@ -8,8 +8,9 @@
  *              straight back to data/loadouts.json, and hand edits to that file
  *              show up in the open app within a couple of seconds.
  *  - "static": GitHub Pages or any plain web server. loadouts.json is read on
- *              load; UI edits are kept in this browser (localStorage). Use
- *              "Download loadouts.json" and commit it to publish them.
+ *              load; UI edits are kept in this browser (localStorage) and
+ *              survive a refresh. "Reset builds" drops them. Use "Download
+ *              loadouts.json" and commit it to publish them.
  *  - "local":  index.html opened straight from disk (file://). Browsers block
  *              reading files there, so it's localStorage only.
  *
@@ -22,16 +23,16 @@ window.WukongStore = (() => {
   const FILE_URL = "data/loadouts.json";
   const API_URL = "api/loadouts";
   const LOCAL_KEY = "wukong-loadouts-v1";
-  // Public site (static mode): a visitor's edits live in sessionStorage and are cleared on every
-  // load, so a refresh or closing the tab discards them. Only submitted + approved changes last.
-  // Opened from disk (local mode) keeps using localStorage, as before.
-  const box = () => (mode === "static" ? sessionStorage : localStorage);   // static/local mode copy of the loadouts.json data
+  // Public site (static mode) and opened-from-disk (local mode): a visitor's edits are kept in
+  // localStorage, so they survive a refresh. reset() drops them and goes back to the published file.
   const UI_KEY = "wukong-ui-v1";            // view settings
   const SCHEMA = 1;
 
   let mode = "local";
   let version = null;         // file version from the server (mtime), for change detection
   let fileSig = null;         // signature of the deployed loadouts.json (static mode)
+  let publishedText = null;   // the deployed loadouts.json itself (static mode), for reset()
+  let publishedNorm = null;   // the same, as toFile() writes it: edits equal to it aren't stored
   let slotCounts = {};        // { weapon: 1, curio: 4, ... } supplied by the app
   let saveTimer = null;
   let pending = null;
@@ -214,14 +215,15 @@ window.WukongStore = (() => {
           const json = JSON.parse(text);
           mode = "static";
           fileSig = sig(text);
-          sessionStorage.removeItem(LOCAL_KEY);   // a refresh starts from the published builds
-          localStorage.removeItem(LOCAL_KEY);     // and drop copies older versions kept for good
+          publishedText = text;
+          const published = fromFile(json);
+          publishedNorm = JSON.stringify(toFile(published.data));
           const local = readLocal();
           if (local && local.edited) {
             result = fromFile(local.data);
             if (local.fileSig !== fileSig) { result.newerFile = true; result.fileText = text; }
           } else {
-            result = fromFile(json);
+            result = published;
           }
         } catch (e) { console.warn("Could not read", FILE_URL, e); }
       }
@@ -238,7 +240,7 @@ window.WukongStore = (() => {
 
   function readLocal() {
     try {
-      const raw = box().getItem(LOCAL_KEY);
+      const raw = localStorage.getItem(LOCAL_KEY);
       if (!raw) return null;
       const parsed = JSON.parse(raw);
       // The first version of the app stored its whole state here with position-keyed slots.
@@ -294,7 +296,10 @@ window.WukongStore = (() => {
 
   function writeLocal(data) {
     try {
-      box().setItem(LOCAL_KEY, JSON.stringify({ data, edited: true, fileSig }));
+      // Nothing changed from the published builds (e.g. only the view was switched): store nothing,
+      // so a later update to the published file loads without asking.
+      if (mode === "static" && publishedNorm && JSON.stringify(data) === publishedNorm) return localStorage.removeItem(LOCAL_KEY);
+      localStorage.setItem(LOCAL_KEY, JSON.stringify({ data, edited: true, fileSig }));
     } catch {
       statusHandler("Browser storage is full. Remove some uploaded images or export a backup.");
     }
@@ -302,8 +307,16 @@ window.WukongStore = (() => {
 
   // Static mode: drop this browser's edits and take the published file.
   function useFile(text) {
-    box().removeItem(LOCAL_KEY);
+    localStorage.removeItem(LOCAL_KEY);
     return fromFile(JSON.parse(text));
+  }
+
+  // Static mode: forget every edit made in this browser and reload the published builds.
+  function reset() {
+    clearTimeout(saveTimer);
+    pending = null;
+    localStorage.removeItem(LOCAL_KEY);
+    return publishedText ? fromFile(JSON.parse(publishedText)) : null;
   }
 
   // ---------- watching the file (file mode) ----------
@@ -336,7 +349,7 @@ window.WukongStore = (() => {
   window.addEventListener("beforeunload", () => { if (pending) flush(); });
 
   return {
-    init, save, flush, download, useFile, fromFile, toFile,
+    init, save, flush, download, useFile, reset, fromFile, toFile,
     get mode() { return mode; },
   };
 })();

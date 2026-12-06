@@ -408,3 +408,12 @@ table.list .relic-chips { margin: 0; max-width: 260px; }
 .gauntlet-note .gauntlet-lock { font-size: 16px; line-height: 1.2; }
 .gauntlet-note > div { flex: 1; }
 .gauntlet-note .icon { padding: 2px 8px; }
+
+/* favorites */
+.card-badges { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.fav-btn { border: none; background: transparent; padding: 0 4px; color: var(--muted); font-size: 18px; line-height: 1; }
+.fav-btn:hover, .fav-btn.on { color: #e0607e; }
+.editor-actions .fav-btn, .row-btns .fav-btn { font-size: inherit; border: 1px solid var(--line); padding: revert; }
+.editor-actions .fav-btn { padding: 6px 12px; }
+.fav-mark { color: #e0607e; font-size: 11px; margin-left: 4px; }
+.fav-hint { margin-bottom: 12px; }

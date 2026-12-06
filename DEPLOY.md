@@ -40,7 +40,7 @@ Your site address will be:
 
 ## Your data on the live site
 
-On the live site, visitors' edits are temporary: they're kept in the tab's sessionStorage and thrown away on refresh or when the tab closes. The editor says so in a banner. To keep a change, send it from **Submit for review**; it goes live for everyone once you approve it in **Admin**.
+On the live site, visitors' edits are kept in their own browser (localStorage), so they survive a refresh, but nobody else sees them. The editor says so in a banner, and **Reset builds** in the top bar drops them and loads the published builds again. Builds a visitor marks with ♥ show up in their **Favorites** tab, also kept in their browser. To keep a change, send it from **Submit for review**; it goes live for everyone once you approve it in **Admin**.
 
 Running `start.bat` edits `data/loadouts.json` directly, and opening `index.html` straight from disk keeps edits in that browser's localStorage.
 

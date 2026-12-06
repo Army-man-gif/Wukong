@@ -82,6 +82,34 @@
 
   function save() { Store.save(state); }
 
+  // ---------- favorites ----------
+  // Builds starred with ♥, kept in this browser only (by build id), separate from the build data,
+  // so "Reset builds" keeps them.
+  const FAV_KEY = "wukong-favorites-v1";
+  const favs = (() => { try { return new Set(JSON.parse(localStorage.getItem(FAV_KEY)) || []); } catch { return new Set(); } })();
+  const isFav = id => favs.has(id);
+  function toggleFav(id) {
+    const l = byId(id);
+    if (!l) return;
+    if (favs.has(id)) favs.delete(id); else favs.add(id);
+    try { localStorage.setItem(FAV_KEY, JSON.stringify([...favs])); } catch { /* full */ }
+    render();
+    toast(favs.has(id) ? `Added "${l.name}" to Favorites.` : `Removed "${l.name}" from Favorites.`);
+  }
+  const favBtn = (id, label) => `<button class="fav-btn ${isFav(id) ? "on" : ""}" data-act="fav" aria-pressed="${isFav(id)}"
+    title="${isFav(id) ? "Remove from Favorites" : "Add to Favorites"}">${isFav(id) ? "♥" : "♡"}${label ? " Favorite" : ""}</button>`;
+
+  // Static site: drop this browser's edits and go back to the published builds.
+  function resetBuilds() {
+    if (!confirm("Reset to the published builds?\nEvery edit you made in this browser is removed. Your favorites are kept.")) return;
+    const r = Store.reset();
+    if (!r) return;
+    applyData(r.data);
+    setStatus(null);
+    render();
+    toast("Back to the published builds.");
+  }
+
   // Banner under the top bar for save problems and file notices.
   function setStatus(msg, actions = []) {
     const bar = $("#status");
@@ -433,7 +461,7 @@
       return `<li class="loadout-item ${l.id === state.selectedId ? "selected" : ""}" draggable="${q ? "false" : "true"}" data-id="${l.id}" tabindex="0">
         <span class="swatch" style="background:${esc(l.color)}"></span>
         <div class="li-body">
-          <div class="li-name">${pos < 9 ? `<span style="color:var(--muted)">${pos + 1}.</span> ` : ""}${esc(l.name)}${l.id === state.equippedId ? '<span class="equipped-badge" title="Equipped">★ equipped</span>' : ""}</div>
+          <div class="li-name">${pos < 9 ? `<span style="color:var(--muted)">${pos + 1}.</span> ` : ""}${esc(l.name)}${isFav(l.id) ? '<span class="fav-mark" title="Favorite">♥</span>' : ""}${l.id === state.equippedId ? '<span class="equipped-badge" title="Equipped">★ equipped</span>' : ""}</div>
           <div class="li-meta">${n}/${SLOT_LIST.length - naEmpty(l.phases[l.phases.length - 1])} slots${l.tags.length ? " · " + esc(l.tags.join(", ")) : ""}</div>
         </div>
         <div class="li-btns">
@@ -515,7 +543,7 @@
         <button class="primary" data-act="new">+ Create loadout</button></div>`;
       return;
     }
-    ({ detail: renderDetail, grid: renderGrid, list: renderList, compare: renderCompare }[state.view] || renderDetail)(main);
+    ({ detail: renderDetail, grid: renderGrid, favorites: renderFavorites, list: renderList, compare: renderCompare }[state.view] || renderDetail)(main);
   }
 
   function renderDetail(main) {
@@ -535,8 +563,9 @@
     const multi = l.phases.length > 1;
     return `
       ${!review && Store.mode === "static" ? `<div class="edit-warning" role="note">
-        <b>Your edits aren't saved.</b> They're lost when you refresh or close this tab unless you send them from
-        <a href="#" data-act="go-submit">Submit for review</a>, and they only go live for everyone once an admin approves them.
+        <b>Your edits are saved in this browser only.</b> They stay after a refresh, but nobody else sees them until you send them from
+        <a href="#" data-act="go-submit">Submit for review</a> and an admin approves them.
+        <a href="#" data-act="reset-builds">Reset builds</a> to go back to the published ones.
       </div>` : ""}
       ${gauntletBanner(gauntletItemsIn(l), false)}
       <div class="editor-head">
@@ -551,6 +580,7 @@
         </div>
         ${review ? "" : `<div class="editor-actions">
           <button class="equipped-btn ${isEq ? "on" : ""}" data-act="equip">${isEq ? "★ Equipped" : "☆ Equip"}</button>
+          ${favBtn(l.id, true)}
           <button data-act="dup">Duplicate</button>
           <button data-act="compare">Compare</button>
           <button data-act="share" title="Send this build to the community review queue">Submit</button>
@@ -713,12 +743,24 @@
   }
 
   function renderGrid(main) {
-    main.innerHTML = `${gauntletBanner([...new Set(state.loadouts.flatMap(gauntletItemsIn))], true)}<div class="cards">${state.loadouts.map(l => {
+    main.innerHTML = `${gauntletBanner([...new Set(state.loadouts.flatMap(gauntletItemsIn))], true)}${cardsHtml(state.loadouts)}`;
+  }
+
+  function renderFavorites(main) {
+    const list = state.loadouts.filter(l => isFav(l.id));
+    main.innerHTML = list.length
+      ? `<p class="hint fav-hint">Your favorite builds. Click ♥ on a card to remove it. Favorites are kept in this browser.</p>${cardsHtml(list)}`
+      : `<div class="empty"><h2>No favorites yet</h2><p>Click ♡ on any build in the Grid to save it here.</p>
+          <button class="primary" data-act="go-grid">Browse builds</button></div>`;
+  }
+
+  function cardsHtml(loadouts) {
+    return `<div class="cards">${loadouts.map(l => {
       const w = F(l)["weapon.0"];
       const n = Object.values(F(l)).filter(Boolean).length;
       const na = naEmpty(l.phases[l.phases.length - 1]);
       return `<article class="card" style="--accent:${esc(l.color)}" data-id="${l.id}" tabindex="0">
-        <h3><span>${esc(l.name)}</span>${l.id === state.equippedId ? '<span class="equipped-badge">★</span>' : ""}</h3>
+        <h3><span>${esc(l.name)}</span><span class="card-badges">${l.id === state.equippedId ? '<span class="equipped-badge" title="Equipped">★</span>' : ""}${favBtn(l.id)}</span></h3>
         <div class="hero">${thumb(w)}<div><div>${w ? esc(w.name) : '<span style="color:var(--muted)">No staff</span>'}</div>
           <div class="stats">${n}/${SLOT_LIST.length - na} slots filled${na ? ` · ${na} not relevant` : ""}${l.phases.length > 1 ? ` · <span class="phase-pill">${l.phases.map(p => esc(p.name)).join(" → ")}</span>` : ""}</div></div></div>
         <div class="icons">${loadoutIcons(l)}</div>
@@ -751,6 +793,7 @@
           <button data-act="up" title="Move up" aria-label="Move up">▲</button>
           <button data-act="down" title="Move down" aria-label="Move down">▼</button>
           <button data-act="equip">${l.id === state.equippedId ? "★" : "☆"}</button>
+          ${favBtn(l.id)}
           <button data-act="dup" title="Duplicate">⧉</button>
           <button class="danger" data-act="delete" title="Delete" aria-label="Delete">🗑</button>
         </div></td>
@@ -785,6 +828,9 @@
       e.preventDefault();
       if (a === "hide-gauntlet-note") { localStorage.setItem("wukong-gauntlet-note-hidden", "1"); return render(); }
       if (a === "new") return createLoadout();
+      if (a === "fav") return toggleFav(rowId || l.id);
+      if (a === "reset-builds") return resetBuilds();
+      if (a === "go-grid") { state.view = "grid"; save(); return render(); }
       if (a === "equip") return equip(rowId || l.id);
       if (a === "dup") return duplicateLoadout(rowId || l.id);
       if (a === "delete") return deleteLoadout(rowId || l.id);
@@ -1064,6 +1110,7 @@
   $("#btn-images").addEventListener("click", refreshWikiImages);
 
   $("#btn-export").addEventListener("click", () => Store.download(state));
+  $("#btn-reset").addEventListener("click", resetBuilds);
 
   $("#file-import").addEventListener("change", async e => {
     const file = e.target.files[0];
@@ -1107,7 +1154,7 @@
   // ---------- start-up ----------
   const MODE_TEXT = {
     file: ["Saving to data/loadouts.json", "Every change is written to data/loadouts.json. Edits made to that file directly appear here within 2 seconds."],
-    static: ["Not saved: submit to keep", "Your edits only last until you refresh or close this tab. Send them from “Submit for review”; they go live once an admin approves them."],
+    static: ["Saved in this browser", "Your edits are kept in this browser, even after a refresh, but only you see them. Send them from “Submit for review”; they go live once an admin approves them. “Reset builds” goes back to the published builds."],
     local: ["Saved in this browser", "Opened straight from disk, so loadouts.json can't be read. Run start.bat to save to the file."],
   };
 
@@ -1135,6 +1182,7 @@
     $("#mode").textContent = label;
     $("#mode").title = tip;
     $("#mode").dataset.mode = result.mode;
+    $("#btn-reset").hidden = result.mode !== "static";
     render();
     result.warnings.forEach(w => console.warn(w));
     if (result.error) setStatus(`${result.error}. Fix it and the app reloads on its own; edits here won't save until then.`);
