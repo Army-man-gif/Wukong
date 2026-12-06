@@ -1163,6 +1163,179 @@
           "Tongue of A Connoisseur"
         ]
       }
+    },
+    {
+      "id": "glass-cannon-little-defence",
+      "name": "Glass Cannon build - unoptimised - with a little defence",
+      "color": "#d0703a",
+      "created": 1796521853447,
+      "updated": 1796521853447,
+      "tags": [
+        "glass-cannon",
+        "defense",
+        "crit",
+        "cheese",
+        "spellbind"
+      ],
+      "notes": [
+        "Less risky version of the Glass Cannon Build: a little damage traded for passive damage reduction and real heals, so one hit doesn't end the run.",
+        "Earth Rakshasa and Wind Tamer are both passive damage reduction, replacing Snake Sheriff and Weaver's Needle.",
+        "Supreme Gourd with Loong Balm gives real heals, and Tongue of A Connoisseur stretches them further.",
+        "Qing Mallet is for seeing through.",
+        "Curios aren't too important here: after Tiger Tendon Belt, 2 Cat Eye Beads and Stone Tiger Tally, fill the rest with Cat Eye Beads and Beast Buddhas, depending on how many slots you have."
+      ],
+      "phases": [
+        {
+          "name": "Setup",
+          "steps": [
+            "Equip the setup gear below (check the curio line-up).",
+            "Use the Incense Trail Talisman to trigger the Preservation Orb glitch.",
+            "Swap the Preservation Orb for a second Back Scratcher.",
+            "Optional: pop a Tonifying Decoction and a Essence Decoction.",
+            "Cast Spell Binder.",
+            "Go to the next phase: swap to the attack gear."
+          ],
+          "notes": [
+            "Same Spellbinder glitch setup as the Spellbinder Tank."
+          ],
+          "slots": {
+            "weapon": "Qing Mallet",
+            "headgear": "Golden Feng-Tail Crown",
+            "chest": "Red Silk Robe of Opulence",
+            "arms": "Armguard of Opulence",
+            "legs": "Lotus Silk Cloudtreaders",
+            "gourd": "none",
+            "drink": "Loong Balm",
+            "soak": [
+              "Purple-Veined Peach Pit",
+              "none",
+              "none",
+              "none"
+            ],
+            "curio": [
+              "Thunderflame Seal",
+              "Thunderflame Seal",
+              "Thunderflame Seal",
+              "Back Scratcher",
+              "Preservation Orb"
+            ],
+            "vessel": "none",
+            "spirit": "Gore-Eye Daoist (Spirit)",
+            "transformation": "none",
+            "spell": [
+              "Spell Binder",
+              "none",
+              "none",
+              "none"
+            ],
+            "relic": [
+              "Envious Tongue",
+              "none",
+              "none",
+              "none",
+              "none",
+              "none"
+            ],
+            "keyitem": [
+              "Incense Trail Talisman",
+              "none"
+            ],
+            "consumable": [
+              "Tonifying Decoction",
+              "Essence Decoction",
+              "none",
+              "none"
+            ]
+          }
+        },
+        {
+          "name": "Attack",
+          "steps": [
+            "After the spellbinding cheese, switch to this gear.",
+            "Keep Life-Saving Strand and Spell Binder.",
+            "Don't get hit."
+          ],
+          "notes": [],
+          "slots": {
+            "weapon": "Qing Mallet",
+            "headgear": "Yaksha Mask of Outrage",
+            "chest": "Embroidered Shirt of Outrage",
+            "arms": "Yaksha Bracers of Outrage",
+            "legs": "Yaksha Greaves of Outrage",
+            "gourd": "Supreme Gourd",
+            "drink": "Loong Balm",
+            "soak": [
+              "Tiger Relic",
+              "Tiger Relic",
+              "Tiger Relic",
+              "Guanyin's Willow Leaf"
+            ],
+            "curio": [
+              "Tiger Tendon Belt",
+              "Cat Eye Beads",
+              "Cat Eye Beads",
+              "Stone Tiger Tally",
+              "Beast Buddha"
+            ],
+            "vessel": "Wind Tamer",
+            "spirit": "Earth Rakshasa (Spirit)",
+            "transformation": "none",
+            "spell": [
+              "Life-Saving Strand",
+              "Spell Binder",
+              "none",
+              "none"
+            ],
+            "relic": [
+              "Envious Tongue",
+              "none",
+              "none",
+              "none",
+              "none",
+              "none"
+            ],
+            "keyitem": "none",
+            "consumable": "none"
+          }
+        }
+      ],
+      "alternatives": [
+        {
+          "slot": "spirit",
+          "item": "Snake Sheriff (Spirit)",
+          "group": "Full glass cannon",
+          "note": "More damage, 0 defense (the optimised Glass Cannon Build)"
+        },
+        {
+          "slot": "vessel",
+          "item": "Weaver's Needle",
+          "group": "Full glass cannon",
+          "note": "Crit chance instead of damage reduction"
+        },
+        {
+          "slot": "gourd",
+          "item": "Immortal Blessing Gourd",
+          "group": "Full glass cannon",
+          "note": "The original glass cannon gourd"
+        },
+        {
+          "slot": "drink",
+          "item": "Jade Dew",
+          "group": "Even safer",
+          "note": "If really unsure: your original gourd's drink at max upgrade"
+        },
+        {
+          "slot": "curio",
+          "item": "Cat Eye Beads",
+          "group": "Curio filler",
+          "note": "Fill extra slots with Cat Eye Beads or Beast Buddhas"
+        }
+      ],
+      "relicOptions": {
+        "Envious Tongue": [
+          "Tongue of A Connoisseur"
+        ]
+      }
     }
   ],
   "customItems": [],
