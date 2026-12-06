@@ -452,7 +452,7 @@ window.WukongCommunity = (() => {
     if (!adminToken()) {
       main.innerHTML = `<form class="community narrow" id="token-form">
         <h2>Access token</h2>
-        <input type="password" id="admin-token" aria-label="Access token" autocomplete="off" required minlength="24">
+        <input type="password" id="admin-token" aria-label="Access token" autocomplete="off">
         <p class="hint" id="token-msg"></p>
         <button class="primary">Continue</button>
       </form>`;
