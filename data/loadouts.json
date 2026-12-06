@@ -1128,30 +1128,6 @@
       ],
       "alternatives": [
         {
-          "slot": "spirit",
-          "item": "Earth Rakshasa (Spirit)",
-          "group": "Less dangerous variant",
-          "note": "Passive damage reduction instead of Snake Sheriff"
-        },
-        {
-          "slot": "vessel",
-          "item": "Wind Tamer",
-          "group": "Less dangerous variant",
-          "note": "Passive damage reduction instead of Weaver's Needle"
-        },
-        {
-          "slot": "gourd",
-          "item": "Supreme Gourd",
-          "group": "Less dangerous variant",
-          "note": "With Loong Balm, for real heals"
-        },
-        {
-          "slot": "drink",
-          "item": "Jade Dew",
-          "group": "Less dangerous variant",
-          "note": "If really unsure: your original gourd's drink at max upgrade"
-        },
-        {
           "slot": "curio",
           "item": "Cat Eye Beads",
           "group": "Curio filler",
