@@ -31,7 +31,7 @@ alter table public.pending_builds
 
 -- Columns left over from an older version of this table must not block inserts:
 -- make any NOT NULL column this app doesn't fill optional (no data is changed).
-do $
+do $$
 declare col record;
 begin
   for col in
@@ -42,7 +42,7 @@ begin
   loop
     execute format('alter table public.pending_builds alter column %I drop not null', col.column_name);
   end loop;
-end $;
+end $$;
 
 -- Size and value limits (re-created so re-running stays clean).
 alter table public.pending_builds drop constraint if exists pending_builds_limits;
@@ -68,14 +68,14 @@ create table if not exists private.admin_token (
 
 -- Lets tools/set-admin-token.ps1 change the token. Only the service_role key can call it.
 create or replace function public.set_admin_token(new_token text) returns void
-language plpgsql security definer set search_path = '' as $
+language plpgsql security definer set search_path = '' as $$
 begin
   if char_length(coalesce(new_token, '')) < 24 then
     raise exception 'admin token must be at least 24 characters';
   end if;
   insert into private.admin_token (id, token) values (1, new_token)
   on conflict (id) do update set token = excluded.token;
-end $;
+end $$;
 revoke all on function public.set_admin_token(text) from public, anon, authenticated;
 grant execute on function public.set_admin_token(text) to service_role;
 
