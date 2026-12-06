@@ -25,8 +25,8 @@
     transformation: { label: "Transformation", src: "spell", filter: n => TRANSFORMS.has(n) },
     spell: { label: "Spell", src: "spell", filter: n => !TRANSFORMS.has(n) },
     relic: { label: "Relic", src: "relic" },
-    keyitem: { label: "Key item", src: null },
-    consumable: { label: "Consumable", src: null },
+    keyitem: { label: "Key item", src: "keyitem" },
+    consumable: { label: "Consumable", src: "consumable" },
   };
 
   const GROUPS = [

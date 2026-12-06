@@ -1515,5 +1515,309 @@ window.WUKONG_CATALOG = {
    "img": "https://static.wikia.nocookie.net/blackmythwukong/images/a/a7/Violet_Hail.png/revision/latest/scale-to-width-down/256?cb=20240910123449",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Violet_Hail"
   }
+ ],
+ "keyitem": [
+  {
+   "name": "Arhat Gold Piece",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/9/90/Arhat_Gold_Piece.jpg/revision/latest/scale-to-width-down/256?cb=20240822174857",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Arhat_Gold_Piece"
+  },
+  {
+   "name": "Blood Stained Needle",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/2/2d/Blood_Stained_Needle.jpg/revision/latest/scale-to-width-down/256?cb=20240903210846",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Blood_Stained_Needle"
+  },
+  {
+   "name": "Buddha's Eyeball",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/8/85/Buddha%27s_Eyeball.jpg/revision/latest/scale-to-width-down/256?cb=20240822224339",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Buddha%27s_Eyeball"
+  },
+  {
+   "name": "Incense Trail Talisman",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/2/2b/Incense_Trail_Talisman.jpg/revision/latest/scale-to-width-down/256?cb=20240820080448",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Incense_Trail_Talisman"
+  },
+  {
+   "name": "Keeness of Tiger",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/9/98/Keeness_of_Tiger.jpg/revision/latest/scale-to-width-down/256?cb=20240822224458",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Keeness_of_Tiger"
+  },
+  {
+   "name": "Loong Scales",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/8/81/Loong_Scales.jpg/revision/latest/scale-to-width-down/256?cb=20240821160127",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Loong_Scales"
+  },
+  {
+   "name": "Old Rattle-Drum",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/7/72/Old_Rattle-Drum.jpg/revision/latest/scale-to-width-down/256?cb=20240824195237",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Old_Rattle-Drum"
+  },
+  {
+   "name": "Past-Echo",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/3/3f/Past-Echo.jpg/revision/latest/scale-to-width-down/256?cb=20240901214714",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Past-Echo"
+  },
+  {
+   "name": "Proto-Amourworm",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/b/ba/Proto-Amourworm.jpg/revision/latest/scale-to-width-down/256?cb=20240831181311",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Proto-Amourworm"
+  },
+  {
+   "name": "Pungent Flesh Chunk",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/5/5e/Pungent_Flesh_Chunk.jpg/revision/latest/scale-to-width-down/256?cb=20240914195617",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Pungent_Flesh_Chunk"
+  },
+  {
+   "name": "Rice Cocoons",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/d/df/Rice_Cocoons.jpg/revision/latest/scale-to-width-down/256?cb=20240831170928",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Rice_Cocoons"
+  },
+  {
+   "name": "Skandha of Choice",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/f/fd/Skandha_of_Choice.jpg/revision/latest/scale-to-width-down/256?cb=20240904210221",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Skandha_of_Choice"
+  },
+  {
+   "name": "Skandha of Consciousness",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/2/22/Skandha_of_Consciousness.jpg/revision/latest/scale-to-width-down/256?cb=20240912171551",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Skandha_of_Consciousness"
+  },
+  {
+   "name": "Skandha of Feeling",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/6a/Skandha_of_Feeling.jpg/revision/latest/scale-to-width-down/256?cb=20240823192340",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Skandha_of_Feeling"
+  },
+  {
+   "name": "Skandha of Form",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/68/Skandha_of_Form.jpg/revision/latest/scale-to-width-down/256?cb=20240820084715",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Skandha_of_Form"
+  },
+  {
+   "name": "Skandha of Thought",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/5/50/Skandha_of_Thought.jpg/revision/latest/scale-to-width-down/256?cb=20240828171840",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Skandha_of_Thought"
+  },
+  {
+   "name": "Sobering Stone",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/b/b8/Sobering_Stone.jpg/revision/latest/scale-to-width-down/256?cb=20240823203134",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Sobering_Stone"
+  },
+  {
+   "name": "Special-Made Bone-Strengthening Pellet",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/3/36/Special-made_Bone_-Strengthening_Pellet.jpg/revision/latest/scale-to-width-down/256?cb=20240829204356",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Special-Made_Bone-Strengthening_Pellet"
+  },
+  {
+   "name": "Sterness of Stone",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/8/86/Sterness_of_Stone.jpg/revision/latest/scale-to-width-down/256?cb=20240823183935",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Sterness_of_Stone"
+  },
+  {
+   "name": "Stone Essence",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/9/95/Stone_Essence.jpg/revision/latest/scale-to-width-down/256?cb=20240823173649",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Stone_Essence"
+  },
+  {
+   "name": "The Spirit of Captain Kalpa-Wave",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/2/2d/The_Spirit_of_Captain_Kalpa-Wave.jpg/revision/latest/scale-to-width-down/256?cb=20240829184457",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/The_Spirit_of_Captain_Kalpa-Wave"
+  },
+  {
+   "name": "The Spirit of Captain Lotus-Vision",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/5/5a/The_Spirit_of_Captain_Lotus-Vision.jpg/revision/latest/scale-to-width-down/256?cb=20240826202933",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/The_Spirit_of_Captain_Lotus-Vision"
+  },
+  {
+   "name": "The Spirit of Captain Void-Illusion",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/0/0b/The_Spirit_of_Captain_Void-Illusion.jpg/revision/latest/scale-to-width-down/256?cb=20240828221345",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/The_Spirit_of_Captain_Void-Illusion"
+  },
+  {
+   "name": "The Spirit of Captain Wise-Voice",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/d/db/The_Spirit_of_Captain_Wise-Voice.jpg/revision/latest/scale-to-width-down/256?cb=20240826214135",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/The_Spirit_of_Captain_Wise-Voice"
+  },
+  {
+   "name": "Violet Hail (Key Item)",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/b/b3/Violet_Hail.jpg/revision/latest/scale-to-width-down/256?cb=20240906193901",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Violet_Hail_%28Key_Item%29"
+  }
+ ],
+ "consumable": [
+  {
+   "name": "Amplification Pellets",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/e/e6/Amplification_Pellets.jpg/revision/latest/scale-to-width-down/256?cb=20240820121726",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Amplification_Pellets"
+  },
+  {
+   "name": "Antimiasma Powder",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/f/f0/Antimiasma_Powder.jpg/revision/latest/scale-to-width-down/256?cb=20240820090846",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Antimiasma_Powder"
+  },
+  {
+   "name": "Ascension Powder",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/2/2c/Ascension_Powder.jpg/revision/latest/scale-to-width-down/256?cb=20240908205049",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Ascension_Powder"
+  },
+  {
+   "name": "Bloom Seed Decoction",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/4/43/Bloom_Seed_Decoction.png/revision/latest?cb=20240914192538",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Bloom_Seed_Decoction"
+  },
+  {
+   "name": "Body-Cooling Powder",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/0/05/Body-Cooling_Powder.jpg/revision/latest/scale-to-width-down/256?cb=20240820090755",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Body-Cooling_Powder"
+  },
+  {
+   "name": "Body-Fleeting Powder",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/9/9b/Body-Fleeting_Powder.jpg/revision/latest/scale-to-width-down/256?cb=20240829194030",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Body-Fleeting_Powder"
+  },
+  {
+   "name": "Body-Warming Powder",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/b/b8/Body-Warming_Powder.jpg/revision/latest/scale-to-width-down/256?cb=20240827212651",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Body-Warming_Powder"
+  },
+  {
+   "name": "Celestial Jade Lotus Pill",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/f/f2/Celestial_Jade_Lotus_Pill.png/revision/latest/scale-to-width-down/256?cb=20240821090657",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Celestial_Jade_Lotus_Pill"
+  },
+  {
+   "name": "Celestial Nonary Pill",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/2/20/Celestial_Nonary_Pill.png/revision/latest/scale-to-width-down/256?cb=20240821090727",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Celestial_Nonary_Pill"
+  },
+  {
+   "name": "Celestial Taiyi Pill",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/4/42/Celestial_Taiyi_Pill.png/revision/latest/scale-to-width-down/256?cb=20240821090711",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Celestial_Taiyi_Pill"
+  },
+  {
+   "name": "Enhanced Ginseng Pellets",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/d/dc/Enhanced_Ginseng_Pellets.jpg/revision/latest/scale-to-width-down/256?cb=20240831180507",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Enhanced_Ginseng_Pellets"
+  },
+  {
+   "name": "Enhanced Tiger Subduing Pellets",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/6b/Enhanced_Tiger_Subduing_Pellets.jpg/revision/latest/scale-to-width-down/256?cb=20240827202335",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Enhanced_Tiger_Subduing_Pellets"
+  },
+  {
+   "name": "Essence Decoction",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/9/95/Essence_Decoction.jpg/revision/latest/scale-to-width-down/256?cb=20240903202144",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Essence_Decoction"
+  },
+  {
+   "name": "Evil Repelling Medicament",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/3/35/Evil_Repelling_Medicament.jpg/revision/latest/scale-to-width-down/256?cb=20240820090605",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Evil_Repelling_Medicament"
+  },
+  {
+   "name": "Five Skandhas Pill",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/0/09/Five_Skandhas_Pill.png/revision/latest/scale-to-width-down/256?cb=20240912172532",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Five_Skandhas_Pill"
+  },
+  {
+   "name": "Fortifying Medicament",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/9/98/Fortifying_Medicament.jpg/revision/latest/scale-to-width-down/256?cb=20240829205216",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Fortifying_Medicament"
+  },
+  {
+   "name": "Ginseng Pellets",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/e/e2/Ginseng_Pellets.jpg/revision/latest/scale-to-width-down/256?cb=20240829204736",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Ginseng_Pellets"
+  },
+  {
+   "name": "Glimmering Scale Pellets",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/65/Glimmering_Scale_Pellets.jpg/revision/latest/scale-to-width-down/256?cb=20241215164720",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Glimmering_Scale_Pellets"
+  },
+  {
+   "name": "Iron Bull Pill",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/3/32/Iron_Bull_Pill.png/revision/latest?cb=20240914192539",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Iron_Bull_Pill"
+  },
+  {
+   "name": "Jade Lotus Pill",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/e/eb/Jade_Lotus_Pill.png/revision/latest?cb=20240914192543",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Jade_Lotus_Pill"
+  },
+  {
+   "name": "Life-Saving Pill",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/1/1d/Life-Saving_Pill.jpg/revision/latest/scale-to-width-down/256?cb=20240829190402",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Life-Saving_Pill"
+  },
+  {
+   "name": "Longevity Decoction",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/4/4a/Longevity_Decoction.jpg/revision/latest/scale-to-width-down/256?cb=20240826211943",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Longevity_Decoction"
+  },
+  {
+   "name": "Loong Aura Amplification Pellets",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/7/7c/Loong_Aura_Amplification_Pellets.jpg/revision/latest/scale-to-width-down/256?cb=20240829210939",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Loong_Aura_Amplification_Pellets"
+  },
+  {
+   "name": "Mirage Pill",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/a/a7/Mirage_Pill.jpg/revision/latest/scale-to-width-down/256?cb=20240827190851",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Mirage_Pill"
+  },
+  {
+   "name": "No-Mind Medicament",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/e/e2/No-Mind_Medicament.png/revision/latest?cb=20240914192546",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/No-Mind_Medicament"
+  },
+  {
+   "name": "Nonary Pill",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/d/da/Nonary_Pill.png/revision/latest?cb=20240914192549",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Nonary_Pill"
+  },
+  {
+   "name": "Septenary Heartfire Pill",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/c/c5/Septenary_Heartfire_Pill.jpg/revision/latest/scale-to-width-down/256?cb=20240829210550",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Septenary_Heartfire_Pill"
+  },
+  {
+   "name": "Shock-Quelling Powder",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/5/5d/Shock-Quelling_Powder.jpg/revision/latest/scale-to-width-down/256?cb=20240826212142",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Shock-Quelling_Powder"
+  },
+  {
+   "name": "Soul Remigration Pill",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/d/d3/Soul_Remigration_Pill.jpg/revision/latest/scale-to-width-down/256?cb=20240905170034",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Soul_Remigration_Pill"
+  },
+  {
+   "name": "Taiyi Pill",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/5/50/Taiyi_Pill.png/revision/latest?cb=20240914192552",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Taiyi_Pill"
+  },
+  {
+   "name": "Tiger Subduing Pellets",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/8/84/Tiger_Subduing_Pellets.jpg/revision/latest/scale-to-width-down/256?cb=20240827212832",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Tiger_Subduing_Pellets"
+  },
+  {
+   "name": "Tonifying Decoction",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/a/a0/Tonifying_Decoction.jpg/revision/latest/scale-to-width-down/256?cb=20240822181245",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Tonifying_Decoction"
+  },
+  {
+   "name": "Water Jade Pill",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/6e/Water_Jade_Pill.png/revision/latest?cb=20240914192555",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Water_Jade_Pill"
+  },
+  {
+   "name": "Wujin Pill",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/7/78/Wujin_Pill.png/revision/latest?cb=20240914192558",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Wujin_Pill"
+  },
+  {
+   "name": "Yang Supplementing Pill",
+   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/d/d8/Yang_Supplementing_Pill.png/revision/latest?cb=20240914192601",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Yang_Supplementing_Pill"
+  }
  ]
 };

@@ -28,7 +28,12 @@ SLOTS = {
     "spirit": ["Spirits"],
     "relic": ["Relics"],
     "spell": ["Spells"],
+    "keyitem": ["Key Items"],
+    "consumable": ["Medicines", "Celestial Medicines"],
 }
+
+# pages missing from their wiki category
+EXTRA = {"keyitem": ["Incense Trail Talisman"]}
 
 SKIP_WORDS = ("Category", "List of", "Template")
 
@@ -76,6 +81,7 @@ def main():
             for t in members(c):
                 if t not in names and t != c and not any(w in t for w in SKIP_WORDS):
                     names.append(t)
+        names += [t for t in EXTRA.get(slot, []) if t not in names]
         imgs = thumbs(names)
         catalog[slot] = [{"name": n, "img": imgs.get(n, ""),
                           "wiki": "https://blackmythwukong.fandom.com/wiki/" + urllib.parse.quote(n.replace(" ", "_"))}
