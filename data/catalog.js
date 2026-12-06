@@ -1409,14 +1409,9 @@ window.WUKONG_CATALOG = {
    "wiki": "https://blackmythwukong.fandom.com/wiki/Envious_Tongue"
   },
   {
-   "name": "Free Mind",
+   "name": "Freed Mind",
    "img": "https://static.wikia.nocookie.net/blackmythwukong/images/2/27/Free_Mind.jpg/revision/latest/scale-to-width-down/256?cb=20240913155410",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Free_Mind"
-  },
-  {
-   "name": "Freed Mind",
-   "img": "https://static0.fextralifeimages.com/file/blackmythwukong/thumb/1/1a/Free_mind.png/200px-Free_mind.png",
-   "wiki": "https://blackmythwukong.wiki.fextralife.com/Freed_Mind"
   },
   {
    "name": "Fuming Ears",

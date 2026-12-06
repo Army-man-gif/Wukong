@@ -35,13 +35,14 @@ SLOTS = {
 # pages missing from their wiki category
 EXTRA = {"keyitem": ["Incense Trail Talisman"]}
 
+# Fandom page titles that differ from the in-game name: { fandom title: in-game name }
+RENAME = {"Free Mind": "Freed Mind"}
+
 # items the Fandom wiki has no page for, taken from the Fextralife wiki
 FEXTRALIFE = "https://static0.fextralifeimages.com/file/blackmythwukong/"
 MANUAL = {
     "curio": [{"name": "Snow Fox Brush", "img": FEXTRALIFE + "3/38/Snow_fox_brush_curios_black_myth_wukong_wiki_guide200px.png",
                "wiki": "https://blackmythwukong.wiki.fextralife.com/Snow_Fox_Brush"}],
-    "relic": [{"name": "Freed Mind", "img": FEXTRALIFE + "thumb/1/1a/Free_mind.png/200px-Free_mind.png",
-               "wiki": "https://blackmythwukong.wiki.fextralife.com/Freed_Mind"}],
     "keyitem": [{"name": "Will Gourd", "img": FEXTRALIFE + "1/16/Will_gourd-black-myth-wukong-wiki-guide.png",
                  "wiki": "https://blackmythwukong.wiki.fextralife.com/Key_Items"}],
 }
@@ -97,6 +98,8 @@ def main():
         catalog[slot] = [{"name": n, "img": imgs.get(n, ""),
                           "wiki": "https://blackmythwukong.fandom.com/wiki/" + urllib.parse.quote(n.replace(" ", "_"))}
                          for n in sorted(names)]
+        for item in catalog[slot]:
+            item["name"] = RENAME.get(item["name"], item["name"])
         catalog[slot] += [m for m in MANUAL.get(slot, []) if m["name"] not in names]
         catalog[slot].sort(key=lambda i: i["name"])
         print(f"{slot}: {len(names)} items, {len(imgs)} images")

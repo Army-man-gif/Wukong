@@ -38,8 +38,6 @@ window.WUKONG_RELIC_TALENTS = (() => {
       { name: "In One Breath", effect: "Focus can charge up to 4 points while standing in the Ring of Fire." },
       { name: "Hold Breath", effect: "Moderately extends dodge invincibility." },
     ],
-    // The catalog lists this relic under both spellings.
     "Freed Mind": freedMind,
-    "Free Mind": freedMind,
   };
 })();
