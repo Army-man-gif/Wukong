@@ -1329,12 +1329,8 @@
       },
       "phases": [
         {
-          "name": "Main",
-          "steps": [
-            "Do usual spellbinder prebuff.",
-            "You can charge 5 focus before the fight starts off of mobs or use enhanced ginseng pellet.",
-            "Best to start the fight with 5 focus."
-          ],
+          "name": "Active",
+          "steps": [],
           "notes": [],
           "slots": {
             "weapon": "Jingubang",
@@ -1362,11 +1358,12 @@
       "relicOptions": {},
       "alternatives": [],
       "created": 1796523381900,
-      "updated": 1796523381900,
+      "updated": 1796574479069,
       "community": {
         "submissionId": "d2d37d77-3f21-4904-a37e-e510b3144f68",
         "submitted": "2026-12-06T01:58:32.488184+00:00",
-        "submittedBy": "John Harvard"
+        "submittedBy": "John Harvard",
+        "lastEditSubmission": "bc361df5-62b5-4c6c-b567-07a018334fc2"
       }
     }
   ],
