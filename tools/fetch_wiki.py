@@ -35,6 +35,17 @@ SLOTS = {
 # pages missing from their wiki category
 EXTRA = {"keyitem": ["Incense Trail Talisman"]}
 
+# items the Fandom wiki has no page for, taken from the Fextralife wiki
+FEXTRALIFE = "https://static0.fextralifeimages.com/file/blackmythwukong/"
+MANUAL = {
+    "curio": [{"name": "Snow Fox Brush", "img": FEXTRALIFE + "3/38/Snow_fox_brush_curios_black_myth_wukong_wiki_guide200px.png",
+               "wiki": "https://blackmythwukong.wiki.fextralife.com/Snow_Fox_Brush"}],
+    "relic": [{"name": "Freed Mind", "img": FEXTRALIFE + "thumb/1/1a/Free_mind.png/200px-Free_mind.png",
+               "wiki": "https://blackmythwukong.wiki.fextralife.com/Freed_Mind"}],
+    "keyitem": [{"name": "Will Gourd", "img": FEXTRALIFE + "1/16/Will_gourd-black-myth-wukong-wiki-guide.png",
+                 "wiki": "https://blackmythwukong.wiki.fextralife.com/Key_Items"}],
+}
+
 SKIP_WORDS = ("Category", "List of", "Template")
 
 
@@ -86,6 +97,8 @@ def main():
         catalog[slot] = [{"name": n, "img": imgs.get(n, ""),
                           "wiki": "https://blackmythwukong.fandom.com/wiki/" + urllib.parse.quote(n.replace(" ", "_"))}
                          for n in sorted(names)]
+        catalog[slot] += [m for m in MANUAL.get(slot, []) if m["name"] not in names]
+        catalog[slot].sort(key=lambda i: i["name"])
         print(f"{slot}: {len(names)} items, {len(imgs)} images")
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     path = os.path.join(root, "data", "catalog.js")

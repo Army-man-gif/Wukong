@@ -1028,6 +1028,11 @@ window.WUKONG_CATALOG = {
    "wiki": "https://blackmythwukong.fandom.com/wiki/Preservation_Orb"
   },
   {
+   "name": "Snow Fox Brush",
+   "img": "https://static0.fextralifeimages.com/file/blackmythwukong/3/38/Snow_fox_brush_curios_black_myth_wukong_wiki_guide200px.png",
+   "wiki": "https://blackmythwukong.wiki.fextralife.com/Snow_Fox_Brush"
+  },
+  {
    "name": "Snow Fox Brush (Curio)",
    "img": "https://static.wikia.nocookie.net/blackmythwukong/images/0/00/Snow_Fox_Brush_Curio.jpg/revision/latest/scale-to-width-down/256?cb=20240829201218",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Snow_Fox_Brush_%28Curio%29"
@@ -1409,6 +1414,11 @@ window.WUKONG_CATALOG = {
    "wiki": "https://blackmythwukong.fandom.com/wiki/Free_Mind"
   },
   {
+   "name": "Freed Mind",
+   "img": "https://static0.fextralifeimages.com/file/blackmythwukong/thumb/1/1a/Free_mind.png/200px-Free_mind.png",
+   "wiki": "https://blackmythwukong.wiki.fextralife.com/Freed_Mind"
+  },
+  {
    "name": "Fuming Ears",
    "img": "https://static.wikia.nocookie.net/blackmythwukong/images/4/47/Fuming_Ears.jpg/revision/latest/scale-to-width-down/256?cb=20240913132329",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Fuming_Ears"
@@ -1641,6 +1651,11 @@ window.WUKONG_CATALOG = {
    "name": "Violet Hail (Key Item)",
    "img": "https://static.wikia.nocookie.net/blackmythwukong/images/b/b3/Violet_Hail.jpg/revision/latest/scale-to-width-down/256?cb=20240906193901",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Violet_Hail_%28Key_Item%29"
+  },
+  {
+   "name": "Will Gourd",
+   "img": "https://static0.fextralifeimages.com/file/blackmythwukong/1/16/Will_gourd-black-myth-wukong-wiki-guide.png",
+   "wiki": "https://blackmythwukong.wiki.fextralife.com/Key_Items"
   }
  ],
  "consumable": [
