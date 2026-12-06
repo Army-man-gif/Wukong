@@ -1312,6 +1312,62 @@
           "Tongue of A Connoisseur"
         ]
       }
+    },
+    {
+      "id": "wukong-stance-glass-cannon",
+      "name": "Wukong Stance Glass Cannon",
+      "color": "#c97a3a",
+      "tags": [
+        "glass cannon",
+        "DPS"
+      ],
+      "notes": [
+        "It's the highest sustained DPS but a lot of setup to reach it. Also will not work in most 2 phase fights as the duration on wukong stance is still running during the phase transition cutscene."
+      ],
+      "gating": {
+        "secret": "Requires Monkey Mind Gauntlet"
+      },
+      "phases": [
+        {
+          "name": "Main",
+          "steps": [
+            "Do usual spellbinder prebuff.",
+            "You can charge 5 focus before the fight starts off of mobs or use enhanced ginseng pellet.",
+            "Best to start the fight with 5 focus."
+          ],
+          "notes": [],
+          "slots": {
+            "weapon": "Jingubang",
+            "headgear": "Golden Feng-Tail Crown",
+            "chest": "Gold Suozi Armor",
+            "arms": "Dian-Cui Loong-Soaring Bracers",
+            "legs": "Lotus Silk Cloudtreaders",
+            "curio": [
+              "Fragment of the Ocean-Settling Pillar",
+              "Gold Button",
+              "Tiger Tally",
+              "White Seashell Waist Chain",
+              "White Seashell Waist Chain"
+            ],
+            "vessel": "Weaver's Needle",
+            "spirit": "Snake Sheriff (Spirit)",
+            "spell": [
+              "Spell Binder",
+              null,
+              "Life-Saving Strand"
+            ]
+          }
+        }
+      ],
+      "relicOptions": {},
+      "alternatives": [],
+      "created": 1796523381900,
+      "updated": 1796523381900,
+      "community": {
+        "submissionId": "d2d37d77-3f21-4904-a37e-e510b3144f68",
+        "submitted": "2026-12-06T01:58:32.488184+00:00",
+        "submittedBy": "John Harvard"
+      }
     }
   ],
   "customItems": [],
