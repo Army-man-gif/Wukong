@@ -107,6 +107,10 @@ window.WukongStore = (() => {
         notes: text(rest.notes),
         id: rest.id || uid(),
         tags: Array.isArray(rest.tags) ? rest.tags : (rest.tags ? String(rest.tags).split(",").map(t => t.trim()) : []),
+        // Relic talents ticked for this build: { "Envious Tongue": ["Spread the Word"] }.
+        relicOptions: rest.relicOptions && typeof rest.relicOptions === "object" && !Array.isArray(rest.relicOptions)
+          ? Object.fromEntries(Object.entries(rest.relicOptions).filter(([, v]) => Array.isArray(v)).map(([k, v]) => [k, v.map(String)]))
+          : {},
         phases,
         alternatives,
       };

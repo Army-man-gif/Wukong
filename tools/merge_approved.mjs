@@ -69,6 +69,18 @@ function cleanGating(g) {
   return Object.keys(out).length ? out : undefined;
 }
 
+// Relic talents: { "Envious Tongue": ["Spread the Word"] }, at most 3 per relic.
+function cleanRelicOptions(o) {
+  const out = {};
+  if (!o || typeof o !== "object" || Array.isArray(o)) return out;
+  for (const [relic, list] of Object.entries(o).slice(0, 12)) {
+    const k = str(relic, 80);
+    const v = (Array.isArray(list) ? list : []).map(t => str(t, 80)).filter(Boolean).slice(0, 3);
+    if (k && v.length) out[k] = [...new Set(v)];
+  }
+  return out;
+}
+
 function cleanBuild(b, row) {
   b = b && typeof b === "object" ? b : {};
   const l = {
@@ -89,6 +101,7 @@ function cleanBuild(b, row) {
   } else {
     l.slots = cleanSlots(b.slots);
   }
+  l.relicOptions = cleanRelicOptions(b.relicOptions);
   l.alternatives = (Array.isArray(b.alternatives) ? b.alternatives : []).slice(0, 40)
     .filter(a => a && SLOTS[a.slot] && str(a.item, 80))
     .map(a => {

@@ -5,6 +5,7 @@
   const STORE_KEY = "wukong-loadouts-v1";
   const WIKI_API = "https://blackmythwukong.fandom.com/api.php";
   const CATALOG = window.WUKONG_CATALOG || {};
+  const RELIC_TALENTS = window.WUKONG_RELIC_TALENTS || {};   // data/relics.js: { relic: [{ name, effect }] x3 }
 
   // The wiki files transformations under "Spells"; the game gives them their own slot.
   const TRANSFORMS = new Set(["Ashen Slumber", "Azure Dust", "Dark Thunder", "Ebon Flow", "Golden Lining",
@@ -95,8 +96,62 @@
     return {
       id: uid(), name: name || "New loadout", notes: "", tags: [],
       color: colors[Math.floor(Math.random() * colors.length)],
-      phases: [newPhase("Main")], alternatives: [], created: Date.now(), updated: Date.now(),
+      phases: [newPhase("Main")], alternatives: [], relicOptions: {}, created: Date.now(), updated: Date.now(),
     };
+  }
+
+  // ---------- relic talents ----------
+  // Each relic has 3 talents. NG lets you have 1 per relic, NG+1 two, NG+2 and later all 3.
+  // Nothing is enforced: the player ticks what they have, and we only point out a mismatch
+  // with the build's "Available from" NG cycle. Saved per build as { relicName: [talent, ...] }.
+  const talentsAllowed = ng => (ng >= 2 ? 3 : ng + 1);
+  const relicsInPhase = ph => {
+    const out = [];
+    for (let i = 0; i < 6; i++) {
+      const r = ph.slots[`relic.${i}`];
+      if (r && RELIC_TALENTS[r.name] && !out.includes(r.name)) out.push(r.name);
+    }
+    return out;
+  };
+  const buildRelics = l => [...new Set(l.phases.flatMap(relicsInPhase))];
+  const pickedTalents = (l, relic) => {
+    const known = (RELIC_TALENTS[relic] || []).map(t => t.name);
+    return ((l.relicOptions || {})[relic] || []).filter(t => known.includes(t));
+  };
+  const talentEffect = (relic, name) => ((RELIC_TALENTS[relic] || []).find(t => t.name === name) || {}).effect || "";
+  // NG cycle the build's picks need (0 = NG), or -1 if nothing is picked.
+  const talentsNg = l => Math.max(-1, ...buildRelics(l).map(r => pickedTalents(l, r).length - 1));
+
+  function relicTalentsHtml(l) {
+    const relics = relicsInPhase(phaseOf(l));
+    const g = l.gating || {};
+    const ng = g.ng === undefined || g.ng === null || g.ng === "" ? null : +g.ng;
+    const need = talentsNg(l);
+    const warn = ng !== null && need > ng
+      ? `<p class="hint relic-warn">Some relics have ${need + 1} talents ticked, which needs ${NG_LABELS[Math.min(need, 2)]}${need >= 2 ? " or later" : ""}, but this build is set to ${NG_LABELS[ng]}.</p>` : "";
+    return `<section class="group relic-talents-editor">
+      <h3>Relic talents</h3>
+      <p class="hint">Tick the talents you've unlocked for each relic. NG: 1 per relic · NG+1: 2 · NG+2 and later: all 3.</p>
+      ${warn}
+      ${relics.length ? `<div class="relic-rows">${relics.map(r => {
+        const picked = pickedTalents(l, r);
+        return `<div class="relic-row">
+          <div class="relic-head">${thumb({ cat: "relic", name: r }, "sm")}<b>${esc(r)}</b><span class="relic-count">${picked.length}/3</span></div>
+          <div class="relic-opts">${RELIC_TALENTS[r].map(t => `<label class="relic-opt ${picked.includes(t.name) ? "on" : ""}" title="${esc(t.effect)}">
+            <input type="checkbox" data-relic="${esc(r)}" data-talent="${esc(t.name)}" ${picked.includes(t.name) ? "checked" : ""}>
+            <span><span class="relic-opt-name">${esc(t.name)}</span><span class="relic-opt-effect">${esc(t.effect)}</span></span>
+          </label>`).join("")}</div>
+        </div>`;
+      }).join("")}</div>` : '<p class="hint empty-panel">Equip a relic in the Relics slots above to pick its talents.</p>'}
+    </section>`;
+  }
+
+  // Compact "Relic: Talent, Talent" chips for the Grid and List views.
+  function relicTalentChips(l) {
+    const rows = buildRelics(l).map(r => [r, pickedTalents(l, r)]).filter(([, t]) => t.length);
+    if (!rows.length) return "";
+    return `<div class="relic-chips">${rows.map(([r, ts]) =>
+      `<span class="relic-chip" title="${esc(ts.map(t => `${t}: ${talentEffect(r, t)}`).join("\n"))}"><b>${esc(r)}</b> ${esc(ts.join(", "))}</span>`).join("")}</div>`;
   }
 
   const byId = id => state.loadouts.find(l => l.id === id);
@@ -503,6 +558,7 @@
               ${SLOT_LIST.filter(s => s.group === g.title).map(s => slotHtml(l, s, prev)).join("")}
             </div></section>`).join("")}
           </div>
+          ${relicTalentsHtml(l)}
         </div>
 
         <aside class="editor-side">
@@ -642,6 +698,7 @@
         <div class="hero">${thumb(w)}<div><div>${w ? esc(w.name) : '<span style="color:var(--muted)">No staff</span>'}</div>
           <div class="stats">${n}/${SLOT_LIST.length - na} slots filled${na ? ` · ${na} not relevant` : ""}${l.phases.length > 1 ? ` · <span class="phase-pill">${l.phases.map(p => esc(p.name)).join(" → ")}</span>` : ""}</div></div></div>
         <div class="icons">${loadoutIcons(l)}</div>
+        ${relicTalentChips(l)}
         ${l.tags.length ? tagChips(l.tags) : ""}
         ${gateChips(l.gating)}
         ${l.phases.some(p => p.steps.length) ? `<div class="stats">${l.phases.reduce((n, p) => n + p.steps.length, 0)} steps · ${(l.alternatives || []).length} alternatives</div>` : ""}
@@ -652,7 +709,7 @@
   function renderList(main) {
     const cell = ref => ref ? `<span class="cell-item">${thumb(ref, "sm")}${esc(ref.name)}</span>` : '<span style="color:var(--muted)">—</span>';
     main.innerHTML = `<table class="list"><thead><tr>
-        <th>#</th><th>Name</th><th>Staff</th><th>Spirit</th><th>Transformation</th><th>Curios</th><th>Phases</th><th>Tags</th><th>Updated</th><th></th>
+        <th>#</th><th>Name</th><th>Staff</th><th>Spirit</th><th>Transformation</th><th>Curios</th><th>Relic talents</th><th>Phases</th><th>Tags</th><th>Updated</th><th></th>
       </tr></thead><tbody>
       ${state.loadouts.map((l, i) => `<tr data-id="${l.id}">
         <td>${i + 1}</td>
@@ -662,6 +719,7 @@
         <td>${cell(F(l)["spirit.0"])}</td>
         <td>${cell(F(l)["transformation.0"])}</td>
         <td><span class="cell-item">${[0, 1, 2, 3, 4].map(k => F(l)["curio." + k]).filter(Boolean).map(r => `<span title="${esc(r.name)}">${thumb(r, "xs")}</span>`).join("") || '<span style="color:var(--muted)">—</span>'}</span></td>
+        <td>${relicTalentChips(l) || '<span style="color:var(--muted)">—</span>'}</td>
         <td style="font-size:12px;color:var(--muted)">${l.phases.map(p => esc(p.name)).join(" → ")}</td>
         <td>${tagChips(l.tags)}</td>
         <td style="color:var(--muted);font-size:12px">${new Date(l.updated).toLocaleDateString()}</td>
@@ -817,6 +875,17 @@
       return true;
     };
     main.addEventListener("input", e => { onGate(e); }, true);
+    main.addEventListener("change", e => {
+      const t = e.target, lo = selected();
+      if (!lo || !t.dataset.talent) return;
+      const relic = t.dataset.relic;
+      const cur = pickedTalents(lo, relic).filter(x => x !== t.dataset.talent);
+      if (t.checked) cur.push(t.dataset.talent);
+      const order = RELIC_TALENTS[relic].map(x => x.name);
+      lo.relicOptions = { ...(lo.relicOptions || {}), [relic]: order.filter(x => cur.includes(x)) };
+      if (!lo.relicOptions[relic].length) delete lo.relicOptions[relic];
+      touch(lo); save(); render();
+    });
     main.addEventListener("change", e => {
       if (onGate(e)) return;
     const i = e.target.dataset.cmp;

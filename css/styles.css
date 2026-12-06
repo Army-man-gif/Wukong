@@ -366,3 +366,24 @@ details.archive[open] > summary::before { content: "▾ "; }
 .review-diff summary { cursor: pointer; color: var(--gold); font-size: 13px; }
 .review-editor { border-top: 1px solid var(--line); padding-top: 12px; }
 @container (max-width: 980px) { .review-editor .editor-body { grid-template-columns: 1fr; } .review-editor .editor-side { position: static; } }
+
+/* Relic talents: 3 per relic, tick the ones you've unlocked */
+.relic-talents-editor { margin-top: 14px; }
+.relic-talents-editor > .hint { margin-bottom: 8px; }
+.relic-warn { color: #e0a060; }
+.relic-rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 10px; }
+.relic-row { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--panel2); }
+.relic-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.relic-count { margin-left: auto; color: var(--muted); font-size: 12px; }
+.relic-opts { display: flex; flex-direction: column; gap: 4px; }
+.relic-opt { display: flex; gap: 8px; align-items: flex-start; padding: 5px 6px; border-radius: 6px; border: 1px solid transparent; cursor: pointer; }
+.relic-opt:hover { border-color: var(--line); }
+.relic-opt.on { border-color: var(--gold); background: rgba(214,168,74,.08); }
+.relic-opt input { margin-top: 2px; accent-color: var(--gold); }
+.relic-opt-name { display: block; font-weight: 600; }
+.relic-opt.on .relic-opt-name { color: var(--gold2); }
+.relic-opt-effect { display: block; color: var(--muted); font-size: 12px; }
+.relic-chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+.relic-chip { font-size: 11px; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); }
+.relic-chip b { color: var(--gold); font-weight: 600; }
+table.list .relic-chips { margin: 0; max-width: 260px; }

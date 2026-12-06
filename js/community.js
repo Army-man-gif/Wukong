@@ -133,6 +133,7 @@ window.WukongCommunity = (() => {
     if (canon(before.tags || []) !== canon(after.tags || [])) out.push(`Tags: ${(after.tags || []).join(", ") || "none"}`);
     if (canon(before.gating || {}) !== canon(after.gating || {})) out.push(`Availability: ${gateText(after.gating) || "cleared"}`);
     if (canon(before.notes || []) !== canon(after.notes || [])) out.push("Build notes changed");
+    if (canon(before.relicOptions || {}) !== canon(after.relicOptions || {})) out.push(`Relic talents: ${Object.entries(after.relicOptions || {}).map(([r, t]) => `${r} (${t.join(", ")})`).join("; ") || "none"}`);
     const a = flatSlots(before), b = flatSlots(after);
     for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
       if (a[k] !== b[k]) out.push(`${k}: ${a[k] || "empty"} → ${b[k] || "empty"}`);

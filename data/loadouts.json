@@ -177,7 +177,8 @@
           "group": "Curio option",
           "note": "With Wind Tamer + Earth Rakshasa"
         }
-      ]
+      ],
+      "relicOptions": {}
     },
     {
       "id": "spellbinder-tank-full-defense",
@@ -229,7 +230,8 @@
         "keyitem": "none",
         "consumable": "none"
       },
-      "alternatives": []
+      "alternatives": [],
+      "relicOptions": {}
     },
     {
       "id": "spellbinder-poison",
@@ -368,7 +370,8 @@
           "group": "Bane-resistant enemies",
           "note": "Not for pure bane immunity (Stone Monkey)"
         }
-      ]
+      ],
+      "relicOptions": {}
     },
     {
       "id": "speed-zoomies",
@@ -419,7 +422,8 @@
           }
         }
       ],
-      "alternatives": []
+      "alternatives": [],
+      "relicOptions": {}
     },
     {
       "id": "stunlock-core",
@@ -558,7 +562,8 @@
       ],
       "gating": {
         "chapter": 5
-      }
+      },
+      "relicOptions": {}
     },
     {
       "id": "stunlock-fanged-cyan",
@@ -637,7 +642,8 @@
       "alternatives": [],
       "gating": {
         "chapter": 5
-      }
+      },
+      "relicOptions": {}
     },
     {
       "id": "stunlock-jingubang",
@@ -715,7 +721,8 @@
       "alternatives": [],
       "gating": {
         "chapter": 5
-      }
+      },
+      "relicOptions": {}
     },
     {
       "id": "stunlock-fuban",
@@ -793,7 +800,8 @@
       "alternatives": [],
       "gating": {
         "chapter": 5
-      }
+      },
+      "relicOptions": {}
     },
     {
       "id": "stunlock-crow-diviner",
@@ -873,7 +881,8 @@
       "alternatives": [],
       "gating": {
         "chapter": 5
-      }
+      },
+      "relicOptions": {}
     },
     {
       "id": "stunlock-red-haired-yaksha",
@@ -951,7 +960,8 @@
       "alternatives": [],
       "gating": {
         "chapter": 5
-      }
+      },
+      "relicOptions": {}
     },
     {
       "id": "glass-cannon",
@@ -1104,7 +1114,8 @@
           "group": "Curio filler",
           "note": "Fill extra slots with Cat Eye Beads or Beast Buddhas"
         }
-      ]
+      ],
+      "relicOptions": {}
     }
   ],
   "customItems": [],
