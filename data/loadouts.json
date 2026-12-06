@@ -1326,7 +1326,19 @@
       "note": "Given by the Keeper of Black Wind Mountain"
     },
     "Qing Mallet": {
-      "secret": "Finish the gauntlets"
+      "ng": 1,
+      "secret": "Collective Strength gauntlet",
+      "note": "Reward for beating the Collective Strength gauntlet"
+    },
+    "Fanged Cyan Staff": {
+      "ng": 1,
+      "secret": "All gauntlets + secret one",
+      "note": "Reward from the last secret gauntlet, which opens after you beat every other gauntlet"
+    },
+    "Leeching Centipede Staff": {
+      "ng": 1,
+      "secret": "Shadowy Assembly gauntlet",
+      "note": "Reward for beating the Shadowy Assembly gauntlet"
     }
   }
 }

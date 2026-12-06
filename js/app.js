@@ -194,6 +194,29 @@
     }
     return { chapter, ng, names: [...new Set(names)] };
   }
+  // Items that only come from a Gauntlet challenge (itemGates with a secret mentioning one).
+  const isGauntletItem = name => /gauntlet/i.test(((state.itemGates || {})[name] || {}).secret || "");
+  const gateTitle = g => `Available: ${gateParts(g).join(", ")}${g && g.note ? ` (${g.note})` : ""}`;
+  // The chip shown on an item: the lock (secret) first, as that's the hardest requirement.
+  const gateBadge = (g, cls) => {
+    const parts = gateParts(g);
+    if (!parts.length) return "";
+    const lead = parts.find(p => p.startsWith("🔒")) || parts[0];
+    return `<span class="${cls}" title="${esc(gateTitle(g))}">${esc(lead)}</span>`;
+  };
+  const GAUNTLET_INFO = "Some weapons in these builds can only be obtained through Gauntlet challenges. Gauntlets only appear once you start New Game+, and each gauntlet only shows up in Gauntlet Challenge mode if you've already beaten all of its bosses in your playthrough.";
+  function gauntletBanner(names, dismissible) {
+    if (!names.length) return "";
+    if (dismissible && localStorage.getItem("wukong-gauntlet-note-hidden")) return "";
+    return `<div class="gauntlet-note" role="note">
+      <span class="gauntlet-lock" aria-hidden="true">🔒</span>
+      <div><b>Gauntlet weapons${names.length ? `: ${esc(names.join(", "))}` : ""}.</b> ${esc(GAUNTLET_INFO)}</div>
+      ${dismissible ? '<button class="icon" data-act="hide-gauntlet-note" title="Hide this note" aria-label="Hide this note">✕</button>' : ""}
+    </div>`;
+  }
+  const gauntletItemsIn = l => [...new Set(l.phases.flatMap(ph => Object.entries(ph.slots)
+    .filter(([key, ref]) => ref && !isNa(ph, key) && isGauntletItem(ref.name)).map(([, ref]) => ref.name)))];
+
   function gateChips(g, cls = "") {
     const parts = gateParts(g);
     return parts.length ? `<span class="gates ${cls}">${parts.map(p => `<span class="gate">${esc(p)}</span>`).join("")}</span>` : "";
@@ -515,6 +538,7 @@
         <b>Your edits aren't saved.</b> They're lost when you refresh or close this tab unless you send them from
         <a href="#" data-act="go-submit">Submit for review</a>, and they only go live for everyone once an admin approves them.
       </div>` : ""}
+      ${gauntletBanner(gauntletItemsIn(l), false)}
       <div class="editor-head">
         <div class="title-block">
           <input class="name-input" data-field="name" value="${esc(l.name)}" maxlength="80" aria-label="Loadout name">
@@ -660,7 +684,7 @@
       ${na ? '<span class="na-tag" title="Not relevant to this build: anything works here">Not relevant</span>' : ""}
       <span class="slot-label">${esc(s.label)}</span>
       ${badge ? `<span class="slot-badge ${badge}">${badge}</span>` : ""}
-      ${gate && gate.length ? `<span class="slot-gate" title="Available: ${esc(gate.join(", "))}">${esc(gate[0])}</span>` : ""}
+      ${gate && gate.length ? gateBadge((state.itemGates || {})[ref.name], "slot-gate") : ""}
       ${ref || !na ? thumb(ref) : '<span class="thumb na-mark" aria-hidden="true">—</span>'}
       <span class="slot-name">${ref ? esc(ref.name) : na ? '<span style="color:var(--muted)">Anything</span>' : '<span style="color:var(--muted)">Not filled yet</span>'}</span>
       ${changed && before ? `<span class="slot-was" title="Before: ${esc(before.name)}">was ${esc(before.name)}</span>` : ""}
@@ -689,7 +713,7 @@
   }
 
   function renderGrid(main) {
-    main.innerHTML = `<div class="cards">${state.loadouts.map(l => {
+    main.innerHTML = `${gauntletBanner([...new Set(state.loadouts.flatMap(gauntletItemsIn))], true)}<div class="cards">${state.loadouts.map(l => {
       const w = F(l)["weapon.0"];
       const n = Object.values(F(l)).filter(Boolean).length;
       const na = naEmpty(l.phases[l.phases.length - 1]);
@@ -759,6 +783,7 @@
       const rowId = (act.closest("[data-id]") || {}).dataset?.id;
       if (a === "wiki") return;
       e.preventDefault();
+      if (a === "hide-gauntlet-note") { localStorage.setItem("wukong-gauntlet-note-hidden", "1"); return render(); }
       if (a === "new") return createLoadout();
       if (a === "equip") return equip(rowId || l.id);
       if (a === "dup") return duplicateLoadout(rowId || l.id);
@@ -935,6 +960,7 @@
         ${thumb(ref)}
         <span>${esc(it.name)}</span>
         ${it.custom ? '<span class="custom-badge">custom</span>' : ""}
+        ${gateBadge((state.itemGates || {})[it.name], "pick-gate")}
         ${used.has(it.name) ? '<span class="custom-badge" style="color:var(--muted)">in another slot</span>' : ""}
       </button>`;
     }).join("") || `<p class="hint">No items match. Use “+ Custom item” to add your own.</p>`;
