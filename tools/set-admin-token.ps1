@@ -2,7 +2,8 @@
 <#
   Makes a new admin token for community submissions and puts it everywhere it's needed:
     1. Supabase (private.admin_token), through the set_admin_token function in supabase/setup.sql
-    2. The GitHub secret SUPABASE_ADMIN_TOKEN, if the GitHub CLI (gh) is installed and signed in
+    2. The GitHub secret SUPABASE_ADMIN_TOKEN, through the GitHub CLI (gh), which it installs
+       with winget and signs in to if needed
     3. Your clipboard, so you can paste it into the Admin tab (and your password manager)
 
   Easiest: download it, right-click it > Run with PowerShell, paste your Supabase service_role key
@@ -82,6 +83,26 @@ Write-Host "  Saved." -ForegroundColor Green
 
 # --- 2. GitHub secret ---
 if (-not $SkipGitHub) {
+  # Install the GitHub CLI if it's missing, and sign in if needed.
+  if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
+    if (Get-Command winget -ErrorAction SilentlyContinue) {
+      Write-Host "Installing the GitHub CLI (gh)..."
+      winget install --id GitHub.cli -e --silent --accept-source-agreements --accept-package-agreements
+      # winget doesn't refresh PATH for this window, so add gh's usual folders by hand.
+      $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" +
+                  [Environment]::GetEnvironmentVariable("Path", "User") + ";" +
+                  "$env:ProgramFiles\GitHub CLI;$env:LOCALAPPDATA\Programs\GitHub CLI"
+    } else {
+      Write-Warning "winget isn't available, so gh can't be installed automatically. Get it from https://cli.github.com"
+    }
+  }
+  if ((Get-Command gh -ErrorAction SilentlyContinue)) {
+    gh auth status 2>$null | Out-Null
+    if ($LASTEXITCODE -ne 0) {
+      Write-Host "Sign in to GitHub so the script can update the secret (a browser window will open)..."
+      gh auth login --hostname github.com --git-protocol https --web
+    }
+  }
   if (Get-Command gh -ErrorAction SilentlyContinue) {
     Write-Host "Updating the GitHub secret SUPABASE_ADMIN_TOKEN..."
     try {
@@ -92,7 +113,7 @@ if (-not $SkipGitHub) {
       Write-Warning "Couldn't update the GitHub secret ($_). Set SUPABASE_ADMIN_TOKEN by hand: repo Settings > Secrets and variables > Actions."
     }
   } else {
-    Write-Warning "GitHub CLI (gh) isn't installed. Update the secret by hand: repo Settings > Secrets and variables > Actions > SUPABASE_ADMIN_TOKEN, and paste the token."
+    Write-Warning "GitHub CLI (gh) couldn't be installed. Update the secret by hand: repo Settings > Secrets and variables > Actions > SUPABASE_ADMIN_TOKEN, and paste the token."
   }
 }
 
