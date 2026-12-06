@@ -1,4 +1,4 @@
--- Community build submissions for the Wukong Loadout Presetter.
+-- Community build submissions and site feedback for the Wukong Loadout Presetter.
 -- Run in Supabase > SQL Editor. Safe to re-run, and it adapts a pending_builds table you
 -- already made: missing columns are added and the table's old policies are replaced.
 --
@@ -179,6 +179,77 @@ revoke all on function public.pending_builds_guard() from public, anon, authenti
 drop trigger if exists pending_builds_guard on public.pending_builds;
 create trigger pending_builds_guard before insert on public.pending_builds
   for each row execute function public.pending_builds_guard();
+
+-- ---------- Site feedback (the Feedback tab) ----------
+-- Comments about the website itself, separate from build submissions. Same rules:
+-- anyone can INSERT (only as status 'new'); reading and marking feedback done needs the admin token.
+-- The same sender (hashed IP) can send at most 10 in an hour; anything past that is dropped.
+create table if not exists public.feedback (
+  id          uuid primary key default gen_random_uuid(),
+  created_at  timestamptz not null default now(),
+  type        text not null default 'general',
+  message     text not null,
+  contact     text not null default '',
+  status      text not null default 'new',
+  reviewed_at timestamptz,
+  source      text not null default ''
+);
+
+alter table public.feedback drop constraint if exists feedback_limits;
+alter table public.feedback add constraint feedback_limits check (
+  type in ('bug', 'feature', 'general')
+  and char_length(message) between 1 and 2000
+  and char_length(contact) <= 80
+  and status in ('new', 'done')
+) not valid;
+create index if not exists feedback_source_idx on public.feedback (source, created_at desc);
+
+alter table public.feedback enable row level security;
+
+do $$
+declare p record;
+begin
+  for p in select policyname from pg_policies where schemaname = 'public' and tablename = 'feedback' loop
+    execute format('drop policy %I on public.feedback', p.policyname);
+  end loop;
+end $$;
+
+create policy "anyone can send feedback" on public.feedback
+  for insert to anon, authenticated
+  with check (status = 'new' and reviewed_at is null);
+
+create policy "admin reads feedback" on public.feedback
+  for select to anon, authenticated using (public.is_admin());
+
+create policy "admin updates feedback" on public.feedback
+  for update to anon, authenticated using (public.is_admin()) with check (public.is_admin());
+
+revoke all on public.feedback from anon, authenticated;
+grant insert, select, update on public.feedback to anon, authenticated;
+
+create or replace function public.feedback_guard() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare
+  hdrs json := coalesce(nullif(current_setting('request.headers', true), ''), '{}')::json;
+  ip text;
+  recent int;
+begin
+  new.created_at := now();
+  ip := coalesce(nullif(hdrs ->> 'cf-connecting-ip', ''),
+                 nullif(trim(split_part(coalesce(hdrs ->> 'x-forwarded-for', ''), ',', 1)), ''),
+                 nullif(hdrs ->> 'x-real-ip', ''));
+  new.source := case when ip is null then '' else left(md5('wukong:' || ip), 12) end;
+  if ip is null then return new; end if;
+  select count(*) into recent from public.feedback
+   where source = new.source and created_at > now() - interval '1 hour';
+  if recent >= 10 then return null; end if;
+  return new;
+end $$;
+revoke all on function public.feedback_guard() from public, anon, authenticated;
+
+drop trigger if exists feedback_guard on public.feedback;
+create trigger feedback_guard before insert on public.feedback
+  for each row execute function public.feedback_guard();
 
 -- Finally, set your admin token (any long random string, at least 24 characters).
 -- Replace the text below, run it, and use the same value for the GitHub secret SUPABASE_ADMIN_TOKEN:

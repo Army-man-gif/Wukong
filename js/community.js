@@ -6,6 +6,8 @@
  * as suggestions: kind "create", "edit" or "delete". It also has a form for typing in a new
  * build from scratch. The PIN-gated Admin tab approves or rejects them, and
  * .github/workflows/approve-build.yml applies approved ones to data/loadouts.json.
+ * The Feedback tab is separate: it sends comments about the site itself to the Supabase table
+ * feedback, which the Admin tab shows in its own "Site feedback" section.
  * Talks to Supabase's REST API directly, so no Supabase library is needed.
  */
 window.WukongCommunity = (() => {
@@ -22,6 +24,9 @@ window.WukongCommunity = (() => {
   // Client-side speed check (the database does the real one, see supabase/setup.sql "Bot detection").
   const BURST_KEY = "wukong-submit-times";
   const BURST_N = 5, BURST_MS = 10_000, BURST_LOCK_MS = 10 * 60_000;
+  // Site feedback (the Feedback tab): its own table and cooldown, separate from build submissions.
+  const FB_COOLDOWN_KEY = "wukong-last-feedback";
+  const FB_TYPES = { bug: "Bug report", feature: "Feature request", general: "General feedback" };
 
   const configured = () => CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && !/YOUR-|PASTE/.test(CFG.SUPABASE_URL + CFG.SUPABASE_ANON_KEY);
   // Admin sign-in lives only in this page's memory and is wiped whenever you leave the Admin tab,
@@ -35,6 +40,8 @@ window.WukongCommunity = (() => {
     adminAuth = { pin: false, token: "" };
     adminRows = null;
     adminMsg = "";
+    fbRows = null;
+    fbErr = "";
     closeReview();
     return !!was;
   }
@@ -62,6 +69,9 @@ window.WukongCommunity = (() => {
   let reviewId = null;     // pending_builds id being reviewed
   let reviewL = null;      // that build as an in-memory loadout the Editor view edits
   let reviewOrig = "";     // its starting contents, to tell whether you've tweaked it
+  let fbDraft = { type: "general", message: "", contact: "" };   // Feedback tab form, kept while switching tabs
+  let fbRows = null;       // admin: loaded feedback rows
+  let fbErr = "";          // admin: why feedback couldn't load
 
   // ---------- published data and local differences ----------
   async function loadPublished(force) {
@@ -353,6 +363,109 @@ window.WukongCommunity = (() => {
     }
   }
 
+  // ---------- feedback tab (about the site itself, not builds) ----------
+  function renderFeedback(main) {
+    const { esc } = ctx;
+    const d = fbDraft;
+    main.innerHTML = `<div class="community feedback">
+      <header class="community-head">
+        <h2>Feedback</h2>
+        <p class="hint">Found a bug, want a feature, or have thoughts on the site? Tell us here. This is about the website itself;
+          to suggest or change a build, use <a href="#" data-cact="go-submit">Submit for review</a>.</p>
+        ${configured() ? "" : '<p class="status-inline">Feedback isn\'t set up on this site yet (js/config.js has no Supabase keys).</p>'}
+      </header>
+      <form class="panel wide" id="feedback-form" autocomplete="off">
+        <div class="community-grid">
+          <label class="field">Type
+            <select data-fb="type">${Object.entries(FB_TYPES).map(([v, l]) => `<option value="${v}" ${d.type === v ? "selected" : ""}>${l}</option>`).join("")}</select>
+          </label>
+          <label class="field">Name or contact (optional)<input data-fb="contact" value="${esc(d.contact)}" maxlength="80" placeholder="If you'd like a reply"></label>
+          <label class="field wide">Your feedback *
+            <textarea data-fb="message" rows="7" maxlength="2000" required placeholder="What happened, what you expected, or what you'd like to see">${esc(d.message)}</textarea></label>
+          <label class="hp" aria-hidden="true">Website<input data-fb="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <footer class="community-foot">
+          <span id="feedback-msg" class="hint" role="status"></span>
+          <button type="submit" class="primary" ${configured() ? "" : "disabled"}>Send feedback</button>
+        </footer>
+      </form>
+    </div>`;
+  }
+
+  async function submitFeedback(form) {
+    const msg = form.querySelector("#feedback-msg");
+    if (form.querySelector('[data-fb="website"]').value) return;   // bot filled the hidden field
+    const message = fbDraft.message.trim();
+    if (!message) { msg.textContent = "Write something first."; return; }
+    const locked = burstCheck();
+    if (locked) { msg.textContent = burstMsg(locked); return; }
+    if (30_000 - (Date.now() - (+localStorage.getItem(FB_COOLDOWN_KEY) || 0)) > 0) { msg.textContent = "You just sent feedback. Give it a few seconds."; return; }
+    const btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    msg.textContent = "Sending…";
+    try {
+      const body = { type: FB_TYPES[fbDraft.type] ? fbDraft.type : "general", message: message.slice(0, 2000), contact: fbDraft.contact.trim().slice(0, 80) };
+      const res = await api("feedback", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify(body) });
+      if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 200)}`);
+      localStorage.setItem(FB_COOLDOWN_KEY, String(Date.now()));
+      fbDraft = { type: "general", message: "", contact: "" };
+      ctx.rerender();
+      ctx.toast("Thanks for the feedback!");
+    } catch (e) {
+      console.error(e);
+      btn.disabled = false;
+      msg.textContent = `Couldn't send it: ${e.message}`;
+    }
+  }
+
+  // Admin: the Feedback section, separate from the build review sections.
+  function feedbackSection() {
+    const { esc } = ctx;
+    if (fbErr) return `<section class="panel wide fb-admin"><header><h3>Site feedback</h3></header><p class="status-inline">${esc(fbErr)}</p></section>`;
+    const rows = fbRows || [];
+    const open = rows.filter(r => r.status !== "done");
+    const done = rows.filter(r => r.status === "done").slice(0, 50);
+    const item = (r, act, label) => `<article class="sub fb-item" data-fid="${esc(r.id)}">
+        <div class="sub-head">
+          <span class="kind fb-${esc(r.type)}">${esc(FB_TYPES[r.type] || r.type)}</span>
+          <span class="hint">${new Date(r.created_at).toLocaleString()}${r.contact ? ` · from ${esc(r.contact)}` : ""}${r.status === "done" && r.reviewed_at ? ` · done ${new Date(r.reviewed_at).toLocaleString()}` : ""}</span>
+          <span class="spacer"></span>
+          <button class="${act === "fb-done" ? "primary" : "ghost"} small" data-cact="${act}">${label}</button>
+        </div>
+        <p class="fb-message">${esc(r.message)}</p>
+      </article>`;
+    return `<section class="panel wide fb-admin">
+      <header><h3>Site feedback <span class="hint">(${open.length})</span></h3><span class="hint">From the Feedback tab: bugs, ideas and comments about the site.</span></header>
+      ${open.length ? open.map(r => item(r, "fb-done", "Done")).join("") : '<p class="hint empty-panel">No new feedback.</p>'}
+      ${done.length ? `<details class="fb-done-list"><summary>Done <span class="hint">(${done.length})</span></summary>${done.map(r => item(r, "fb-reopen", "Back to new")).join("")}</details>` : ""}
+    </section>`;
+  }
+
+  async function loadFeedback() {
+    fbErr = "";
+    try {
+      const res = await api("feedback?select=*&order=created_at.desc&limit=500", {}, true);
+      if (!res.ok) {
+        const t = await res.text();
+        if (res.status === 404 || /feedback/.test(t) && /exist|schema cache/.test(t)) throw new Error("the feedback table doesn't exist yet. Run supabase/setup.sql again in the Supabase SQL Editor.");
+        throw new Error(`${res.status} ${t.slice(0, 200)}`);
+      }
+      fbRows = await res.json();
+    } catch (e) {
+      fbRows = [];
+      fbErr = `Couldn't load feedback: ${e.message}`;
+    }
+  }
+
+  async function setFeedbackStatus(id, status) {
+    const body = { status, reviewed_at: status === "done" ? new Date().toISOString() : null };
+    const res = await api(`feedback?id=eq.${encodeURIComponent(id)}`, { method: "PATCH", headers: { Prefer: "return=representation" }, body: JSON.stringify(body) }, true);
+    if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 200)}`);
+    const rows = await res.json();
+    if (!rows.length) throw new Error("Not allowed. Is the admin token right?");
+    Object.assign(fbRows.find(r => r.id === id), rows[0]);
+  }
+
   // ---------- admin review panel ----------
   function openReview(r) {
     const b = r.build || {};
@@ -488,6 +601,7 @@ window.WukongCommunity = (() => {
           <div class="review-pane">${reviewHtml()}</div>
         </div>
       </section>
+      ${feedbackSection()}
       ${section("Approved, waiting to merge", by("approved"), ["unapprove", "try"])}
       ${section("Rejected <span class=\"hint\">(moves to the Archive 6 hours after rejection)</span>", recentRejected, ["restore"])}
       ${section("Merged", by("merged").slice(0, 20), [])}
@@ -579,7 +693,8 @@ window.WukongCommunity = (() => {
       const res = await api("pending_builds?select=*&order=created_at.desc&limit=500", {}, true);
       if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 200)}`);
       adminRows = await res.json();
-      if (!adminRows.length) adminMsg = "No submissions yet. (If you expected some, check the admin token: a wrong token also shows an empty list.)";
+      await loadFeedback();
+      if (!adminRows.length && !(fbRows || []).length) adminMsg = "No submissions yet. (If you expected some, check the admin token: a wrong token also shows an empty list.)";
     } catch (e) {
       adminRows = [];
       adminMsg = `Couldn't load submissions: ${e.message}`;
@@ -681,6 +796,7 @@ window.WukongCommunity = (() => {
     main.addEventListener("input", e => {
       const t = e.target;
       if (t.dataset.cm) { changeMeta[t.dataset.cm] = t.value; return; }
+      if (t.dataset.fb && t.dataset.fb !== "website") { fbDraft[t.dataset.fb] = t.value; return; }
       if (!draft || !t.closest("#submit-form")) return;
       if (t.dataset.cslot) { draft.slots[t.dataset.cslot] = t.value; comboOpen(t, true); }
       else if (t.dataset.cf && t.dataset.cf !== "from" && t.dataset.cf !== "website") draft[t.dataset.cf] = t.value;
@@ -707,6 +823,7 @@ window.WukongCommunity = (() => {
     main.addEventListener("change", e => {
       const t = e.target;
       if (t.dataset.change !== undefined) { changeSel[t.dataset.change] = t.checked; return ctx.rerender(); }
+      if (t.dataset.fb) { fbDraft[t.dataset.fb] = t.value; return; }
       if (t.dataset.cf !== "from") return;
       const l = ctx.state.loadouts.find(x => x.id === t.value);
       draft = l ? draftFrom(l) : emptyDraft();
@@ -715,6 +832,7 @@ window.WukongCommunity = (() => {
     main.addEventListener("submit", e => {
       const f = e.target;
       if (f.id === "submit-form") { e.preventDefault(); submitForm(f); }
+      else if (f.id === "feedback-form") { e.preventDefault(); submitFeedback(f); }
       else if (f.id === "pin-form") {
         e.preventDefault();
         if (CFG.ADMIN_PIN && f.querySelector("#admin-pin").value === String(CFG.ADMIN_PIN)) { adminAuth.pin = true; ctx.rerender(); }
@@ -736,6 +854,14 @@ window.WukongCommunity = (() => {
       if (a === "reload") { adminRows = null; return ctx.rerender(); }
       if (a === "logout") { lock(); return ctx.rerender(); }
       if (a === "review-close") { closeReview(); return ctx.rerender(); }
+      if (a === "go-submit") { ctx.state.view = "submit"; ctx.save(); return ctx.rerender(); }
+      if (a === "fb-done" || a === "fb-reopen") {
+        const fid = b.closest("[data-fid]").dataset.fid;
+        b.disabled = true;
+        try { await setFeedbackStatus(fid, a === "fb-done" ? "done" : "new"); adminMsg = ""; }
+        catch (err) { adminMsg = `Couldn't update feedback: ${err.message}`; }
+        return ctx.rerender();
+      }
       const id = b.closest("[data-rid]").dataset.rid;
       const row = adminRows.find(r => r.id === id);
       if (a === "review") {
@@ -773,6 +899,7 @@ window.WukongCommunity = (() => {
 
   return {
     renderSubmit(main, c) { ctx = c; bind(main); renderSubmit(main); },
+    renderFeedback(main, c) { ctx = c; bind(main); renderFeedback(main); },
     renderAdmin(main, c) { ctx = c; bind(main); renderAdmin(main); },
     lock,
     reviewing: () => (adminRows && reviewId ? reviewL : null),

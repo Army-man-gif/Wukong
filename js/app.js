@@ -485,7 +485,7 @@
     renderSidebar();
     const main = $("#main");
     if (state.view !== "admin") window.WukongCommunity.lock();   // leaving Admin signs you out
-    const community = { submit: renderSubmit, admin: renderAdmin }[state.view];
+    const community = { submit: renderSubmit, feedback: renderFeedback, admin: renderAdmin }[state.view];
     if (community) return community(main);
     if (!state.loadouts.length) {
       main.innerHTML = `<div class="empty"><h2>No loadouts yet</h2><p>Make your first build for the Destined One.</p>
@@ -741,6 +741,7 @@
     if (document.hidden && window.WukongCommunity.lock() && state.view === "admin") render();
   });
   function renderSubmit(main) { window.WukongCommunity.renderSubmit(main, communityCtx()); }
+  function renderFeedback(main) { window.WukongCommunity.renderFeedback(main, communityCtx()); }
   function renderAdmin(main) { window.WukongCommunity.renderAdmin(main, communityCtx()); }
 
   // N-way stat comparison lives in js/compare.js.

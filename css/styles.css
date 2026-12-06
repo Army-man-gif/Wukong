@@ -387,3 +387,13 @@ details.archive[open] > summary::before { content: "▾ "; }
 .relic-chip { font-size: 11px; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); }
 .relic-chip b { color: var(--gold); font-weight: 600; }
 table.list .relic-chips { margin: 0; max-width: 260px; }
+
+/* Feedback tab and the Admin "Site feedback" section */
+.feedback { max-width: 760px; }
+.fb-message { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.fb-bug { background: #3a1a17; color: #f08a7e; border: 1px solid #6a2a24; }
+.fb-feature { background: #1f3320; color: #8fd48a; border: 1px solid #355a33; }
+.fb-general { background: #1d2633; color: #9cc0ea; border: 1px solid #2f4560; }
+.fb-done-list { margin-top: 8px; }
+.fb-done-list summary { cursor: pointer; color: var(--muted); }
+.fb-done-list .fb-item { opacity: .75; }
