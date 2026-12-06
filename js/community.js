@@ -118,6 +118,33 @@ window.WukongCommunity = (() => {
     const sent = sentMap();
     return out.map(c => ({ ...c, sig: `${c.key}:${hash(canon(c.build))}` })).filter(c => !sent[c.sig]);
   }
+  // ---------- duplicate builds ----------
+  // A build's gear, for spotting copies: the items in its final phase, as "slot:item" sorted, so
+  // curio/relic order and "not relevant" tags don't matter. Matches gear_sig() in supabase/setup.sql.
+  function gearSig(b) {
+    if (!b) return "";
+    const phases = Array.isArray(b.phases) && b.phases.length ? b.phases : [{ slots: b.slots || {} }];
+    const out = [];
+    for (const [cat, v] of Object.entries(phases[phases.length - 1].slots || {})) {
+      for (const x of Array.isArray(v) ? v : [v]) {
+        if (x == null) continue;
+        const n = String(typeof x === "object" ? x.name || "" : x).trim().toLowerCase();
+        if (n && n !== "none") out.push(`${cat}:${n}`);
+      }
+    }
+    return out.sort().join("|");
+  }
+  // The published build with exactly this gear (not counting the build itself, for edits), or null.
+  function publishedTwin(build, selfId) {
+    const s = gearSig(build);
+    if (!s || !published) return null;
+    for (const [id, pub] of published.byId) if (id !== selfId && gearSig(pub) === s) return pub;
+    return null;
+  }
+  const twinMsg = (pub, what) => `${what} has the same items as “${pub.name}”, which is already on the site. Change at least one item, or edit “${pub.name}” instead.`;
+  // The database refuses a build whose gear matches one already waiting for review (see setup.sql).
+  const sendError = e => e.dupe || `Couldn't send it: ${e.message}`;
+
   const hash = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
   const sentMap = () => { try { return JSON.parse(sessionStorage.getItem(SENT_KEY)) || {}; } catch { return {}; } };
 
@@ -312,7 +339,14 @@ window.WukongCommunity = (() => {
 
   async function post(rows) {
     const res = await api("pending_builds", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify(rows) });
-    if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 200)}`);
+    if (!res.ok) {
+      const text = await res.text();
+      let m = "";
+      try { m = JSON.parse(text).message || ""; } catch { /* not JSON */ }
+      const err = new Error(`${res.status} ${(m || text).slice(0, 200)}`);
+      if (/same items/.test(m)) err.dupe = m;
+      throw err;
+    }
     localStorage.setItem(COOLDOWN_KEY, String(Date.now()));
   }
 
@@ -326,6 +360,9 @@ window.WukongCommunity = (() => {
     const filled = Object.values(d.slots).filter(v => v && v.trim() && v.trim().toLowerCase() !== "none").length;
     if (!filled) { msg.textContent = "Fill in at least one item."; return; }
     if (cooldownLeft() > 0) { msg.textContent = "You just sent something. Give it a few seconds."; return; }
+    await loadPublished();
+    const twin = publishedTwin(formPayload(d).build, null);
+    if (twin) { msg.textContent = twinMsg(twin, "This build"); return; }
     msg.textContent = "Sending…";
     try {
       await post([formPayload(d)]);
@@ -334,7 +371,7 @@ window.WukongCommunity = (() => {
       ctx.toast("Thanks! Your build is waiting for review.");
     } catch (e) {
       console.error(e);
-      msg.textContent = `Couldn't send it: ${e.message}`;
+      msg.textContent = sendError(e);
     }
   }
 
@@ -346,6 +383,13 @@ window.WukongCommunity = (() => {
     if (locked) { msg.textContent = burstMsg(locked); return; }
     if (picked.length > 20) { msg.textContent = "That's a lot at once. Send 20 or fewer."; return; }
     if (cooldownLeft() > 0) { msg.textContent = "You just sent something. Give it a few seconds."; return; }
+    for (const c of picked) {
+      if (c.kind === "delete") continue;
+      const twin = publishedTwin(c.build, c.kind === "edit" ? c.id : null);
+      if (twin) { msg.textContent = twinMsg(twin, `“${c.name}”`); return; }
+      const other = picked.find(o => o !== c && o.kind !== "delete" && gearSig(o.build) && gearSig(o.build) === gearSig(c.build));
+      if (other) { msg.textContent = `“${c.name}” and “${other.name}” have the same items. Send only one of them.`; return; }
+    }
     btn.disabled = true;
     msg.textContent = "Sending…";
     try {
@@ -359,7 +403,7 @@ window.WukongCommunity = (() => {
     } catch (e) {
       console.error(e);
       btn.disabled = false;
-      msg.textContent = `Couldn't send: ${e.message}`;
+      msg.textContent = sendError(e);
     }
   }
 

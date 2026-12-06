@@ -134,6 +134,8 @@ After the Action commits, run `git pull` before editing `loadouts.json` locally.
 - **Bot detection:** someone who sends 5 or more separate submissions within 10 seconds is stopped. That burst still reaches the Admin tab, marked **⚠ flagged: rapid submissions** with a red alert at the top, and anything else they send in the next 10 minutes is dropped and counted ("37 later submissions from this sender were blocked"). Approve or reject flagged ones as usual, or press **Not a bot** to clear the flag and lift the block. Sending lots of builds at once is fine: ticking 20 changes and sending them together is one submission. The check runs in the database (`supabase/setup.sql`, "Bot detection"), so it also catches scripts that skip the website; senders are told apart by a short hash of their IP address, never the address itself.
 - **Archive:** rejected submissions stay under **Rejected** for 6 hours, then move to the **Archive** section at the bottom of the Admin tab. From there, **Back to pending** or **Approve** brings one back.
 
+- **Duplicate builds:** a submission whose items are the same as a build already on the site, or one already waiting for review, is refused with a message naming that build. Only the gear counts (the build's final phase; curio and relic order and "not relevant" tags are ignored), so a copy with a new name or new notes is still caught. An edit to a build isn't compared with that build itself. The site checks the published builds; the database checks the review queue (`supabase/setup.sql`, "Duplicate builds").
+
 Both need the latest `supabase/setup.sql`: if you set up before they existed, run it again in the SQL Editor.
 
 ### Optional: merge straight away with a Supabase webhook

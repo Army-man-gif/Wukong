@@ -180,6 +180,52 @@ drop trigger if exists pending_builds_guard on public.pending_builds;
 create trigger pending_builds_guard before insert on public.pending_builds
   for each row execute function public.pending_builds_guard();
 
+-- ---------- Duplicate builds ----------
+-- A new build or edit whose gear is the same as one already waiting for review (or approved and
+-- not merged yet) is refused, with a message naming that build. "Gear" = the items in the build's
+-- final phase, order and "not relevant" tags ignored; js/community.js gearSig() does the same and
+-- also checks the builds already on the site, which the database doesn't have.
+create or replace function public.gear_sig(b jsonb) returns text
+language sql immutable set search_path = '' as $$
+  select coalesce(string_agg(x, '|' order by x collate "C"), '')
+  from (
+    select e.key || ':' || lower(trim(case jsonb_typeof(v) when 'object' then coalesce(v ->> 'name', '') else v #>> '{}' end)) as x
+    from jsonb_each(case
+           when jsonb_typeof(b -> 'phases') = 'array' and jsonb_array_length(b -> 'phases') > 0
+             then coalesce(b -> 'phases' -> -1 -> 'slots', '{}'::jsonb)
+           else coalesce(b -> 'slots', '{}'::jsonb) end) e,
+         jsonb_array_elements(case jsonb_typeof(e.value) when 'array' then e.value else jsonb_build_array(e.value) end) v
+    where jsonb_typeof(v) in ('string', 'object')
+  ) s
+  where x !~ ':(none)?$'
+$$;
+
+create or replace function public.pending_builds_dupe() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare
+  sig text;
+  twin text;
+begin
+  if new.kind not in ('create', 'edit') then return new; end if;
+  sig := public.gear_sig(new.build);
+  if sig = '' then return new; end if;
+  select name into twin from public.pending_builds
+   where status in ('pending', 'approved') and kind in ('create', 'edit')
+     and (new.kind = 'create' or target_id is distinct from new.target_id)
+     and public.gear_sig(build) = sig
+   order by created_at limit 1;
+  if twin is not null then
+    raise exception 'This build has the same items as "%", which is already waiting for review.', twin
+      using errcode = 'P0001';
+  end if;
+  return new;
+end $$;
+revoke all on function public.pending_builds_dupe() from public, anon, authenticated;
+
+drop trigger if exists pending_builds_dupe on public.pending_builds;
+create trigger pending_builds_dupe before insert on public.pending_builds
+  for each row execute function public.pending_builds_dupe();
+
 -- ---------- Site feedback (the Feedback tab) ----------
 -- Comments about the website itself, separate from build submissions. Same rules:
 -- anyone can INSERT (only as status 'new'); reading and marking feedback done needs the admin token.
