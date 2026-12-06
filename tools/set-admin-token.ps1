@@ -1,35 +1,50 @@
+# Right-click -> Run with PowerShell (or double-click tools\set-admin-token.cmd)
 <#
   Makes a new admin token for community submissions and puts it everywhere it's needed:
     1. Supabase (private.admin_token), through the set_admin_token function in supabase/setup.sql
     2. The GitHub secret SUPABASE_ADMIN_TOKEN, if the GitHub CLI (gh) is installed and signed in
     3. Your clipboard, so you can paste it into the Admin tab (and your password manager)
 
-  Run from the repo folder:
-    powershell -ExecutionPolicy Bypass -File tools\set-admin-token.ps1
+  Easiest: download it, right-click it > Run with PowerShell, paste your Supabase service_role key
+  when asked (Project Settings > API), and it does the rest. It works on its own, outside the repo.
+  Or double-click tools\set-admin-token.cmd, or from a terminal:
+    powershell -ExecutionPolicy Bypass -File tools\set-admin-token.ps1 [-ServiceRoleKey "..."]
 
-  It needs your Supabase service_role key (Project Settings > API). It asks for it unless
-  SUPABASE_SERVICE_ROLE_KEY is set. The key is only used for this one request and never saved.
+  It asks for the key unless -ServiceRoleKey or SUPABASE_SERVICE_ROLE_KEY is given.
+  The key is only used for this one request and never saved.
 
   Options:
     -Token "..."      use your own token instead of a random one (24+ characters)
-    -SupabaseUrl ...  default: read from js/config.js
+    -SupabaseUrl ...  default: read from js/config.js, or the Wukong project if that isn't there
+    -GitHubRepo ...   default: Army-man-gif/Wukong
     -SkipGitHub       don't touch the GitHub secret
+    -NoPause          don't wait for Enter at the end (it waits only when run with no arguments)
 #>
 param(
   [string]$SupabaseUrl,
   [string]$ServiceRoleKey = $env:SUPABASE_SERVICE_ROLE_KEY,
   [string]$Token,
-  [switch]$SkipGitHub
+  [string]$GitHubRepo = "Army-man-gif/Wukong",
+  [switch]$SkipGitHub,
+  [switch]$NoPause
 )
 $ErrorActionPreference = "Stop"
+# Let this run even where scripts are blocked (this window only; nothing is changed for good).
+try { Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force -ErrorAction Stop } catch { }
+# Double-clicked / Run with PowerShell: keep the window open at the end so you can read it.
+$pauseAtEnd = (-not $NoPause) -and ($PSBoundParameters.Count -eq 0)
 $repo = Split-Path -Parent $PSScriptRoot
 
-# --- Supabase URL from js/config.js ---
+try {
+
+# --- Supabase URL: js/config.js if we're in the repo, else the Wukong project ---
 if (-not $SupabaseUrl) {
-  $config = Get-Content -Raw -Path (Join-Path $repo "js\config.js")
-  $m = [regex]::Match($config, 'SUPABASE_URL:\s*"([^"]+)"')
-  if (-not $m.Success) { throw "Couldn't find SUPABASE_URL in js/config.js. Pass -SupabaseUrl." }
-  $SupabaseUrl = $m.Groups[1].Value
+  $configPath = if ($repo) { Join-Path $repo "js\config.js" } else { "" }
+  if ($configPath -and (Test-Path $configPath)) {
+    $m = [regex]::Match((Get-Content -Raw -Path $configPath), 'SUPABASE_URL:\s*"([^"]+)"')
+    if ($m.Success) { $SupabaseUrl = $m.Groups[1].Value }
+  }
+  if (-not $SupabaseUrl) { $SupabaseUrl = "https://hscmmjdxenkdfsgbtshj.supabase.co" }
 }
 $SupabaseUrl = ($SupabaseUrl.TrimEnd("/") -replace "/rest/v1$", "")
 
@@ -69,14 +84,13 @@ Write-Host "  Saved." -ForegroundColor Green
 if (-not $SkipGitHub) {
   if (Get-Command gh -ErrorAction SilentlyContinue) {
     Write-Host "Updating the GitHub secret SUPABASE_ADMIN_TOKEN..."
-    Push-Location $repo
     try {
-      $Token | gh secret set SUPABASE_ADMIN_TOKEN
+      $Token | gh secret set SUPABASE_ADMIN_TOKEN --repo $GitHubRepo
       if ($LASTEXITCODE -ne 0) { throw "gh secret set failed" }
       Write-Host "  Updated." -ForegroundColor Green
     } catch {
       Write-Warning "Couldn't update the GitHub secret ($_). Set SUPABASE_ADMIN_TOKEN by hand: repo Settings > Secrets and variables > Actions."
-    } finally { Pop-Location }
+    }
   } else {
     Write-Warning "GitHub CLI (gh) isn't installed. Update the secret by hand: repo Settings > Secrets and variables > Actions > SUPABASE_ADMIN_TOKEN, and paste the token."
   }
@@ -90,3 +104,11 @@ Write-Host $Token
 if ($clip) { Write-Host "(Copied to your clipboard.)" }
 Write-Host ""
 Write-Host "Next: save it in your password manager. On the site, Admin > Forget token, then paste the new one."
+
+} catch {
+  Write-Host ""
+  Write-Host "Error: $($_.Exception.Message)" -ForegroundColor Red
+  if ($pauseAtEnd) { Read-Host "Press Enter to close" | Out-Null }
+  exit 1
+}
+if ($pauseAtEnd) { Write-Host ""; Read-Host "Press Enter to close" | Out-Null }
