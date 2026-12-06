@@ -83,6 +83,10 @@ Write-Host "  Saved." -ForegroundColor Green
 
 # --- 2. GitHub secret ---
 if (-not $SkipGitHub) {
+ # gh writes to stderr when it's not signed in; with "Stop" Windows PowerShell treats that as a
+ # fatal error, so relax it here. Nothing in this section can stop the script: the token is saved.
+ $ErrorActionPreference = "Continue"
+ try {
   # Install the GitHub CLI if it's missing, and sign in if needed.
   if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
     if (Get-Command winget -ErrorAction SilentlyContinue) {
@@ -97,10 +101,14 @@ if (-not $SkipGitHub) {
     }
   }
   if ((Get-Command gh -ErrorAction SilentlyContinue)) {
-    gh auth status 2>$null | Out-Null
+    cmd /c "gh auth status >nul 2>&1"
     if ($LASTEXITCODE -ne 0) {
-      Write-Host "Sign in to GitHub so the script can update the secret (a browser window will open)..."
+      Write-Host ""
+      Write-Host "Sign in to GitHub so the script can update the secret." -ForegroundColor Yellow
+      Write-Host "Copy the one-time code it shows, press Enter, and approve it in the browser."
       gh auth login --hostname github.com --git-protocol https --web
+      cmd /c "gh auth status >nul 2>&1"
+      if ($LASTEXITCODE -ne 0) { throw "GitHub sign-in didn't finish" }
     }
   }
   if (Get-Command gh -ErrorAction SilentlyContinue) {
@@ -115,6 +123,10 @@ if (-not $SkipGitHub) {
   } else {
     Write-Warning "GitHub CLI (gh) couldn't be installed. Update the secret by hand: repo Settings > Secrets and variables > Actions > SUPABASE_ADMIN_TOKEN, and paste the token."
   }
+ } catch {
+  Write-Warning "Couldn't update the GitHub secret ($($_.Exception.Message)). Set SUPABASE_ADMIN_TOKEN by hand: repo Settings > Secrets and variables > Actions, and paste the token below."
+ }
+ $ErrorActionPreference = "Stop"
 }
 
 # --- 3. Clipboard ---
