@@ -68,7 +68,14 @@
               "none",
               "none"
             ],
-            "relic": "none",
+            "relic": [
+              "Envious Tongue",
+              "none",
+              "none",
+              "none",
+              "none",
+              "none"
+            ],
             "keyitem": [
               "Incense Trail Talisman",
               "none"
@@ -122,7 +129,14 @@
               "none",
               "none"
             ],
-            "relic": "none",
+            "relic": [
+              "Envious Tongue",
+              "none",
+              "none",
+              "none",
+              "none",
+              "none"
+            ],
             "keyitem": "none",
             "consumable": "none"
           }
@@ -178,7 +192,11 @@
           "note": "With Wind Tamer + Earth Rakshasa"
         }
       ],
-      "relicOptions": {}
+      "relicOptions": {
+        "Envious Tongue": [
+          "Tongue of A Connoisseur"
+        ]
+      }
     },
     {
       "id": "spellbinder-tank-full-defense",
@@ -1026,7 +1044,14 @@
               "none",
               "none"
             ],
-            "relic": "none",
+            "relic": [
+              "Envious Tongue",
+              "none",
+              "none",
+              "none",
+              "none",
+              "none"
+            ],
             "keyitem": [
               "Incense Trail Talisman",
               "none"
@@ -1077,7 +1102,14 @@
               "none",
               "none"
             ],
-            "relic": "none",
+            "relic": [
+              "Envious Tongue",
+              "none",
+              "none",
+              "none",
+              "none",
+              "none"
+            ],
             "keyitem": "none",
             "consumable": "none"
           }
@@ -1115,7 +1147,11 @@
           "note": "Fill extra slots with Cat Eye Beads or Beast Buddhas"
         }
       ],
-      "relicOptions": {}
+      "relicOptions": {
+        "Envious Tongue": [
+          "Tongue of A Connoisseur"
+        ]
+      }
     }
   ],
   "customItems": [],
