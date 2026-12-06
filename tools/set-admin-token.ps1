@@ -35,6 +35,7 @@ try { Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force -ErrorAc
 # Double-clicked / Run with PowerShell: keep the window open at the end so you can read it.
 $pauseAtEnd = (-not $NoPause) -and ($PSBoundParameters.Count -eq 0)
 $repo = Split-Path -Parent $PSScriptRoot
+Write-Host "set-admin-token (version 5, 6 Dec 2026)" -ForegroundColor DarkGray
 
 try {
 
@@ -94,6 +95,10 @@ while ($true) {
 }
 
 # --- 2. GitHub secret ---
+function Test-GhSignedIn {
+  $out = (& gh auth status 2>&1 | Out-String)
+  return ($LASTEXITCODE -eq 0) -and ($out -notmatch "not logged in")
+}
 if (-not $SkipGitHub) {
  # gh writes to stderr when it's not signed in; with "Stop" Windows PowerShell treats that as a
  # fatal error, so relax it here. Nothing in this section can stop the script: the token is saved.
@@ -113,15 +118,13 @@ if (-not $SkipGitHub) {
     }
   }
   if ((Get-Command gh -ErrorAction SilentlyContinue)) {
-    cmd /c "gh auth status >nul 2>&1"
-    if ($LASTEXITCODE -ne 0) {
+    if (-not (Test-GhSignedIn)) {
       Write-Host ""
       Write-Host "Sign in to GitHub so the script can update the secret." -ForegroundColor Yellow
       Write-Host "Copy the one-time code it shows, press Enter, and approve it in the browser."
       while ($true) {
         gh auth login --hostname github.com --git-protocol https --web
-        cmd /c "gh auth status >nul 2>&1"
-        if ($LASTEXITCODE -eq 0) { break }
+        if (Test-GhSignedIn) { break }
         Write-Host "  GitHub sign-in didn't finish (the code wasn't approved, or the browser was closed)." -ForegroundColor Red
         $again = Read-Host "  Try signing in to GitHub again? (Y/n)"
         if ($again -match "^n") { throw "GitHub sign-in was skipped" }
