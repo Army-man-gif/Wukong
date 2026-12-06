@@ -20,7 +20,19 @@ window.WukongCommunity = (() => {
   const KIND_LABEL = { create: "New build", edit: "Edit", delete: "Remove" };
 
   const configured = () => CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && !/YOUR-|PASTE/.test(CFG.SUPABASE_URL + CFG.SUPABASE_ANON_KEY);
-  const adminToken = () => sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY) || "";
+  // Admin sign-in lives only in this page's memory and is wiped whenever you leave the Admin tab,
+  // switch or hide the browser tab, refresh or close: the PIN and token are asked for every time.
+  let adminAuth = { pin: false, token: "" };
+  const adminToken = () => adminAuth.token;
+  // Clean up anything older versions of the app stored.
+  try { sessionStorage.removeItem(TOKEN_KEY); localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(PIN_KEY); } catch { /* ignore */ }
+  function lock() {
+    const was = adminAuth.pin || adminAuth.token;
+    adminAuth = { pin: false, token: "" };
+    adminRows = null;
+    adminMsg = "";
+    return !!was;
+  }
   const api = (path, opts = {}, admin = false) => {
     const headers = {
       apikey: CFG.SUPABASE_ANON_KEY,
@@ -312,7 +324,7 @@ window.WukongCommunity = (() => {
   }
 
   // ---------- admin panel ----------
-  const pinOk = () => sessionStorage.getItem(PIN_KEY) === "1";
+  const pinOk = () => adminAuth.pin;
 
   function renderAdmin(main) {
     const { esc } = ctx;
@@ -328,9 +340,9 @@ window.WukongCommunity = (() => {
     if (!adminToken()) {
       main.innerHTML = `<form class="community narrow" id="token-form">
         <h2>Admin token</h2>
-        <p class="hint">The long random string you saved in Supabase (private.admin_token). It's only kept in this browser.</p>
+        <p class="hint">The long random string you saved in Supabase (private.admin_token). It's never stored: you'll be asked again next time.</p>
         <label class="field">Token<input type="password" id="admin-token" autocomplete="off" required minlength="24"></label>
-        <label class="check"><input type="checkbox" id="admin-remember"> Remember on this device</label>
+        
         <button class="primary">Continue</button>
       </form>`;
       return;
@@ -346,7 +358,7 @@ window.WukongCommunity = (() => {
         <h2>Review submissions</h2>
         <p class="hint">Approved suggestions are applied to loadouts.json by the GitHub Action within about 5 minutes, then marked merged.</p>
         ${adminMsg ? `<p class="status-inline">${esc(adminMsg)}</p>` : ""}
-        <div class="row-btns"><button class="ghost" data-cact="reload">Refresh</button><button class="ghost" data-cact="logout">Forget token</button></div>
+        <div class="row-btns"><button class="ghost" data-cact="reload">Refresh</button><button class="ghost" data-cact="logout">Lock</button></div>
       </header>
       ${section("Pending", by("pending"), ["approve", "reject", "try"])}
       ${section("Approved, waiting to merge", by("approved"), ["unapprove", "try"])}
@@ -455,12 +467,11 @@ window.WukongCommunity = (() => {
       if (f.id === "submit-form") { e.preventDefault(); submitForm(f); }
       else if (f.id === "pin-form") {
         e.preventDefault();
-        if (CFG.ADMIN_PIN && f.querySelector("#admin-pin").value === String(CFG.ADMIN_PIN)) { sessionStorage.setItem(PIN_KEY, "1"); ctx.rerender(); }
+        if (CFG.ADMIN_PIN && f.querySelector("#admin-pin").value === String(CFG.ADMIN_PIN)) { adminAuth.pin = true; ctx.rerender(); }
         else f.querySelector("#pin-msg").textContent = "Wrong PIN.";
       } else if (f.id === "token-form") {
         e.preventDefault();
-        const tok = f.querySelector("#admin-token").value.trim();
-        (f.querySelector("#admin-remember").checked ? localStorage : sessionStorage).setItem(TOKEN_KEY, tok);
+        adminAuth.token = f.querySelector("#admin-token").value.trim();
         adminRows = null;
         ctx.rerender();
       }
@@ -475,7 +486,7 @@ window.WukongCommunity = (() => {
       if (a === "recheck") { published = null; return ctx.rerender(); }
       if (a === "send-changes") return sendChanges(b);
       if (a === "reload") { adminRows = null; return ctx.rerender(); }
-      if (a === "logout") { sessionStorage.removeItem(TOKEN_KEY); localStorage.removeItem(TOKEN_KEY); adminRows = null; return ctx.rerender(); }
+      if (a === "logout") { lock(); return ctx.rerender(); }
       const id = b.closest("[data-rid]").dataset.rid;
       const row = adminRows.find(r => r.id === id);
       if (a === "try") return tryBuild(row);
@@ -490,6 +501,7 @@ window.WukongCommunity = (() => {
   return {
     renderSubmit(main, c) { ctx = c; bind(main); renderSubmit(main); },
     renderAdmin(main, c) { ctx = c; bind(main); renderAdmin(main); },
+    lock,
     startFrom(l, c) { ctx = c; draft = draftFrom(l); },
   };
 })();

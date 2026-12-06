@@ -426,6 +426,7 @@
     document.querySelectorAll(".views button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.view === state.view)));
     renderSidebar();
     const main = $("#main");
+    if (state.view !== "admin") window.WukongCommunity.lock();   // leaving Admin signs you out
     const community = { submit: renderSubmit, admin: renderAdmin }[state.view];
     if (community) return community(main);
     if (!state.loadouts.length) {
@@ -667,6 +668,10 @@
 
   // Community submissions and the admin review panel live in js/community.js.
   const communityCtx = () => ({ state, SLOT_LIST, GROUPS, CATS, itemsFor, esc, thumb, toast, rerender: render, Store, save });
+  // Hiding the browser tab (switching tabs, minimising, closing) also signs you out of Admin.
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && window.WukongCommunity.lock() && state.view === "admin") render();
+  });
   function renderSubmit(main) { window.WukongCommunity.renderSubmit(main, communityCtx()); }
   function renderAdmin(main) { window.WukongCommunity.renderAdmin(main, communityCtx()); }
 
