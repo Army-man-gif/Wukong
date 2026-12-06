@@ -1,0 +1,92 @@
+<#
+  Makes a new admin token for community submissions and puts it everywhere it's needed:
+    1. Supabase (private.admin_token), through the set_admin_token function in supabase/setup.sql
+    2. The GitHub secret SUPABASE_ADMIN_TOKEN, if the GitHub CLI (gh) is installed and signed in
+    3. Your clipboard, so you can paste it into the Admin tab (and your password manager)
+
+  Run from the repo folder:
+    powershell -ExecutionPolicy Bypass -File tools\set-admin-token.ps1
+
+  It needs your Supabase service_role key (Project Settings > API). It asks for it unless
+  SUPABASE_SERVICE_ROLE_KEY is set. The key is only used for this one request and never saved.
+
+  Options:
+    -Token "..."      use your own token instead of a random one (24+ characters)
+    -SupabaseUrl ...  default: read from js/config.js
+    -SkipGitHub       don't touch the GitHub secret
+#>
+param(
+  [string]$SupabaseUrl,
+  [string]$ServiceRoleKey = $env:SUPABASE_SERVICE_ROLE_KEY,
+  [string]$Token,
+  [switch]$SkipGitHub
+)
+$ErrorActionPreference = "Stop"
+$repo = Split-Path -Parent $PSScriptRoot
+
+# --- Supabase URL from js/config.js ---
+if (-not $SupabaseUrl) {
+  $config = Get-Content -Raw -Path (Join-Path $repo "js\config.js")
+  $m = [regex]::Match($config, 'SUPABASE_URL:\s*"([^"]+)"')
+  if (-not $m.Success) { throw "Couldn't find SUPABASE_URL in js/config.js. Pass -SupabaseUrl." }
+  $SupabaseUrl = $m.Groups[1].Value
+}
+$SupabaseUrl = ($SupabaseUrl.TrimEnd("/") -replace "/rest/v1$", "")
+
+# --- service_role key ---
+if (-not $ServiceRoleKey) {
+  $secure = Read-Host "Supabase service_role key (Project Settings > API)" -AsSecureString
+  $ServiceRoleKey = [Runtime.InteropServices.Marshal]::PtrToStringAuto(
+    [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure))
+}
+if (-not $ServiceRoleKey) { throw "No service_role key given." }
+
+# --- token ---
+if (-not $Token) {
+  $bytes = New-Object byte[] 32
+  [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+  $Token = -join ($bytes | ForEach-Object { $_.ToString("x2") })
+}
+if ($Token.Length -lt 24) { throw "The token must be at least 24 characters." }
+
+# --- 1. Supabase ---
+Write-Host "Saving the token in Supabase ($SupabaseUrl)..."
+$headers = @{ apikey = $ServiceRoleKey; Authorization = "Bearer $ServiceRoleKey" }
+$body = @{ new_token = $Token } | ConvertTo-Json
+try {
+  Invoke-RestMethod -Method Post -Uri "$SupabaseUrl/rest/v1/rpc/set_admin_token" -Headers $headers `
+    -ContentType "application/json" -Body $body | Out-Null
+} catch {
+  $msg = $_.ErrorDetails.Message
+  if ($msg -match "set_admin_token") {
+    throw "Supabase doesn't have set_admin_token yet. Run supabase/setup.sql in the SQL Editor once, then try again."
+  }
+  throw "Supabase refused it: $msg $($_.Exception.Message)"
+}
+Write-Host "  Saved." -ForegroundColor Green
+
+# --- 2. GitHub secret ---
+if (-not $SkipGitHub) {
+  if (Get-Command gh -ErrorAction SilentlyContinue) {
+    Write-Host "Updating the GitHub secret SUPABASE_ADMIN_TOKEN..."
+    Push-Location $repo
+    try {
+      $Token | gh secret set SUPABASE_ADMIN_TOKEN
+      if ($LASTEXITCODE -ne 0) { throw "gh secret set failed" }
+      Write-Host "  Updated." -ForegroundColor Green
+    } catch {
+      Write-Warning "Couldn't update the GitHub secret ($_). Set SUPABASE_ADMIN_TOKEN by hand: repo Settings > Secrets and variables > Actions."
+    } finally { Pop-Location }
+  } else {
+    Write-Warning "GitHub CLI (gh) isn't installed. Update the secret by hand: repo Settings > Secrets and variables > Actions > SUPABASE_ADMIN_TOKEN, and paste the token."
+  }
+}
+
+# --- 3. Clipboard ---
+try { Set-Clipboard -Value $Token; $clip = $true } catch { $clip = $false }
+Write-Host ""
+Write-Host "New admin token:" -ForegroundColor Yellow
+Write-Host $Token
+if ($clip) { Write-Host "(Copied to your clipboard.)" }
+Write-Host ""
+Write-Host "Next: save it in your password manager. On the site, Admin > Forget token, then paste the new one."

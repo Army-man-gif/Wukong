@@ -58,6 +58,19 @@ create table if not exists private.admin_token (
   token text not null check (char_length(token) >= 24)
 );
 
+-- Lets tools/set-admin-token.ps1 change the token. Only the service_role key can call it.
+create or replace function public.set_admin_token(new_token text) returns void
+language plpgsql security definer set search_path = '' as $
+begin
+  if char_length(coalesce(new_token, '')) < 24 then
+    raise exception 'admin token must be at least 24 characters';
+  end if;
+  insert into private.admin_token (id, token) values (1, new_token)
+  on conflict (id) do update set token = excluded.token;
+end $;
+revoke all on function public.set_admin_token(text) from public, anon, authenticated;
+grant execute on function public.set_admin_token(text) to service_role;
+
 -- true when the request carries the right x-admin-token header.
 create or replace function public.is_admin() returns boolean
 language sql stable security definer set search_path = '' as $$

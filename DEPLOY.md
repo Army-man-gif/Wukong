@@ -85,6 +85,18 @@ The anon key is meant to be public. The database rules only let it add pending b
 
 What the rules do: anyone can **insert** a row, but only with status `pending`. **Reading** and **updating** rows need the request header `x-admin-token` to match the saved token. Nobody can delete through the API.
 
+### Resetting the admin token later
+
+[`tools/set-admin-token.ps1`](tools/set-admin-token.ps1) does it in one go. It makes a new random token, saves it in Supabase, updates the GitHub secret (if the GitHub CLI `gh` is installed and signed in), and copies the token to your clipboard:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File toolsset-admin-token.ps1
+```
+
+It asks for your Supabase **service_role** key (Project Settings → API). The key is used for that one request and isn't saved anywhere. You can also set `$env:SUPABASE_SERVICE_ROLE_KEY` first. Use `-Token "..."` to pick your own token, and `-SkipGitHub` to leave the secret alone.
+
+It needs the `set_admin_token` function from `supabase/setup.sql`, so run that file once first if you set up before it existed.
+
 ### 3. Admin PIN
 
 Change `ADMIN_PIN` in `js/config.js` from `change-me` to your own PIN, then commit and push.
