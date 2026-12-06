@@ -453,6 +453,7 @@ window.WukongCommunity = (() => {
       main.innerHTML = `<form class="community narrow" id="token-form">
         <h2>Access token</h2>
         <input type="password" id="admin-token" aria-label="Access token" autocomplete="off" required minlength="24">
+        <p class="hint" id="token-msg"></p>
         <button class="primary">Continue</button>
       </form>`;
       return;
@@ -535,6 +536,39 @@ window.WukongCommunity = (() => {
       ${r.reason ? `<p class="sub-reason">“${esc(r.reason)}”</p>` : ""}
       ${body}
     </article>`;
+  }
+
+  // The token is only accepted once Supabase's is_admin() confirms it matches private.admin_token.
+  // A wrong token, a network error or any unexpected answer keeps you on the token prompt.
+  let tokenChecking = false;
+  async function checkToken(f) {
+    if (tokenChecking) return;
+    const input = f.querySelector("#admin-token");
+    const msg = f.querySelector("#token-msg");
+    const btn = f.querySelector("button");
+    const token = input.value.trim();
+    if (token.length < 24) { msg.textContent = "Wrong access token."; return; }
+    tokenChecking = true;
+    btn.disabled = true;
+    msg.textContent = "Checking…";
+    let ok = false;
+    try {
+      const res = await api("rpc/is_admin", { method: "POST", body: "{}", headers: { "x-admin-token": token } });
+      ok = res.ok && (await res.json()) === true;
+    } catch { ok = false; }
+    tokenChecking = false;
+    if (!adminAuth.pin) return;            // signed out (tab hidden) while checking
+    if (ok) {
+      adminAuth.token = token;
+      adminRows = null;
+      ctx.rerender();
+    } else {
+      adminAuth.token = "";
+      input.value = "";
+      msg.textContent = "Wrong access token.";
+      await new Promise(r => setTimeout(r, 1500));  // slow down guessing
+      btn.disabled = false;
+    }
   }
 
   async function loadAdmin() {
@@ -686,9 +720,7 @@ window.WukongCommunity = (() => {
         else f.querySelector("#pin-msg").textContent = "Wrong PIN.";
       } else if (f.id === "token-form") {
         e.preventDefault();
-        adminAuth.token = f.querySelector("#admin-token").value.trim();
-        adminRows = null;
-        ctx.rerender();
+        checkToken(f);
       }
     });
     main.addEventListener("click", async e => {
