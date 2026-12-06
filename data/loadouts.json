@@ -1141,8 +1141,8 @@
       }
     },
     {
-      "id": "glass-cannon-little-defence",
-      "name": "Glass Cannon build - unoptimised - with a little defence",
+      "id": "safer-glass-cannon",
+      "name": "Safer Glass Cannon Build",
       "color": "#d0703a",
       "created": 1796521853447,
       "updated": 1796521853447,
