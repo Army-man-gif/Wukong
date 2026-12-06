@@ -244,12 +244,23 @@
           "none",
           "none"
         ],
-        "relic": "none",
+        "relic": [
+          "Envious Tongue",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
         "keyitem": "none",
         "consumable": "none"
       },
       "alternatives": [],
-      "relicOptions": {}
+      "relicOptions": {
+        "Envious Tongue": [
+          "Tongue of A Connoisseur"
+        ]
+      }
     },
     {
       "id": "spellbinder-poison",
