@@ -31,7 +31,7 @@ See **[DEPLOY.md](DEPLOY.md)**. In short: Settings → Pages → Source = **GitH
 - **Switch**: click a loadout to open it; **Equip** marks the one you're running (★). Keys `1`–`9` open a loadout, `Shift`+`1`–`9` or double-click equips it, `N` makes a new one.
 - **Move**: drag loadouts in the sidebar, use the ▲▼ buttons, or `Alt`+`↑`/`↓`.
 - **Views**: **Editor** (all slots), **Grid** (cards), **List** (table), **Compare** (any number of loadouts or variants side by side: gear stat totals per phase with the best in green and worst in red, plus the slots that differ).
-- **Images**: wiki art for every item. Hover an item in the picker and click 🖼 to use your own picture, ↺ to go back to the wiki image. **Refresh images** looks up anything missing on the wiki.
+- **Images**: every item has its picture stored in `images/items/`, taken from the wiki. Hover an item in the picker and click 🖼 to use your own picture, ↺ to go back to the stored one.
 - **Custom items**: “+ Custom item” in the picker adds anything the wiki doesn't list, with an optional image.
 - **Backup**: **Export** downloads everything as JSON; **Import** loads it back (replace or merge).
 

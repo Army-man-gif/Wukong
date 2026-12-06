@@ -3,7 +3,6 @@
   "use strict";
 
   const STORE_KEY = "wukong-loadouts-v1";
-  const WIKI_API = "https://blackmythwukong.fandom.com/api.php";
   const CATALOG = window.WUKONG_CATALOG || {};
   const RELIC_TALENTS = window.WUKONG_RELIC_TALENTS || {};   // data/relics.js: { relic: [{ name, effect }] x3 }
 
@@ -340,38 +339,6 @@
       input.onchange = () => resolve(input.files[0] || null);
       input.click();
     });
-  }
-
-  async function refreshWikiImages() {
-    const missing = [];
-    for (const cat of Object.keys(CATS)) {
-      for (const it of catalogIndex[cat]) if (!it.img && !state.wikiImages[it.name]) missing.push(it.name);
-    }
-    for (const l of state.loadouts) for (const ref of l.phases.flatMap(ph => Object.values(ph.slots)).concat(l.alternatives || [])) {
-      if (ref && !ref.cid && !imageFor(ref)) missing.push(ref.name);
-    }
-    const names = [...new Set(missing)];
-    if (!names.length) return toast("All items already have images.");
-    toast(`Looking up ${names.length} image(s) on the wiki…`);
-    let found = 0;
-    try {
-      for (let i = 0; i < names.length; i += 50) {
-        const p = new URLSearchParams({ action: "query", titles: names.slice(i, i + 50).join("|"), prop: "pageimages",
-          pithumbsize: "256", redirects: "1", format: "json", origin: "*" });
-        const res = await fetch(`${WIKI_API}?${p}`);
-        const data = await res.json();
-        const redir = {};
-        for (const r of data.query.redirects || []) redir[r.to] = r.from;
-        for (const page of Object.values(data.query.pages || {})) {
-          if (page.thumbnail) { state.wikiImages[redir[page.title] || page.title] = page.thumbnail.source; found++; }
-        }
-      }
-      save(); render();
-      toast(`Found ${found} of ${names.length} image(s).`);
-    } catch (e) {
-      console.error(e);
-      toast("Could not reach the wiki. Check your connection.");
-    }
   }
 
   // ---------- toast ----------
@@ -1107,7 +1074,6 @@
   }));
   $("#btn-new").addEventListener("click", createLoadout);
   $("#side-search").addEventListener("input", renderSidebar);
-  $("#btn-images").addEventListener("click", refreshWikiImages);
 
   $("#btn-export").addEventListener("click", () => Store.download(state));
   $("#btn-reset").addEventListener("click", resetBuilds);
