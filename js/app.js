@@ -57,7 +57,7 @@
     loadouts: [],
     selectedId: null,
     equippedId: null,
-    view: "detail",
+    view: "grid",
     compare: [null, null],
     customItems: [],      // { id, name, cat, img }
     imageOverrides: {},   // "cat|name" -> dataURL (user-uploaded art for wiki items)
@@ -1022,8 +1022,9 @@
         toast("Reloaded loadouts.json.");
       },
     });
-    const { view, selectedId, compare, wikiImages } = result.ui;
-    Object.assign(state, { view: view || "detail", selectedId, compare: compare || [null, null], wikiImages: wikiImages || {} });
+    // Always open on the Grid overview; the saved view isn't restored on load.
+    const { selectedId, compare, wikiImages } = result.ui;
+    Object.assign(state, { view: "grid", selectedId, compare: compare || [null, null], wikiImages: wikiImages || {} });
     applyData(result.data);
     const [label, tip] = MODE_TEXT[result.mode];
     $("#mode").textContent = label;
