@@ -100,7 +100,10 @@
   }
 
   const byId = id => state.loadouts.find(l => l.id === id);
-  const selected = () => byId(state.selectedId) || state.loadouts[0] || null;
+  // In the Admin tab, the build being reviewed stands in for the selected loadout, so the
+  // Editor's slots, picker, phases and text panels all edit it (it is never saved to your loadouts).
+  const reviewing = () => (state.view === "admin" && window.WukongCommunity && window.WukongCommunity.reviewing()) || null;
+  const selected = () => reviewing() || byId(state.selectedId) || state.loadouts[0] || null;
   const touch = l => { l.updated = Date.now(); };
 
   // ---------- phases ----------
@@ -441,13 +444,19 @@
     const l = selected();
     if (!l) return;
     state.selectedId = l.id;
+    main.innerHTML = detailHtml(l, false);
+  }
+
+  // The Editor's full build view. review = true leaves out the warning banner and the
+  // equip / duplicate / compare / submit / delete buttons (used by the Admin review panel).
+  function detailHtml(l, review) {
     const isEq = l.id === state.equippedId;
     const pi = phaseIndex(l);
     const ph = l.phases[pi];
     const prev = pi > 0 ? l.phases[pi - 1] : null;
     const multi = l.phases.length > 1;
-    main.innerHTML = `
-      ${Store.mode === "static" ? `<div class="edit-warning" role="note">
+    return `
+      ${!review && Store.mode === "static" ? `<div class="edit-warning" role="note">
         <b>Your edits aren't saved.</b> They're lost when you refresh or close this tab unless you send them from
         <a href="#" data-act="go-submit">Submit for review</a>, and they only go live for everyone once an admin approves them.
       </div>` : ""}
@@ -461,13 +470,13 @@
           </div>
           ${gateEditor(l)}
         </div>
-        <div class="editor-actions">
+        ${review ? "" : `<div class="editor-actions">
           <button class="equipped-btn ${isEq ? "on" : ""}" data-act="equip">${isEq ? "★ Equipped" : "☆ Equip"}</button>
           <button data-act="dup">Duplicate</button>
           <button data-act="compare">Compare</button>
           <button data-act="share" title="Send this build to the community review queue">Submit</button>
           <button class="danger" data-act="delete">Delete</button>
-        </div>
+        </div>`}
       </div>
 
       <nav class="phase-bar" aria-label="Phases">
@@ -668,7 +677,7 @@
   }
 
   // Community submissions and the admin review panel live in js/community.js.
-  const communityCtx = () => ({ state, SLOT_LIST, GROUPS, CATS, itemsFor, esc, thumb, toast, rerender: render, Store, save });
+  const communityCtx = () => ({ state, SLOT_LIST, GROUPS, CATS, itemsFor, esc, thumb, toast, rerender: render, Store, save, detailHtml });
   // Hiding the browser tab (switching tabs, minimising, closing) also signs you out of Admin.
   document.addEventListener("visibilitychange", () => {
     if (document.hidden && window.WukongCommunity.lock() && state.view === "admin") render();

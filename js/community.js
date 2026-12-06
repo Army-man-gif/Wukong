@@ -35,6 +35,7 @@ window.WukongCommunity = (() => {
     adminAuth = { pin: false, token: "" };
     adminRows = null;
     adminMsg = "";
+    closeReview();
     return !!was;
   }
   const api = (path, opts = {}, admin = false) => {
@@ -57,6 +58,10 @@ window.WukongCommunity = (() => {
   let publishedErr = "";
   let changeSel = {};      // change key -> checked
   let changeMeta = { note: "", submitter: "" };
+  // Admin review panel: the pending submission open in the full Editor view.
+  let reviewId = null;     // pending_builds id being reviewed
+  let reviewL = null;      // that build as an in-memory loadout the Editor view edits
+  let reviewOrig = "";     // its starting contents, to tell whether you've tweaked it
 
   // ---------- published data and local differences ----------
   async function loadPublished(force) {
@@ -347,6 +352,89 @@ window.WukongCommunity = (() => {
     }
   }
 
+  // ---------- admin review panel ----------
+  function openReview(r) {
+    const b = r.build || {};
+    const parsed = ctx.Store.fromFile({ loadouts: [{ ...b, id: `review-${r.id}`, name: b.name || r.name || "Untitled" }] });
+    reviewL = parsed.data.loadouts[0];
+    reviewId = r.id;
+    reviewOrig = canon(reviewBuild());
+    ctx.state.phaseSel[reviewL.id] = 0;
+  }
+  function closeReview() { reviewId = null; reviewL = null; reviewOrig = ""; }
+  // The reviewed build in loadouts.json format, with the submission's own id put back.
+  function reviewBuild() {
+    const out = fileForm(reviewL);
+    const row = adminRows && adminRows.find(r => r.id === reviewId);
+    const origId = row && row.build && row.build.id;
+    if (origId) out.id = origId; else delete out.id;
+    return out;
+  }
+  const reviewDirty = () => !!reviewL && canon(reviewBuild()) !== reviewOrig;
+  // Next pending submission after the one just decided, for moving straight on to it.
+  function nextPending(afterId) {
+    const pend = adminRows.filter(r => r.status === "pending");
+    const i = pend.findIndex(r => r.id === afterId);
+    return pend[i + 1] || pend[i - 1] || pend.find(r => r.id !== afterId) || null;
+  }
+
+  function queueHtml(rows) {
+    const { esc } = ctx;
+    if (!rows.length) return '<p class="hint empty-panel">Nothing waiting for review.</p>';
+    return `<ol class="review-queue">${rows.map(r => {
+      const b = r.build || {};
+      const sl = Array.isArray(b.phases) && b.phases.length ? b.phases[b.phases.length - 1].slots || {} : b.slots || {};
+      let w = Array.isArray(sl.weapon) ? sl.weapon[0] : sl.weapon;
+      if (w && typeof w === "object") w = w.name;
+      if (w && String(w).toLowerCase() === "none") w = null;
+      return `<li><button type="button" class="queue-item ${r.id === reviewId ? "on" : ""}" data-cact="review" data-rid="${esc(r.id)}" aria-pressed="${r.id === reviewId}">
+        ${w ? ctx.thumb({ cat: "weapon", name: String(w) }, "sm") : '<span class="thumb sm" aria-hidden="true">?</span>'}
+        <span class="queue-body">
+          <span class="queue-top"><span class="kind kind-${r.kind || "create"}">${KIND_LABEL[r.kind || "create"] || r.kind}</span>${r.flagged ? '<span class="kind kind-flag" title="Possible bot">⚠</span>' : ""}</span>
+          <span class="queue-name">${esc(r.name)}</span>
+          <span class="hint">${new Date(r.created_at).toLocaleDateString()}${r.submitter ? ` · ${esc(r.submitter)}` : ""}</span>
+        </span>
+      </button></li>`;
+    }).join("")}</ol>`;
+  }
+
+  function reviewHtml() {
+    const { esc } = ctx;
+    const r = adminRows.find(x => x.id === reviewId);
+    if (!r || !reviewL) return `<div class="review-empty"><p>Click a build on the left to see it in full here.</p>
+      <p class="hint">You'll get every slot with its picture, the phases, steps and notes. Click any slot to swap the item before you approve.</p></div>`;
+    const kind = r.kind || "create";
+    const pub = r.target_id && published ? published.byId.get(r.target_id) : null;
+    const dirty = reviewDirty();
+    let what = "";
+    if (kind === "edit") {
+      what = pub
+        ? `<details class="review-diff" open><summary>What this changes on the site${dirty ? " (including your tweaks)" : ""}</summary><ul class="diff">${diffLines(strip(pub), reviewBuild()).map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>`
+        : `<p class="status-inline">The build "${esc(r.target_id)}" isn't on the site any more, so this edit would be skipped.</p>`;
+    } else if (kind === "delete") {
+      what = `<p class="status-inline">This asks to <b>remove</b> “${esc(pub ? pub.name : r.name)}” from the site.${pub ? "" : " (Already gone.)"} Below is the build that would be removed; changes you make to it aren't used.</p>`;
+    }
+    return `<div class="review-bar" data-rid="${esc(r.id)}">
+        <div class="review-title">
+          <span class="kind kind-${kind}">${KIND_LABEL[kind] || kind}</span>
+          ${r.flagged ? `<span class="kind kind-flag" title="${esc(r.flag_reason || "")}">⚠ possible bot</span>` : ""}
+          <span class="hint">Sent ${new Date(r.created_at).toLocaleString()}${r.submitter ? ` by ${esc(r.submitter)}` : ""}${r.source ? ` · sender #${esc(r.source.slice(0, 6))}` : ""}</span>
+        </div>
+        <div class="review-actions">
+          ${dirty && kind !== "delete" ? '<span class="tweak-note">You changed this build</span><button class="ghost small" data-cact="review-undo" title="Go back to exactly what was submitted">Undo my changes</button>' : ""}
+          ${kind !== "delete" ? '<button class="ghost small" data-cact="try" title="Copy into your own loadouts">Copy to my loadouts</button>' : ""}
+          ${r.flagged ? '<button class="ghost small" data-cact="unflag">Not a bot</button>' : ""}
+          <button class="danger" data-cact="reject">Reject</button>
+          <button class="primary" data-cact="approve">${dirty && kind !== "delete" ? "Approve with my changes" : "Approve"}</button>
+          <button class="icon" data-cact="review-close" title="Close" aria-label="Close review">✕</button>
+        </div>
+      </div>
+      ${r.flagged ? `<p class="bot-note">Possible bot: ${esc(r.flag_reason || "rapid submissions")}.</p>` : ""}
+      ${r.reason ? `<p class="sub-reason">“${esc(r.reason)}”</p>` : ""}
+      ${what}
+      <div class="review-editor">${ctx.detailHtml(reviewL, true)}</div>`;
+  }
+
   // ---------- admin panel ----------
   const pinOk = () => adminAuth.pin;
 
@@ -376,6 +464,8 @@ window.WukongCommunity = (() => {
     const recentRejected = rejected.filter(r => Date.now() - rejectedAt(r) < ARCHIVE_AFTER);
     const archived = rejected.filter(r => Date.now() - rejectedAt(r) >= ARCHIVE_AFTER).sort((a, b) => rejectedAt(b) - rejectedAt(a));
     const flaggedOpen = adminRows.filter(r => r.flagged && r.status === "pending");
+    const pending = by("pending");
+    if (reviewId && !pending.some(r => r.id === reviewId)) closeReview();
     const blocked = adminRows.reduce((n, r) => n + (r.blocked_attempts || 0), 0);
     const section = (title, rows, actions) => `<section class="panel wide">
       <header><h3>${title} <span class="hint">(${rows.length})</span></h3></header>
@@ -389,7 +479,13 @@ window.WukongCommunity = (() => {
         ${flaggedOpen.length ? `<p class="bot-alert">⚠ ${flaggedOpen.length} pending submission${flaggedOpen.length > 1 ? "s were" : " was"} sent at inhuman speed (possible bot)${blocked ? `, and ${blocked} more ${blocked > 1 ? "were" : "was"} blocked` : ""}. They're marked below: approve, reject, or press "Not a bot".</p>` : ""}
         <div class="row-btns"><button class="ghost" data-cact="reload">Refresh</button><button class="ghost" data-cact="logout">Lock</button></div>
       </header>
-      ${section("Pending", by("pending"), ["approve", "reject", "try"])}
+      <section class="panel wide review-wrap">
+        <header><h3>Pending <span class="hint">(${pending.length})</span></h3><span class="hint">Click a build to review it in full.</span></header>
+        <div class="review-split ${reviewL ? "open" : ""}">
+          ${queueHtml(pending)}
+          <div class="review-pane">${reviewHtml()}</div>
+        </div>
+      </section>
       ${section("Approved, waiting to merge", by("approved"), ["unapprove", "try"])}
       ${section("Rejected <span class=\"hint\">(moves to the Archive 6 hours after rejection)</span>", recentRejected, ["restore"])}
       ${section("Merged", by("merged").slice(0, 20), [])}
@@ -457,7 +553,17 @@ window.WukongCommunity = (() => {
   }
 
   async function setStatus(id, status) {
-    return patchRow(id, { status, reviewed_at: status === "pending" ? null : new Date().toISOString() });
+    const body = { status, reviewed_at: status === "pending" ? null : new Date().toISOString() };
+    const row = adminRows.find(r => r.id === id);
+    // Approving from the review panel after changing slots saves your version of the build.
+    if (status === "approved" && id === reviewId && reviewDirty() && row && row.kind !== "delete") {
+      const b = reviewBuild();
+      body.build = b;
+      body.name = String(b.name || row.name || "Untitled").slice(0, 80) || "Untitled";
+      body.tags = (b.tags || []).map(t => String(t).slice(0, 24)).slice(0, 12);
+      body.notes = (Array.isArray(b.notes) ? b.notes.join("\n") : String(b.notes || "")).slice(0, 4000);
+    }
+    return patchRow(id, body);
   }
   async function patchRow(id, body) {
     const res = await api(`pending_builds?id=eq.${encodeURIComponent(id)}`, { method: "PATCH", headers: { Prefer: "return=representation" }, body: JSON.stringify(body) }, true);
@@ -596,9 +702,18 @@ window.WukongCommunity = (() => {
       if (a === "send-changes") return sendChanges(b);
       if (a === "reload") { adminRows = null; return ctx.rerender(); }
       if (a === "logout") { lock(); return ctx.rerender(); }
+      if (a === "review-close") { closeReview(); return ctx.rerender(); }
       const id = b.closest("[data-rid]").dataset.rid;
       const row = adminRows.find(r => r.id === id);
-      if (a === "try") return tryBuild(row);
+      if (a === "review") {
+        if (reviewId !== id) openReview(row);
+        ctx.rerender();
+        const pane = document.querySelector(".review-pane");
+        if (pane && pane.getBoundingClientRect().top < 0) pane.scrollIntoView({ block: "start", behavior: "smooth" });
+        return;
+      }
+      if (a === "review-undo") { openReview(row); return ctx.rerender(); }
+      if (a === "try") return tryBuild(id === reviewId && reviewL ? { ...row, build: reviewBuild() } : row);
       if (a === "unflag") {
         b.disabled = true;
         try { await patchRow(id, { flagged: false, flag_reason: "" }); adminMsg = ""; }
@@ -607,9 +722,19 @@ window.WukongCommunity = (() => {
       }
       const next = { approve: "approved", reject: "rejected", unapprove: "pending", restore: "pending" }[a];
       b.disabled = true;
-      try { await setStatus(id, next); adminMsg = ""; }
-      catch (err) { adminMsg = `Couldn't update "${row.name}": ${err.message}`; }
+      const tweaked = id === reviewId && next === "approved" && reviewDirty() && row.kind !== "delete";
+      const after = id === reviewId && row.status === "pending" ? nextPending(id) : null;
+      try {
+        await setStatus(id, next);
+        adminMsg = "";
+        if (id === reviewId) {
+          ctx.toast(`${next === "approved" ? "Approved" : next === "rejected" ? "Rejected" : "Updated"} “${row.name}”${tweaked ? " with your changes" : ""}.`);
+          if (after) openReview(after); else closeReview();
+        }
+      } catch (err) { adminMsg = `Couldn't update "${row.name}": ${err.message}`; }
       ctx.rerender();
+      const pane = document.querySelector(".review-pane");
+      if (pane && id !== reviewId && pane.getBoundingClientRect().top < 0) pane.scrollIntoView({ block: "start" });
     }, true);
   }
 
@@ -617,6 +742,7 @@ window.WukongCommunity = (() => {
     renderSubmit(main, c) { ctx = c; bind(main); renderSubmit(main); },
     renderAdmin(main, c) { ctx = c; bind(main); renderAdmin(main); },
     lock,
+    reviewing: () => (adminRows && reviewId ? reviewL : null),
     startFrom(l, c) { ctx = c; draft = draftFrom(l); },
   };
 })();

@@ -345,3 +345,24 @@ details.archive[open] > summary::before { content: "▾ "; }
 /* Public site: edits aren't saved until submitted and approved */
 .edit-warning { margin: 0 0 12px; padding: 10px 12px; border-radius: 8px; border: 1px solid #6a4a1c; background: #2a1f10; color: #f0d6a0; font-size: 13px; line-height: 1.45; }
 .edit-warning a { color: var(--gold); }
+
+/* Admin: review panel (queue on the left, the full Editor view of the picked build on the right) */
+.review-split { display: grid; grid-template-columns: minmax(220px, 270px) minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (max-width: 1200px) { .review-split { grid-template-columns: 1fr; } .review-split .review-queue { max-height: 260px; } }
+.review-queue { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; position: sticky; top: 8px; max-height: calc(100vh - 140px); overflow: auto; }
+.queue-item { width: 100%; display: flex; gap: 10px; align-items: center; text-align: left; padding: 8px; background: var(--bg2); }
+.queue-item.on { border-color: var(--gold); background: var(--panel2); box-shadow: inset 3px 0 0 var(--gold); }
+.queue-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.queue-top { display: flex; gap: 4px; }
+.queue-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.review-pane { container-type: inline-size; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.review-empty { border: 1px dashed var(--line); border-radius: var(--radius); padding: 40px 20px; text-align: center; color: var(--muted); }
+.review-bar { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; position: sticky; top: 0; z-index: 5;
+  padding: 10px 12px; background: var(--panel2); border: 1px solid var(--gold); border-radius: var(--radius); }
+.review-title { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.review-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.review-actions .primary, .review-actions .danger { padding: 8px 18px; font-weight: 600; }
+.tweak-note { color: var(--gold2); font-size: 12px; }
+.review-diff summary { cursor: pointer; color: var(--gold); font-size: 13px; }
+.review-editor { border-top: 1px solid var(--line); padding-top: 12px; }
+@container (max-width: 980px) { .review-editor .editor-body { grid-template-columns: 1fr; } .review-editor .editor-side { position: static; } }
