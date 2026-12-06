@@ -504,11 +504,11 @@
 
   // Build gating: chapter, NG cycle and any gauntlet/secret it needs.
   function chapterOpts(cur) {
-    return `<option value="">Unknown</option>${[1, 2, 3, 4, 5, 6].map(c => `<option value="${c}" ${+cur === c ? "selected" : ""}>Chapter ${c}</option>`).join("")}`;
+    return `<option value="">—</option>${[1, 2, 3, 4, 5, 6].map(c => `<option value="${c}" ${+cur === c ? "selected" : ""}>Chapter ${c}</option>`).join("")}`;
   }
   function ngOpts(cur) {
     const has = cur !== undefined && cur !== null && cur !== "";
-    return `<option value="">Unknown</option>${NG_LABELS.map((n, i) => `<option value="${i}" ${has && +cur === i ? "selected" : ""}>${n}</option>`).join("")}`;
+    return `<option value="">—</option>${NG_LABELS.map((n, i) => `<option value="${i}" ${has && +cur === i ? "selected" : ""}>${n}</option>`).join("")}`;
   }
   function gateEditor(l) {
     const g = l.gating || {};

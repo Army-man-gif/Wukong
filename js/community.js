@@ -72,10 +72,10 @@ window.WukongCommunity = (() => {
         <label class="field">Tags (comma separated)<input data-cf="tags" value="${esc(d.tags)}" maxlength="200" placeholder="tank, poison, cheese"></label>
         <label class="field">Your name (optional)<input data-cf="submitter" value="${esc(d.submitter)}" maxlength="60" placeholder="Shown with the build"></label>
         <label class="field">Available from chapter
-          <select data-cf="chapter">${opt("", "Unknown", d.chapter)}${[1, 2, 3, 4, 5, 6].map(c => opt(c, `Chapter ${c}`, d.chapter)).join("")}</select>
+          <select data-cf="chapter">${opt("", "—", d.chapter)}${[1, 2, 3, 4, 5, 6].map(c => opt(c, `Chapter ${c}`, d.chapter)).join("")}</select>
         </label>
         <label class="field">NG cycle
-          <select data-cf="ng">${opt("", "Unknown", d.ng)}${NG_LABELS.map((n, i) => opt(i, n, d.ng)).join("")}</select>
+          <select data-cf="ng">${opt("", "—", d.ng)}${NG_LABELS.map((n, i) => opt(i, n, d.ng)).join("")}</select>
         </label>
         <label class="field wide">Needs a gauntlet / secret?<input data-cf="secret" value="${esc(d.secret)}" maxlength="120" placeholder="Leave blank if none"></label>
         <label class="field wide">Notes: how it works, how to play it (one point per line)
