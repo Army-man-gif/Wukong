@@ -3,1830 +3,1830 @@ window.WUKONG_CATALOG = {
  "weapon": [
   {
    "name": "Adept Spine-Shooting Fuban Staff",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/1/1f/Adept_Spine-Shooting_Fuban_Staff.jpg/revision/latest/scale-to-width-down/256?cb=20240913160046",
+   "img": "images/items/weapon/adept-spine-shooting-fuban-staff.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Adept_Spine-Shooting_Fuban_Staff"
   },
   {
    "name": "Bishui Beast Staff",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/3/3d/Bishui_Beast_Staff.png/revision/latest?cb=20240910172107",
+   "img": "images/items/weapon/bishui-beast-staff.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Bishui_Beast_Staff"
   },
   {
    "name": "Bronze Cloud Staff",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/b/b7/Bronze_Cloud_Staff.jpg/revision/latest/scale-to-width-down/256?cb=20240821173922",
+   "img": "images/items/weapon/bronze-cloud-staff.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Bronze_Cloud_Staff"
   },
   {
    "name": "Chitin Staff",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/4/44/Chitin_Staff.jpg/revision/latest/scale-to-width-down/256?cb=20240831161633",
+   "img": "images/items/weapon/chitin-staff.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Chitin_Staff"
   },
   {
    "name": "Chu-Bai Spear",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/a/ab/Chu-Bai_Spear.jpg/revision/latest/scale-to-width-down/256?cb=20240829202727",
+   "img": "images/items/weapon/chu-bai-spear.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Chu-Bai_Spear"
   },
   {
    "name": "Cloud-Patterned Stone Staff",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/5/55/Cloud-Patterned_Stone_Staff.jpg/revision/latest/scale-to-width-down/256?cb=20240823192652",
+   "img": "images/items/weapon/cloud-patterned-stone-staff.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Cloud-Patterned_Stone_Staff"
   },
   {
    "name": "Dark Iron Staff",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/f/fc/Dark_Iron_Staff.jpg/revision/latest/scale-to-width-down/256?cb=20240913161728",
+   "img": "images/items/weapon/dark-iron-staff.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Dark_Iron_Staff"
   },
   {
    "name": "Fanged Cyan Staff",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/60/Fanged_Cyan_Staff.jpg/revision/latest/scale-to-width-down/256?cb=20241218224825",
+   "img": "images/items/weapon/fanged-cyan-staff.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Fanged_Cyan_Staff"
   },
   {
    "name": "Golden Loong Staff",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/1/14/Golden_Loong_Staff.jpg/revision/latest/scale-to-width-down/256?cb=20240823160354",
+   "img": "images/items/weapon/golden-loong-staff.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Golden_Loong_Staff"
   },
   {
    "name": "Jingubang",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/6a/Jingubang.png/revision/latest?cb=20240909202623",
+   "img": "images/items/weapon/jingubang.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Jingubang"
   },
   {
    "name": "Kang-Jin Staff",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/0/0c/Kang-Jin_Staff.jpg/revision/latest/scale-to-width-down/256?cb=20240825181842",
+   "img": "images/items/weapon/kang-jin-staff.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Kang-Jin_Staff"
   },
   {
    "name": "Leeching Centipede Staff",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/2/2b/Leeching_Centipede_Staff.jpg/revision/latest/scale-to-width-down/256?cb=20241214202827",
+   "img": "images/items/weapon/leeching-centipede-staff.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Leeching_Centipede_Staff"
   },
   {
    "name": "Loongwreathe Staff",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/5/50/Loongwreathe_Staff.jpg/revision/latest/scale-to-width-down/256?cb=20240821163409",
+   "img": "images/items/weapon/loongwreathe-staff.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Loongwreathe_Staff"
   },
   {
    "name": "Qing Mallet",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/b/be/Qing_Mallet.jpg/revision/latest/scale-to-width-down/256?cb=20241217182209",
+   "img": "images/items/weapon/qing-mallet.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Qing_Mallet"
   },
   {
    "name": "Rat Sage Staff",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/1/1a/Rat_Sage_Staff.png/revision/latest/scale-to-width-down/256?cb=20240820063813",
+   "img": "images/items/weapon/rat-sage-staff.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Rat_Sage_Staff"
   },
   {
    "name": "Spider Celestial Staff",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/4/45/Spider_Celestial_Staff.jpg/revision/latest/scale-to-width-down/256?cb=20240904220903",
+   "img": "images/items/weapon/spider-celestial-staff.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Spider_Celestial_Staff"
   },
   {
    "name": "Spikeshaft Staff",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/0/00/Spikeshaft_Staff.jpg/revision/latest/scale-to-width-down/256?cb=20240830174224",
+   "img": "images/items/weapon/spikeshaft-staff.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Spikeshaft_Staff"
   },
   {
    "name": "Staff of Blazing Karma",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/8/89/Staff_of_Blazing_Karma.jpg/revision/latest/scale-to-width-down/256?cb=20240909202427",
+   "img": "images/items/weapon/staff-of-blazing-karma.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Staff_of_Blazing_Karma"
   },
   {
    "name": "Stormflash Loong Staff",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/f/f6/Stormflash_Loong_Staff.jpg/revision/latest/scale-to-width-down/256?cb=20240913160334",
+   "img": "images/items/weapon/stormflash-loong-staff.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Stormflash_Loong_Staff"
   },
   {
    "name": "Tri-Point Double-Edged Spear",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/f/f5/Tri-Point_Double-Edged_Spear.jpg/revision/latest/scale-to-width-down/256?cb=20240913153954",
+   "img": "images/items/weapon/tri-point-double-edged-spear.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Tri-Point_Double-Edged_Spear"
   },
   {
    "name": "Twin Serpents Staff",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/3/30/Twin_Serpents_Staff.jpg/revision/latest/scale-to-width-down/256?cb=20240820142528",
+   "img": "images/items/weapon/twin-serpents-staff.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Twin_Serpents_Staff"
   },
   {
    "name": "Visionary Centipede Staff",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/c/c8/Visionary_Centipede_Staff.jpg/revision/latest/scale-to-width-down/256?cb=20240907222336",
+   "img": "images/items/weapon/visionary-centipede-staff.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Visionary_Centipede_Staff"
   },
   {
    "name": "Willow Wood Staff",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/1/1a/Willow_Wood_Staff.png/revision/latest/scale-to-width-down/256?cb=20240820063820",
+   "img": "images/items/weapon/willow-wood-staff.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Willow_Wood_Staff"
   },
   {
    "name": "Wind Bear Staff",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/c/c8/Wind_Bear_Staff.png/revision/latest/scale-to-width-down/256?cb=20240820063828",
+   "img": "images/items/weapon/wind-bear-staff.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Wind_Bear_Staff"
   }
  ],
  "headgear": [
   {
    "name": "Bronze Monkey Mask",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/3/3d/Bronze_Monkey_Mask.jpg/revision/latest/scale-to-width-down/256?cb=20240820164622",
+   "img": "images/items/headgear/bronze-monkey-mask.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Bronze_Monkey_Mask"
   },
   {
    "name": "Bull King's Mask",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/2/24/Bull_King%27s_Mask.jpg/revision/latest/scale-to-width-down/256?cb=20240910173144",
+   "img": "images/items/headgear/bull-king-s-mask.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Bull_King%27s_Mask"
   },
   {
    "name": "Centipede Hat of Transcendence",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/9/97/Centipede_Hat_of_Transcendence.jpg/revision/latest/scale-to-width-down/256?cb=20240908202133",
+   "img": "images/items/headgear/centipede-hat-of-transcendence.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Centipede_Hat_of_Transcendence"
   },
   {
    "name": "Earth Spirit Cap",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/8/8c/Earth_Spirit_Cap.jpg/revision/latest/scale-to-width-down/256?cb=20240910141933",
+   "img": "images/items/headgear/earth-spirit-cap.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Earth_Spirit_Cap"
   },
   {
    "name": "Folk Opera Mask",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/60/Folk_Opera_Mask.jpg/revision/latest/scale-to-width-down/207?cb=20240915162125",
+   "img": "images/items/headgear/folk-opera-mask.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Folk_Opera_Mask"
   },
   {
    "name": "Galeguard Beast Mask",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/1/1d/Galeguard_Beast_Mask.jpg/revision/latest/scale-to-width-down/256?cb=20240823184601",
+   "img": "images/items/headgear/galeguard-beast-mask.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Galeguard_Beast_Mask"
   },
   {
    "name": "Golden Feng-Tail Crown",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/8/87/Golden_Feng-Tail_Crown.jpg/revision/latest/scale-to-width-down/256?cb=20240915202451",
+   "img": "images/items/headgear/golden-feng-tail-crown.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Golden_Feng-Tail_Crown"
   },
   {
    "name": "Golden Feng-Tail Crown (Original)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/6a/Golden_Feng-Tail_Crown_Original.jpg/revision/latest/scale-to-width-down/256?cb=20240915201451",
+   "img": "images/items/headgear/golden-feng-tail-crown-original.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Golden_Feng-Tail_Crown_%28Original%29"
   },
   {
    "name": "Golden Mask of Fury",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/9/97/Golden_Mask_of_Fury.jpg/revision/latest/scale-to-width-down/256?cb=20240830175113",
+   "img": "images/items/headgear/golden-mask-of-fury.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Golden_Mask_of_Fury"
   },
   {
    "name": "Grey Wolf Mask",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/9/94/Grey_Wolf_Mask.jpg/revision/latest/scale-to-width-down/256?cb=20240820115621",
+   "img": "images/items/headgear/grey-wolf-mask.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Grey_Wolf_Mask"
   },
   {
    "name": "Iron Horned Helm",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/8/86/Iron_Horned_Helm.jpg/revision/latest/scale-to-width-down/241?cb=20240915194925",
+   "img": "images/items/headgear/iron-horned-helm.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Iron_Horned_Helm"
   },
   {
    "name": "Lion Head of Opulence",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/a/aa/Lion_Head_of_Opulence.jpg/revision/latest/scale-to-width-down/256?cb=20241214203557",
+   "img": "images/items/headgear/lion-head-of-opulence.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Lion_Head_of_Opulence"
   },
   {
    "name": "Locust Antennae Mask",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/7/76/Locust_Antennae_Mask.jpg/revision/latest/scale-to-width-down/256?cb=20240903202949",
+   "img": "images/items/headgear/locust-antennae-mask.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Locust_Antennae_Mask"
   },
   {
    "name": "Monastic Insect Hat",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/f/f0/Monastic_Insect_Hat.jpg/revision/latest/scale-to-width-down/256?cb=20240824220810",
+   "img": "images/items/headgear/monastic-insect-hat.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Monastic_Insect_Hat"
   },
   {
    "name": "Non-Pure Broken Mask",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/1/17/Non-Pure_Broken_Mask.jpg/revision/latest/scale-to-width-down/173?cb=20240915193301",
+   "img": "images/items/headgear/non-pure-broken-mask.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Non-Pure_Broken_Mask"
   },
   {
    "name": "Old Headgear",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/9/9d/Old_Headgear.jpg/revision/latest/scale-to-width-down/256?cb=20240915161428",
+   "img": "images/items/headgear/old-headgear.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Old_Headgear"
   },
   {
    "name": "Pilgrim's Headband",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/4/41/Pilgrim%27s_Headband.jpg/revision/latest/scale-to-width-down/256?cb=20240915185329",
+   "img": "images/items/headgear/pilgrim-s-headband.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Pilgrim%27s_Headband"
   },
   {
    "name": "See No Evil",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/e/ef/See_No_Evil.jpg/revision/latest/scale-to-width-down/256?cb=20240830162347",
+   "img": "images/items/headgear/see-no-evil.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/See_No_Evil"
   },
   {
    "name": "Skull of Turtle Treasure",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/3/37/Skull_of_Turtle_Treasure.jpg/revision/latest/scale-to-width-down/256?cb=20240830161512",
+   "img": "images/items/headgear/skull-of-turtle-treasure.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Skull_of_Turtle_Treasure"
   },
   {
    "name": "Snout Mask",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/c/c4/Snout_Mask.jpg/revision/latest/scale-to-width-down/256?cb=20240824210738",
+   "img": "images/items/headgear/snout-mask.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Snout_Mask"
   },
   {
    "name": "Three-Hill Crown",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/b/b8/Three-Hill_Crown.jpg/revision/latest/scale-to-width-down/256?cb=20241215165230",
+   "img": "images/items/headgear/three-hill-crown.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Three-Hill_Crown"
   },
   {
    "name": "Yaksha Mask of Outrage",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/d/d7/Yaksha_Mask_of_Outrage.jpg/revision/latest/scale-to-width-down/143?cb=20240915200012",
+   "img": "images/items/headgear/yaksha-mask-of-outrage.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Yaksha_Mask_of_Outrage"
   }
  ],
  "chest": [
   {
    "name": "Bronze Brocade Battlerobe",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/9/9a/Bronze_Brocade_Battlerobe.jpg/revision/latest/scale-to-width-down/256?cb=20240915165321",
+   "img": "images/items/chest/bronze-brocade-battlerobe.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Bronze_Brocade_Battlerobe"
   },
   {
    "name": "Bull King's Shan Wen Armor",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/3/3f/Bull_King%27s_Shan_Wen_Armor.jpg/revision/latest/scale-to-width-down/256?cb=20240915200635",
+   "img": "images/items/chest/bull-king-s-shan-wen-armor.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Bull_King%27s_Shan_Wen_Armor"
   },
   {
    "name": "Centipede Qiang-Jin Armor",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/2/20/Centipede_Qiang-Jin_Armor.jpg/revision/latest/scale-to-width-down/256?cb=20240915193701",
+   "img": "images/items/chest/centipede-qiang-jin-armor.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Centipede_Qiang-Jin_Armor"
   },
   {
    "name": "Ebongold Silk Robe",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/61/Ebongold_Silk_Robe.jpg/revision/latest/scale-to-width-down/256?cb=20240915155521",
+   "img": "images/items/chest/ebongold-silk-robe.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Ebongold_Silk_Robe"
   },
   {
    "name": "Embroidered Shirt of Outrage",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/2/24/Embroidered_Shirt_of_Outrage.jpg/revision/latest/scale-to-width-down/203?cb=20240915200014",
+   "img": "images/items/chest/embroidered-shirt-of-outrage.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Embroidered_Shirt_of_Outrage"
   },
   {
    "name": "Folk Opera Almsgiving Armor",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/0/0b/Folk_Opera_Almsgiving_Armor.jpg/revision/latest/scale-to-width-down/255?cb=20240915162156",
+   "img": "images/items/chest/folk-opera-almsgiving-armor.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Folk_Opera_Almsgiving_Armor"
   },
   {
    "name": "Galeguard Beastmaw Armor",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/5/57/Galeguard_Beastmaw_Armor.jpg/revision/latest/scale-to-width-down/240?cb=20240915172736",
+   "img": "images/items/chest/galeguard-beastmaw-armor.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Galeguard_Beastmaw_Armor"
   },
   {
    "name": "Ginseng Cape",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/5/51/Ginseng_Cape.jpg/revision/latest/scale-to-width-down/256?cb=20240828181338",
+   "img": "images/items/chest/ginseng-cape.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Ginseng_Cape"
   },
   {
    "name": "Gold Suozi Armor",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/2/2c/Gold_Suozi_Armor.jpg/revision/latest/scale-to-width-down/256?cb=20240915202449",
+   "img": "images/items/chest/gold-suozi-armor.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Gold_Suozi_Armor"
   },
   {
    "name": "Gold Suozi Armor (Original)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/e/e8/Gold_Suozi_Armor_Original.jpg/revision/latest/scale-to-width-down/255?cb=20240915201449",
+   "img": "images/items/chest/gold-suozi-armor-original.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Gold_Suozi_Armor_%28Original%29"
   },
   {
    "name": "Golden Embroidered Shirt",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/6c/Golden_Embroidered_Shirt.jpg/revision/latest/scale-to-width-down/212?cb=20240915191807",
+   "img": "images/items/chest/golden-embroidered-shirt.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Golden_Embroidered_Shirt"
   },
   {
    "name": "Iron-Tough Armor",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/d/dd/Iron-Tough_Armor.jpg/revision/latest/scale-to-width-down/238?cb=20240915194935",
+   "img": "images/items/chest/iron-tough-armor.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Iron-Tough_Armor"
   },
   {
    "name": "Loongscale Battlerobe",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/b/b9/Loongscale_Battlerobe.jpg/revision/latest/scale-to-width-down/244?cb=20240915190236",
+   "img": "images/items/chest/loongscale-battlerobe.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Loongscale_Battlerobe"
   },
   {
    "name": "Non-Pure Armor of Coiling Loong",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/8/8c/Non-Pure_Armor_of_Coiling_Loong.jpg/revision/latest/scale-to-width-down/233?cb=20240915193210",
+   "img": "images/items/chest/non-pure-armor-of-coiling-loong.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Non-Pure_Armor_of_Coiling_Loong"
   },
   {
    "name": "Ochre Battlerobe",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/8/84/Ochre_Battlerobe.jpg/revision/latest/scale-to-width-down/256?cb=20240915182817",
+   "img": "images/items/chest/ochre-battlerobe.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Ochre_Battlerobe"
   },
   {
    "name": "Old Monk Robe",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/5/5a/Old_Monk_Robe.jpg/revision/latest/scale-to-width-down/254?cb=20240915161453",
+   "img": "images/items/chest/old-monk-robe.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Old_Monk_Robe"
   },
   {
    "name": "Pilgrim's Garb",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/7/72/Pilgrim%27s_Garb.jpg/revision/latest/scale-to-width-down/256?cb=20240915185403",
+   "img": "images/items/chest/pilgrim-s-garb.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Pilgrim%27s_Garb"
   },
   {
    "name": "Red Silk Robe of Opulence",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/c/c4/Red_Silk_Robe_of_Opulence.jpg/revision/latest/scale-to-width-down/256?cb=20241214204140",
+   "img": "images/items/chest/red-silk-robe-of-opulence.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Red_Silk_Robe_of_Opulence"
   },
   {
    "name": "Serpentscale Battlerobe",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/7/73/Serpentscale_Battlerobe.jpg/revision/latest/scale-to-width-down/255?cb=20240915185804",
+   "img": "images/items/chest/serpentscale-battlerobe.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Serpentscale_Battlerobe"
   },
   {
    "name": "Tiger Hide Loincloth",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/d/d5/Tiger_Hide_Loincloth.jpg/revision/latest/scale-to-width-down/254?cb=20240915160601",
+   "img": "images/items/chest/tiger-hide-loincloth.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Tiger_Hide_Loincloth"
   },
   {
    "name": "Yin-Yang Daoist Robe",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/b/b6/Yin-Yang_Daoist_Robe.jpg/revision/latest/scale-to-width-down/256?cb=20240910125539",
+   "img": "images/items/chest/yin-yang-daoist-robe.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Yin-Yang_Daoist_Robe"
   }
  ],
  "arms": [
   {
    "name": "Armguard of Opulence",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/f/fc/Armguard_of_Opulence.jpg/revision/latest/scale-to-width-down/256?cb=20241214204416",
+   "img": "images/items/arms/armguard-of-opulence.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Armguard_of_Opulence"
   },
   {
    "name": "Bronze Armguard",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/8/89/Bronze_Armguard.jpg/revision/latest/scale-to-width-down/256?cb=20240915165358",
+   "img": "images/items/arms/bronze-armguard.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Bronze_Armguard"
   },
   {
    "name": "Bull King's Bracers",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/9/96/Bull_King%27s_Bracers.jpg/revision/latest/scale-to-width-down/256?cb=20240915200637",
+   "img": "images/items/arms/bull-king-s-bracers.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Bull_King%27s_Bracers"
   },
   {
    "name": "Centipede Spiked Armguard",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/3/38/Centipede_Spiked_Armguard.jpg/revision/latest/scale-to-width-down/256?cb=20240915193710",
+   "img": "images/items/arms/centipede-spiked-armguard.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Centipede_Spiked_Armguard"
   },
   {
    "name": "Cotton Wristwraps",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/2/24/Cotton_Wristwraps.jpg/revision/latest/scale-to-width-down/256?cb=20240915160633",
+   "img": "images/items/arms/cotton-wristwraps.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Cotton_Wristwraps"
   },
   {
    "name": "Dian-Cui Loong-Soaring Bracers",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/0/0f/Dian-Cui_Loong-Soaring_Bracers.jpg/revision/latest/scale-to-width-down/256?cb=20240915202448",
+   "img": "images/items/arms/dian-cui-loong-soaring-bracers.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Dian-Cui_Loong-Soaring_Bracers"
   },
   {
    "name": "Dian-Cui Loong-Soaring Bracers (Original)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/4/4a/Dian-Cui_Loong-Soaring_Bracers_Original.jpg/revision/latest/scale-to-width-down/256?cb=20240915201447",
+   "img": "images/items/arms/dian-cui-loong-soaring-bracers-original.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Dian-Cui_Loong-Soaring_Bracers_%28Original%29"
   },
   {
    "name": "Ebongold Armguard",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/6c/Ebongold_Armguard.jpg/revision/latest/scale-to-width-down/256?cb=20240915155953",
+   "img": "images/items/arms/ebongold-armguard.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Ebongold_Armguard"
   },
   {
    "name": "Folk Opera Leather Bracers",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/0/00/Folk_Opera_Leather_Bracers.jpg/revision/latest/scale-to-width-down/256?cb=20240915163022",
+   "img": "images/items/arms/folk-opera-leather-bracers.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Folk_Opera_Leather_Bracers"
   },
   {
    "name": "Galeguard Bracers",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/e/e0/Galeguard_Bracers.jpg/revision/latest/scale-to-width-down/256?cb=20240915172809",
+   "img": "images/items/arms/galeguard-bracers.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Galeguard_Bracers"
   },
   {
    "name": "Golden Armguard",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/9/95/Golden_Armguard.jpg/revision/latest/scale-to-width-down/256?cb=20240915191819",
+   "img": "images/items/arms/golden-armguard.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Golden_Armguard"
   },
   {
    "name": "Guanyin's Prayer Beads",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/d/d6/Guanyin%27s_Prayer_Beads.jpg/revision/latest/scale-to-width-down/256?cb=20240820141527",
+   "img": "images/items/arms/guanyin-s-prayer-beads.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Guanyin%27s_Prayer_Beads"
   },
   {
    "name": "Insect Spike Bracers",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/6c/Insect_Spike_Bracers.jpg/revision/latest/scale-to-width-down/256?cb=20240915190802",
+   "img": "images/items/arms/insect-spike-bracers.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Insect_Spike_Bracers"
   },
   {
    "name": "Insect Spike Gaiters",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/60/Insect_Spike_Gaiters.jpg/revision/latest/scale-to-width-down/256?cb=20240915190813",
+   "img": "images/items/arms/insect-spike-gaiters.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Insect_Spike_Gaiters"
   },
   {
    "name": "Iron-Tough Gauntlets",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/4/42/Iron-Tough_Gauntlets.jpg/revision/latest/scale-to-width-down/256?cb=20240915194947",
+   "img": "images/items/arms/iron-tough-gauntlets.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Iron-Tough_Gauntlets"
   },
   {
    "name": "Loongscale Armguard",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/8/8c/Loongscale_Armguard.jpg/revision/latest/scale-to-width-down/256?cb=20240915190247",
+   "img": "images/items/arms/loongscale-armguard.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Loongscale_Armguard"
   },
   {
    "name": "Non-Pure Gauntlets",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/1/16/Non-Pure_Gauntlets.jpg/revision/latest/scale-to-width-down/256?cb=20240915193222",
+   "img": "images/items/arms/non-pure-gauntlets.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Non-Pure_Gauntlets"
   },
   {
    "name": "Ochre Armguard",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/69/Ochre_Armguard.jpg/revision/latest/scale-to-width-down/256?cb=20240915182749",
+   "img": "images/items/arms/ochre-armguard.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Ochre_Armguard"
   },
   {
    "name": "Old Bracers",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/b/bd/Old_Bracers.jpg/revision/latest/scale-to-width-down/256?cb=20240915161514",
+   "img": "images/items/arms/old-bracers.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Old_Bracers"
   },
   {
    "name": "Pilgrim's Wristwraps",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/e/e4/Pilgrim%27s_Wristwraps.jpg/revision/latest/scale-to-width-down/256?cb=20240915185440",
+   "img": "images/items/arms/pilgrim-s-wristwraps.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Pilgrim%27s_Wristwraps"
   },
   {
    "name": "Serpentscale Bracers",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/9/9b/Serpentscale_Bracers.jpg/revision/latest/scale-to-width-down/256?cb=20240915185834",
+   "img": "images/items/arms/serpentscale-bracers.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Serpentscale_Bracers"
   },
   {
    "name": "Vajra Armguard",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/f/fb/Vajra_Armguard.jpg/revision/latest/scale-to-width-down/256?cb=20240830155857",
+   "img": "images/items/arms/vajra-armguard.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Vajra_Armguard"
   },
   {
    "name": "Venomous Armguard",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/4/46/Venomous_Armguard.jpg/revision/latest/scale-to-width-down/256?cb=20240915193958",
+   "img": "images/items/arms/venomous-armguard.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Venomous_Armguard"
   },
   {
    "name": "Venomous Sting Insect Armor",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/7/71/Venomous_Sting_Insect_Armor.jpg/revision/latest/scale-to-width-down/214?cb=20240915191053",
+   "img": "images/items/arms/venomous-sting-insect-armor.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Venomous_Sting_Insect_Armor"
   },
   {
    "name": "Yaksha Bracers of Outrage",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/f/f5/Yaksha_Bracers_of_Outrage.jpg/revision/latest/scale-to-width-down/256?cb=20240915200016",
+   "img": "images/items/arms/yaksha-bracers-of-outrage.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Yaksha_Bracers_of_Outrage"
   }
  ],
  "legs": [
   {
    "name": "Bronze Buskins",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/8/83/Bronze_Buskins.jpg/revision/latest/scale-to-width-down/256?cb=20240915165553",
+   "img": "images/items/legs/bronze-buskins.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Bronze_Buskins"
   },
   {
    "name": "Bull King's Greaves",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/a/ab/Bull_King%27s_Greaves.jpg/revision/latest/scale-to-width-down/254?cb=20240915200639",
+   "img": "images/items/legs/bull-king-s-greaves.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Bull_King%27s_Greaves"
   },
   {
    "name": "Buskins of Opulence",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/e/e7/Buskins_of_Opulence.jpg/revision/latest/scale-to-width-down/256?cb=20241214204710",
+   "img": "images/items/legs/buskins-of-opulence.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Buskins_of_Opulence"
   },
   {
    "name": "Centipede Gaiters of Transcendence",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/4/4b/Centipede_Gaiters_of_Transcendence.jpg/revision/latest/scale-to-width-down/255?cb=20240915193720",
+   "img": "images/items/legs/centipede-gaiters-of-transcendence.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Centipede_Gaiters_of_Transcendence"
   },
   {
    "name": "Cotton Legwraps",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/1/15/Cotton_Legwraps.jpg/revision/latest/scale-to-width-down/205?cb=20240915160703",
+   "img": "images/items/legs/cotton-legwraps.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Cotton_Legwraps"
   },
   {
    "name": "Ebongold Gaiters",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/4/4c/Ebongold_Gaiters.jpg/revision/latest/scale-to-width-down/203?cb=20240915155658",
+   "img": "images/items/legs/ebongold-gaiters.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Ebongold_Gaiters"
   },
   {
    "name": "Folk Opera Buskins",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/67/Folk_Opera_Buskins.jpg/revision/latest/scale-to-width-down/190?cb=20240915162423",
+   "img": "images/items/legs/folk-opera-buskins.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Folk_Opera_Buskins"
   },
   {
    "name": "Galeguard Greaves",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/c/ce/Galeguard_Greaves.jpg/revision/latest/scale-to-width-down/256?cb=20240915172855",
+   "img": "images/items/legs/galeguard-greaves.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Galeguard_Greaves"
   },
   {
    "name": "Golden Greaves",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/b/bb/Golden_Greaves.jpg/revision/latest/scale-to-width-down/254?cb=20240915191831",
+   "img": "images/items/legs/golden-greaves.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Golden_Greaves"
   },
   {
    "name": "Iron-Tough Greaves",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/c/c9/Iron-Tough_Greaves.jpg/revision/latest/scale-to-width-down/256?cb=20240915194958",
+   "img": "images/items/legs/iron-tough-greaves.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Iron-Tough_Greaves"
   },
   {
    "name": "Loongscale Greaves",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/d/db/Loongscale_Greaves.jpg/revision/latest/scale-to-width-down/256?cb=20240915190258",
+   "img": "images/items/legs/loongscale-greaves.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Loongscale_Greaves"
   },
   {
    "name": "Lotus Silk Cloudtreaders",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/2/28/Lotus_Silk_Cloudtreaders.jpg/revision/latest/scale-to-width-down/256?cb=20240915202445",
+   "img": "images/items/legs/lotus-silk-cloudtreaders.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Lotus_Silk_Cloudtreaders"
   },
   {
    "name": "Lotus Silk Cloudtreaders (Original)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/1/19/Lotus_Silk_Cloudtreaders_Original.jpg/revision/latest/scale-to-width-down/256?cb=20240915201446",
+   "img": "images/items/legs/lotus-silk-cloudtreaders-original.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Lotus_Silk_Cloudtreaders_%28Original%29"
   },
   {
    "name": "Non-Pure Greaves",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/c/c1/Non-Pure_Greaves.jpg/revision/latest/scale-to-width-down/256?cb=20240915193234",
+   "img": "images/items/legs/non-pure-greaves.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Non-Pure_Greaves"
   },
   {
    "name": "Ochre Greaves",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/6d/Ochre_Greaves.jpg/revision/latest/scale-to-width-down/256?cb=20240915182718",
+   "img": "images/items/legs/ochre-greaves.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Ochre_Greaves"
   },
   {
    "name": "Old Legwraps",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/3/31/Old_Legwraps.jpg/revision/latest/scale-to-width-down/191?cb=20240915161547",
+   "img": "images/items/legs/old-legwraps.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Old_Legwraps"
   },
   {
    "name": "Pilgrim's Legwraps",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/68/Pilgrim%27s_Legwraps.jpg/revision/latest/scale-to-width-down/256?cb=20240915185512",
+   "img": "images/items/legs/pilgrim-s-legwraps.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Pilgrim%27s_Legwraps"
   },
   {
    "name": "Serpentscale Gaiters",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/4/40/Serpentscale_Gaiters.jpg/revision/latest/scale-to-width-down/255?cb=20240915185855",
+   "img": "images/items/legs/serpentscale-gaiters.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Serpentscale_Gaiters"
   },
   {
    "name": "Yaksha Greaves of Outrage",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/3/33/Yaksha_Greaves_of_Outrage.jpg/revision/latest/scale-to-width-down/256?cb=20240915200018",
+   "img": "images/items/legs/yaksha-greaves-of-outrage.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Yaksha_Greaves_of_Outrage"
   }
  ],
  "gourd": [
   {
    "name": "Fiery Gourd",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/69/Fiery_Gourd.jpg/revision/latest/scale-to-width-down/256?cb=20240828171547",
+   "img": "images/items/gourd/fiery-gourd.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Fiery_Gourd"
   },
   {
    "name": "Healing Gourd",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/0/07/Healing_Gourd.jpg/revision/latest/scale-to-width-down/256?cb=20240824203253",
+   "img": "images/items/gourd/healing-gourd.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Healing_Gourd"
   },
   {
    "name": "Immortal Blessing Gourd",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/5/53/Immortal_Blessing_Gourd.jpg/revision/latest/scale-to-width-down/256?cb=20240903200804",
+   "img": "images/items/gourd/immortal-blessing-gourd.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Immortal_Blessing_Gourd"
   },
   {
    "name": "Jade Guanyin Gourd",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/1/13/Jade_Guanyin_Gourd.jpg/revision/latest/scale-to-width-down/256?cb=20240907212025",
+   "img": "images/items/gourd/jade-guanyin-gourd.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Jade_Guanyin_Gourd"
   },
   {
    "name": "Jade Lotus Gourd",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/63/Jade_Lotus_Gourd.jpg/revision/latest/scale-to-width-down/256?cb=20240826214814",
+   "img": "images/items/gourd/jade-lotus-gourd.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Jade_Lotus_Gourd"
   },
   {
    "name": "Medicine Buddha Gourd",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/68/Medicine_Buddha_Gourd.jpg/revision/latest/scale-to-width-down/256?cb=20240903201431",
+   "img": "images/items/gourd/medicine-buddha-gourd.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Medicine_Buddha_Gourd"
   },
   {
    "name": "Medicine Gourd",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/2/28/Medicine_Gourd.jpg/revision/latest/scale-to-width-down/256?cb=20240823194305",
+   "img": "images/items/gourd/medicine-gourd.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Medicine_Gourd"
   },
   {
    "name": "Medicine Master Gourd",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/b/bc/Medicine_Master_Gourd.jpg/revision/latest/scale-to-width-down/256?cb=20240829203223",
+   "img": "images/items/gourd/medicine-master-gourd.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Medicine_Master_Gourd"
   },
   {
    "name": "Medicine Sage Gourd",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/61/Medicine_Sage_Gourd.jpg/revision/latest/scale-to-width-down/256?cb=20240826215934",
+   "img": "images/items/gourd/medicine-sage-gourd.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Medicine_Sage_Gourd"
   },
   {
    "name": "Multi-Glazed Gourd",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/e/e3/Multi-Glazed_Gourd2.jpg/revision/latest/scale-to-width-down/243?cb=20240908171645",
+   "img": "images/items/gourd/multi-glazed-gourd.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Multi-Glazed_Gourd"
   },
   {
    "name": "Old Gourd",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/b/b7/Old_Gourd.jpg/revision/latest/scale-to-width-down/256?cb=20240823193835",
+   "img": "images/items/gourd/old-gourd.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Old_Gourd"
   },
   {
    "name": "Plaguebane Gourd",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/5/58/Plaguebane_Gourd.jpg/revision/latest/scale-to-width-down/256?cb=20240824204841",
+   "img": "images/items/gourd/plaguebane-gourd.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Plaguebane_Gourd"
   },
   {
    "name": "Qing-Tian Gourd",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/4/41/Qing-Tian_Gourd2.jpg/revision/latest/scale-to-width-down/256?cb=20240908171654",
+   "img": "images/items/gourd/qing-tian-gourd.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Qing-Tian_Gourd"
   },
   {
    "name": "Stained Jade Gourd",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/e/e3/Stained_Jade_Gourd.jpg/revision/latest/scale-to-width-down/256?cb=20240906191526",
+   "img": "images/items/gourd/stained-jade-gourd.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Stained_Jade_Gourd"
   },
   {
    "name": "Supreme Gourd",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/d/d4/Supreme_Gourd.jpg/revision/latest/scale-to-width-down/256?cb=20240909205430",
+   "img": "images/items/gourd/supreme-gourd.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Supreme_Gourd"
   },
   {
    "name": "Trailblazer's Scarlet Gourd",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/4/4b/Trailblazer%27s_Scarlet_Gourd.jpg/revision/latest/scale-to-width-down/256?cb=20240820094706",
+   "img": "images/items/gourd/trailblazer-s-scarlet-gourd.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Trailblazer%27s_Scarlet_Gourd"
   },
   {
    "name": "Xiang River Goddess Gourd",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/d/d5/Xiang_River_Goddess_Gourd.jpg/revision/latest/scale-to-width-down/256?cb=20240831175859",
+   "img": "images/items/gourd/xiang-river-goddess-gourd.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Xiang_River_Goddess_Gourd"
   }
  ],
  "drink": [
   {
    "name": "10-Year-Old Coconut Wine",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/a/a2/10-Year-Old_Coconut_Wine.jpg/revision/latest/scale-to-width-down/256?cb=20240829203446",
+   "img": "images/items/drink/10-year-old-coconut-wine.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/10-Year-Old_Coconut_Wine"
   },
   {
    "name": "18-Year-Old Coconut Wine",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/7/73/18-Year-Old_Coconut_Wine.jpg/revision/latest/scale-to-width-down/256?cb=20240829203643",
+   "img": "images/items/drink/18-year-old-coconut-wine.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/18-Year-Old_Coconut_Wine"
   },
   {
    "name": "3-Year-Old Coconut Wine",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/0/09/3-Year-Old_Coconut_Wine.png/revision/latest?cb=20240914175028",
+   "img": "images/items/drink/3-year-old-coconut-wine.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/3-Year-Old_Coconut_Wine"
   },
   {
    "name": "30-Year-Old Coconut Wine",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/4/49/30-Year-Old_Coconut_Wine.jpg/revision/latest/scale-to-width-down/256?cb=20240903202247",
+   "img": "images/items/drink/30-year-old-coconut-wine.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/30-Year-Old_Coconut_Wine"
   },
   {
    "name": "5-Year-Old Coconut Wine",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/2/20/5-Year-Old_Coconut_Wine.jpg/revision/latest/scale-to-width-down/256?cb=20240826220213",
+   "img": "images/items/drink/5-year-old-coconut-wine.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/5-Year-Old_Coconut_Wine"
   },
   {
    "name": "A Thousand Days Inebriation",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/a/ad/A_Thousand_Days_Inebriation.jpg/revision/latest/scale-to-width-down/256?cb=20240911152323",
+   "img": "images/items/drink/a-thousand-days-inebriation.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/A_Thousand_Days_Inebriation"
   },
   {
    "name": "Bluebridge Romance",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/4/4e/Bluebridge_Romance.jpg/revision/latest/scale-to-width-down/256?cb=20240827212349",
+   "img": "images/items/drink/bluebridge-romance.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Bluebridge_Romance"
   },
   {
    "name": "Coconut Wine",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/8/89/Coconut_Wine.jpg/revision/latest/scale-to-width-down/256?cb=20240820074230",
+   "img": "images/items/drink/coconut-wine.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Coconut_Wine"
   },
   {
    "name": "Dry Spirit",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/7/77/Dry_Spirit.jpg/revision/latest/scale-to-width-down/256?cb=20240913162930",
+   "img": "images/items/drink/dry-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Dry_Spirit"
   },
   {
    "name": "Jade Dew",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/1/1f/Jade_Dew.jpg/revision/latest/scale-to-width-down/256?cb=20240913162924",
+   "img": "images/items/drink/jade-dew.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Jade_Dew"
   },
   {
    "name": "Jade Essence",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/f/fd/Jade_Essence.jpg/revision/latest/scale-to-width-down/256?cb=20240828182824",
+   "img": "images/items/drink/jade-essence.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Jade_Essence"
   },
   {
    "name": "Lambbrew",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/2/26/Lambbrew.jpg/revision/latest/scale-to-width-down/256?cb=20240821194425",
+   "img": "images/items/drink/lambbrew.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Lambbrew"
   },
   {
    "name": "Loong Balm",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/3/3b/Loong_Balm.jpg/revision/latest/scale-to-width-down/256?cb=20240910133436",
+   "img": "images/items/drink/loong-balm.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Loong_Balm"
   },
   {
    "name": "Monkey Brew",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/f/fc/Monkey_Brew.jpg/revision/latest/scale-to-width-down/256?cb=20240913162216",
+   "img": "images/items/drink/monkey-brew.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Monkey_Brew"
   },
   {
    "name": "Pinebrew",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/b/b4/Pinebrew.jpg/revision/latest/scale-to-width-down/256?cb=20240830180901",
+   "img": "images/items/drink/pinebrew.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Pinebrew"
   },
   {
    "name": "Sour Wine",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/1/10/Sour_Wine.jpg/revision/latest/scale-to-width-down/256?cb=20241214202308",
+   "img": "images/items/drink/sour-wine.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Sour_Wine"
   },
   {
    "name": "Sunset of the Nine Skies",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/0/0c/Sunset_of_the_Nine_Skies.jpg/revision/latest/scale-to-width-down/256?cb=20240905165047",
+   "img": "images/items/drink/sunset-of-the-nine-skies.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Sunset_of_the_Nine_Skies"
   },
   {
    "name": "Worryfree Brew",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/8/88/Worryfree_Brew.jpg/revision/latest/scale-to-width-down/256?cb=20240901201535",
+   "img": "images/items/drink/worryfree-brew.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Worryfree_Brew"
   }
  ],
  "soak": [
   {
    "name": "Bee Mountain Stone",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/62/Bee_Mountain_Stone.jpg/revision/latest/scale-to-width-down/256?cb=20240905145949",
+   "img": "images/items/soak/bee-mountain-stone.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Bee_Mountain_Stone"
   },
   {
    "name": "Breath of Fire",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/4/4e/Breath_of_Fire.jpg/revision/latest/scale-to-width-down/256?cb=20240823154807",
+   "img": "images/items/soak/breath-of-fire.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Breath_of_Fire"
   },
   {
    "name": "Celestial Lotus Seeds",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/0/02/Celestial_Lotus_Seeds.jpg/revision/latest/scale-to-width-down/256?cb=20240820134240",
+   "img": "images/items/soak/celestial-lotus-seeds.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Celestial_Lotus_Seeds"
   },
   {
    "name": "Copper Pill",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/4/41/Copper_Pill.jpg/revision/latest/scale-to-width-down/256?cb=20240822225935",
+   "img": "images/items/soak/copper-pill.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Copper_Pill"
   },
   {
    "name": "Deathstinger",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/c/cf/Deathstinger.jpg/revision/latest/scale-to-width-down/256?cb=20240831175001",
+   "img": "images/items/soak/deathstinger.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Deathstinger"
   },
   {
    "name": "Double-Combed Rooster Blood",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/4/4b/Double-Combed_Rooster_Blood.jpg/revision/latest/scale-to-width-down/256?cb=20240906203609",
+   "img": "images/items/soak/double-combed-rooster-blood.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Double-Combed_Rooster_Blood"
   },
   {
    "name": "Flame Mediator",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/7/79/Flame_Mediator.jpg/revision/latest/scale-to-width-down/256?cb=20240911132301",
+   "img": "images/items/soak/flame-mediator.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Flame_Mediator"
   },
   {
    "name": "Flower Primes",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/d/d2/Flower_Primes.jpg/revision/latest/scale-to-width-down/256?cb=20240911152529",
+   "img": "images/items/soak/flower-primes.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Flower_Primes"
   },
   {
    "name": "Frost-Enduring Chrysanth",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/b/b3/Frost-Enduring_Chrysanth.jpg/revision/latest/scale-to-width-down/256?cb=20241214201844",
+   "img": "images/items/soak/frost-enduring-chrysanth.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Frost-Enduring_Chrysanth"
   },
   {
    "name": "Fruit of Dao",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/0/0c/Fruit_of_Dao.jpg/revision/latest/scale-to-width-down/256?cb=20240905151808",
+   "img": "images/items/soak/fruit-of-dao.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Fruit_of_Dao"
   },
   {
    "name": "Gall Gem",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/f/fc/Gall_Gem.jpg/revision/latest/scale-to-width-down/256?cb=20240820133409",
+   "img": "images/items/soak/gall-gem.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Gall_Gem"
   },
   {
    "name": "Goat Skull",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/c/c6/Goat_Skull.jpg/revision/latest/scale-to-width-down/256?cb=20240911123241",
+   "img": "images/items/soak/goat-skull.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Goat_Skull"
   },
   {
    "name": "Goji Shoots",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/1/1f/Goji_Shoots.jpg/revision/latest/scale-to-width-down/256?cb=20240831163325",
+   "img": "images/items/soak/goji-shoots.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Goji_Shoots"
   },
   {
    "name": "Graceful Orchid",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/a/ac/Graceful_Orchid.jpg/revision/latest/scale-to-width-down/256?cb=20240912173114",
+   "img": "images/items/soak/graceful-orchid.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Graceful_Orchid"
   },
   {
    "name": "Guanyin's Willow Leaf",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/5/5f/Guanyin%27s_Willow_Leaf.jpg/revision/latest/scale-to-width-down/256?cb=20240914190059",
+   "img": "images/items/soak/guanyin-s-willow-leaf.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Guanyin%27s_Willow_Leaf"
   },
   {
    "name": "Iron Pellet",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/0/01/Iron_Pellet.jpg/revision/latest/scale-to-width-down/256?cb=20240827202026",
+   "img": "images/items/soak/iron-pellet.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Iron_Pellet"
   },
   {
    "name": "Laurel Buds",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/5/52/Laurel_Buds.jpg/revision/latest/scale-to-width-down/256?cb=20240821193326",
+   "img": "images/items/soak/laurel-buds.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Laurel_Buds"
   },
   {
    "name": "Mount Lingtai Seedlings",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/f/f9/Mount_Lingtai_Seedlings.jpg/revision/latest/scale-to-width-down/256?cb=20240908214509",
+   "img": "images/items/soak/mount-lingtai-seedlings.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Mount_Lingtai_Seedlings"
   },
   {
    "name": "Purple-Veined Peach Pit",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/0/09/Purple-Veined_Peach_Pit.jpg/revision/latest/scale-to-width-down/256?cb=20240831180212",
+   "img": "images/items/soak/purple-veined-peach-pit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Purple-Veined_Peach_Pit"
   },
   {
    "name": "Robust Antler",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/e/ef/Robust_Antler.jpg/revision/latest/scale-to-width-down/256?cb=20241217182022",
+   "img": "images/items/soak/robust-antler.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Robust_Antler"
   },
   {
    "name": "Slumbering Beetle Husk",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/9/9c/Slumbering_Beetle_Husk.jpg/revision/latest/scale-to-width-down/256?cb=20240910131259",
+   "img": "images/items/soak/slumbering-beetle-husk.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Slumbering_Beetle_Husk"
   },
   {
    "name": "Steel Ginseng",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/7/7e/Steel_Ginseng.jpg/revision/latest/scale-to-width-down/256?cb=20240828175905",
+   "img": "images/items/soak/steel-ginseng.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Steel_Ginseng"
   },
   {
    "name": "Stranded Loong's Whisker",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/b/ba/Stranded_Loong%27s_Whisker.jpg/revision/latest/scale-to-width-down/256?cb=20240830162000",
+   "img": "images/items/soak/stranded-loong-s-whisker.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Stranded_Loong%27s_Whisker"
   },
   {
    "name": "Sweet Ice",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/d/d9/Sweet_Ice.jpg/revision/latest/scale-to-width-down/256?cb=20240829191521",
+   "img": "images/items/soak/sweet-ice.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Sweet_Ice"
   },
   {
    "name": "Tender Jade Lotus",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/a/a1/Tender_Jade_Lotus.jpg/revision/latest/scale-to-width-down/256?cb=20240821193943",
+   "img": "images/items/soak/tender-jade-lotus.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Tender_Jade_Lotus"
   },
   {
    "name": "Thunderbolt Horn",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/f/f5/Thunderbolt_Horn.jpg/revision/latest/scale-to-width-down/256?cb=20240826215658",
+   "img": "images/items/soak/thunderbolt-horn.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Thunderbolt_Horn"
   },
   {
    "name": "Tiger Relic",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/e/e0/Tiger_Relic.jpg/revision/latest/scale-to-width-down/256?cb=20240910164212",
+   "img": "images/items/soak/tiger-relic.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Tiger_Relic"
   },
   {
    "name": "Turtle Tear",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/b/b5/Turtle_Tear.jpg/revision/latest/scale-to-width-down/256?cb=20240827205910",
+   "img": "images/items/soak/turtle-tear.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Turtle_Tear"
   },
   {
    "name": "Undying Vine",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/4/44/Undying_Vine.jpg/revision/latest/scale-to-width-down/256?cb=20240906193316",
+   "img": "images/items/soak/undying-vine.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Undying_Vine"
   }
  ],
  "curio": [
   {
    "name": "Agate Jar",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/f/fc/Agate_Jar.jpg/revision/latest/scale-to-width-down/256?cb=20240820171924",
+   "img": "images/items/curio/agate-jar.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Agate_Jar"
   },
   {
    "name": "Amber Prayer Beads",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/9/9f/Amber_Prayer_Beads.jpg/revision/latest/scale-to-width-down/256?cb=20240909175940",
+   "img": "images/items/curio/amber-prayer-beads.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Amber_Prayer_Beads"
   },
   {
    "name": "Auspicious Lantern",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/6c/Auspicious_Lantern.jpg/revision/latest/scale-to-width-down/256?cb=20240913163215",
+   "img": "images/items/curio/auspicious-lantern.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Auspicious_Lantern"
   },
   {
    "name": "Back Scratcher",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/f/f1/Back_Scratcher.jpg/revision/latest/scale-to-width-down/256?cb=20240821192203",
+   "img": "images/items/curio/back-scratcher.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Back_Scratcher"
   },
   {
    "name": "Beast Buddha",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/3/32/Beast_Buddha.jpg/revision/latest/scale-to-width-down/256?cb=20240830161107",
+   "img": "images/items/curio/beast-buddha.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Beast_Buddha"
   },
   {
    "name": "Boshan Censer",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/1/16/Boshan_Censer.jpg/revision/latest/scale-to-width-down/256?cb=20240821162945",
+   "img": "images/items/curio/boshan-censer.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Boshan_Censer"
   },
   {
    "name": "Bronze Buddha Pendant",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/4/43/Bronze_Buddha_Pendant.jpg/revision/latest/scale-to-width-down/256?cb=20240917143948",
+   "img": "images/items/curio/bronze-buddha-pendant.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Bronze_Buddha_Pendant"
   },
   {
    "name": "Cat Eye Beads",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/1/10/Cat_Eye_Beads.jpg/revision/latest/scale-to-width-down/256?cb=20240820102652",
+   "img": "images/items/curio/cat-eye-beads.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Cat_Eye_Beads"
   },
   {
    "name": "Celestial Birthstone Fragment",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/5/5a/Celestial_Birthstone_Fragment.jpg/revision/latest/scale-to-width-down/256?cb=20240912163956",
+   "img": "images/items/curio/celestial-birthstone-fragment.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Celestial_Birthstone_Fragment"
   },
   {
    "name": "Celestial Registry Tablet",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/e/ee/Celestial_Registry_Tablet.jpg/revision/latest/scale-to-width-down/256?cb=20240906185656",
+   "img": "images/items/curio/celestial-registry-tablet.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Celestial_Registry_Tablet"
   },
   {
    "name": "Cuo Jin-Yin Belt Hook",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/0/05/Cuo_Jin-Yin_Belt_Hook.jpg/revision/latest/scale-to-width-down/256?cb=20240830184710",
+   "img": "images/items/curio/cuo-jin-yin-belt-hook.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Cuo_Jin-Yin_Belt_Hook"
   },
   {
    "name": "Daoist's Basket of Fire and Water",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/0/02/Daoist%27s_Basket_of_Fire_and_Water.jpg/revision/latest/scale-to-width-down/256?cb=20240910172338",
+   "img": "images/items/curio/daoist-s-basket-of-fire-and-water.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Daoist%27s_Basket_of_Fire_and_Water"
   },
   {
    "name": "Ever-Burning Palace Lantern",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/e/ee/Ever-Burning_Palace_Lantern.jpg/revision/latest/scale-to-width-down/256?cb=20241214202038",
+   "img": "images/items/curio/ever-burning-palace-lantern.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Ever-Burning_Palace_Lantern"
   },
   {
    "name": "Fine China Tea Bowl",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/a/a2/Fine_China_Tea_Bowl.jpg/revision/latest/scale-to-width-down/256?cb=20240826195159",
+   "img": "images/items/curio/fine-china-tea-bowl.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Fine_China_Tea_Bowl"
   },
   {
    "name": "Flame Orb",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/1/16/Flame_Orb.jpg/revision/latest/scale-to-width-down/256?cb=20240910154941",
+   "img": "images/items/curio/flame-orb.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Flame_Orb"
   },
   {
    "name": "Fragment of the Ocean-Settling Pillar",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/4/4c/Fragment_of_the_Ocean-Settling_Pillar.jpg/revision/latest/scale-to-width-down/256?cb=20241217182303",
+   "img": "images/items/curio/fragment-of-the-ocean-settling-pillar.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Fragment_of_the_Ocean-Settling_Pillar"
   },
   {
    "name": "Frostsprout Twig",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/0/0b/Frostsprout_Twig.jpg/revision/latest/scale-to-width-down/256?cb=20240826202255",
+   "img": "images/items/curio/frostsprout-twig.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Frostsprout_Twig"
   },
   {
    "name": "Glazed Reliquary",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/65/Glazed_Reliquary.jpg/revision/latest/scale-to-width-down/256?cb=20240824195945",
+   "img": "images/items/curio/glazed-reliquary.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Glazed_Reliquary"
   },
   {
    "name": "Gold Button",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/67/Gold_Button.jpg/revision/latest/scale-to-width-down/256?cb=20240909210146",
+   "img": "images/items/curio/gold-button.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Gold_Button"
   },
   {
    "name": "Gold Spikeplate",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/f/f0/Gold_Spikeplate.jpg/revision/latest/scale-to-width-down/256?cb=20240829182853",
+   "img": "images/items/curio/gold-spikeplate.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Gold_Spikeplate"
   },
   {
    "name": "Gold Sun Crow",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/9/98/Gold_Sun_Crow.jpg/revision/latest/scale-to-width-down/256?cb=20240906184839",
+   "img": "images/items/curio/gold-sun-crow.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Gold_Sun_Crow"
   },
   {
    "name": "Golden Carp",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/f/fd/Golden_Carp.jpg/revision/latest/scale-to-width-down/256?cb=20240917175858",
+   "img": "images/items/curio/golden-carp.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Golden_Carp"
   },
   {
    "name": "Goldflora Hairpin",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/60/Goldflora_Hairpin.jpg/revision/latest/scale-to-width-down/256?cb=20240827203057",
+   "img": "images/items/curio/goldflora-hairpin.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Goldflora_Hairpin"
   },
   {
    "name": "Jade Moon Rabbit",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/f/f1/Jade_Moon_Rabbit.jpg/revision/latest/scale-to-width-down/256?cb=20240903205328",
+   "img": "images/items/curio/jade-moon-rabbit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Jade_Moon_Rabbit"
   },
   {
    "name": "Maitreya's Orb",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/0/0b/Maitreya%27s_Orb.jpg/revision/latest/scale-to-width-down/256?cb=20240827215957",
+   "img": "images/items/curio/maitreya-s-orb.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Maitreya%27s_Orb"
   },
   {
    "name": "Mani Bead",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/7/79/Mani_Bead.jpg/revision/latest/scale-to-width-down/256?cb=20240825175755",
+   "img": "images/items/curio/mani-bead.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Mani_Bead"
   },
   {
    "name": "Preservation Orb",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/8/86/Preservation_Orb.jpg/revision/latest/scale-to-width-down/256?cb=20240908204012",
+   "img": "images/items/curio/preservation-orb.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Preservation_Orb"
   },
   {
    "name": "Snow Fox Brush",
-   "img": "https://static0.fextralifeimages.com/file/blackmythwukong/3/38/Snow_fox_brush_curios_black_myth_wukong_wiki_guide200px.png",
+   "img": "images/items/curio/snow-fox-brush.webp",
    "wiki": "https://blackmythwukong.wiki.fextralife.com/Snow_Fox_Brush"
   },
   {
    "name": "Snow Fox Brush (Curio)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/0/00/Snow_Fox_Brush_Curio.jpg/revision/latest/scale-to-width-down/256?cb=20240829201218",
+   "img": "images/items/curio/snow-fox-brush-curio.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Snow_Fox_Brush_%28Curio%29"
   },
   {
    "name": "Spine in the Sack",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/5/56/Spine_in_the_Sack.jpg/revision/latest/scale-to-width-down/256?cb=20240831171256",
+   "img": "images/items/curio/spine-in-the-sack.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Spine_in_the_Sack"
   },
   {
    "name": "Stone Tiger Tally",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/d/df/Stone_Tiger_Tally.jpg/revision/latest/scale-to-width-down/256?cb=20241214175035",
+   "img": "images/items/curio/stone-tiger-tally.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Stone_Tiger_Tally"
   },
   {
    "name": "Tablet of the Three Supreme",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/8/8b/Tablet_of_the_Three_Supreme.jpg/revision/latest/scale-to-width-down/256?cb=20240905155554",
+   "img": "images/items/curio/tablet-of-the-three-supreme.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Tablet_of_the_Three_Supreme"
   },
   {
    "name": "Thunderflame Seal",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/4/48/Thunderflame_Seal.jpg/revision/latest/scale-to-width-down/256?cb=20240830160418",
+   "img": "images/items/curio/thunderflame-seal.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Thunderflame_Seal"
   },
   {
    "name": "Thunderstone",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/d/da/Thunderstone.jpg/revision/latest/scale-to-width-down/256?cb=20240910163547",
+   "img": "images/items/curio/thunderstone.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Thunderstone"
   },
   {
    "name": "Tiger Tally",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/f/f6/Tiger_Tally.jpg/revision/latest/scale-to-width-down/256?cb=20240824213202",
+   "img": "images/items/curio/tiger-tally.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Tiger_Tally"
   },
   {
    "name": "Tiger Tendon Belt",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/1/10/Tiger_Tendon_Belt.jpg/revision/latest/scale-to-width-down/256?cb=20240905162745",
+   "img": "images/items/curio/tiger-tendon-belt.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Tiger_Tendon_Belt"
   },
   {
    "name": "Tridacna Pendant",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/d/d8/Tridacna_Pendant.jpg/revision/latest/scale-to-width-down/256?cb=20240821164457",
+   "img": "images/items/curio/tridacna-pendant.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Tridacna_Pendant"
   },
   {
    "name": "Virtuous Bamboo Engraving",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/65/Virtuous_Bamboo_Engraving.jpg/revision/latest/scale-to-width-down/256?cb=20240905153405",
+   "img": "images/items/curio/virtuous-bamboo-engraving.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Virtuous_Bamboo_Engraving"
   },
   {
    "name": "Waterward Orb",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/2/2d/Waterward_Orb.jpg/revision/latest/scale-to-width-down/256?cb=20240912161041",
+   "img": "images/items/curio/waterward-orb.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Waterward_Orb"
   },
   {
    "name": "White Seashell Waist Chain",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/5/56/White_Seashell_Waist_Chain.jpg/revision/latest/scale-to-width-down/256?cb=20240909203825",
+   "img": "images/items/curio/white-seashell-waist-chain.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/White_Seashell_Waist_Chain"
   },
   {
    "name": "Wind Chime",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/7/78/Wind_Chime.jpg/revision/latest/scale-to-width-down/256?cb=20240820093350",
+   "img": "images/items/curio/wind-chime.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Wind_Chime"
   }
  ],
  "vessel": [
   {
    "name": "Fireproof Mantle",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/c/cc/Fireproof_Mantle.jpg/revision/latest/scale-to-width-down/256?cb=20240824215935",
+   "img": "images/items/vessel/fireproof-mantle.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Fireproof_Mantle"
   },
   {
    "name": "Plantain Fan",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/2/25/Plantain_Fan.jpg/revision/latest/scale-to-width-down/256?cb=20240911144932",
+   "img": "images/items/vessel/plantain-fan.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Plantain_Fan"
   },
   {
    "name": "Weaver's Needle",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/5/52/Weaver%27s_Needle.jpg/revision/latest/scale-to-width-down/256?cb=20240906202928",
+   "img": "images/items/vessel/weaver-s-needle.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Weaver%27s_Needle"
   },
   {
    "name": "Wind Tamer",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/5/58/Wind_Tamer.jpg/revision/latest/scale-to-width-down/256?cb=20240824215908",
+   "img": "images/items/vessel/wind-tamer.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Wind_Tamer"
   }
  ],
  "spirit": [
   {
    "name": "Apramana Bat (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/b/b9/Apramana_Bat_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240830170247",
+   "img": "images/items/spirit/apramana-bat-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Apramana_Bat_%28Spirit%29"
   },
   {
    "name": "Baw-Baw-Lang-Lang",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/0/02/Baw-Baw-Lang-Lang_Part_1.gif/revision/latest/scale-to-width-down/256?cb=20240918143839",
+   "img": "images/items/spirit/baw-baw-lang-lang.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Baw-Baw-Lang-Lang"
   },
   {
    "name": "Baw-Li-Guhh-Lang (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/9/95/Baw-Li-Guhh-Lang_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240821093756",
+   "img": "images/items/spirit/baw-li-guhh-lang-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Baw-Li-Guhh-Lang_%28Spirit%29"
   },
   {
    "name": "Beetle Captain (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/b/bb/Beetle_Captain_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240831172323",
+   "img": "images/items/spirit/beetle-captain-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Beetle_Captain_%28Spirit%29"
   },
   {
    "name": "Blade Monk (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/c/c9/Blade_Monk_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240826221747",
+   "img": "images/items/spirit/blade-monk-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Blade_Monk_%28Spirit%29"
   },
   {
    "name": "Bull Governor (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/5/5b/Bull_Governor_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240910170502",
+   "img": "images/items/spirit/bull-governor-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Bull_Governor_%28Spirit%29"
   },
   {
    "name": "Centipede Guai (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/f/f1/Centipede_Guai_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240901205115",
+   "img": "images/items/spirit/centipede-guai-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Centipede_Guai_%28Spirit%29"
   },
   {
    "name": "Charface",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/3/3e/Charface_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240909182959",
+   "img": "images/items/spirit/charface.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Charface"
   },
   {
    "name": "Civet Sergeant (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/f/f0/Civet_Sergeant_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240823200841",
+   "img": "images/items/spirit/civet-sergeant-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Civet_Sergeant_%28Spirit%29"
   },
   {
    "name": "Clay Vajra (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/5/5d/Clay_Vajra_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240829200545",
+   "img": "images/items/spirit/clay-vajra-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Clay_Vajra_%28Spirit%29"
   },
   {
    "name": "Commander Beetle (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/0/0b/Commander_Beetle_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240905155044",
+   "img": "images/items/spirit/commander-beetle-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Commander_Beetle_%28Spirit%29"
   },
   {
    "name": "Crow Diviner (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/7/76/Crow_Diviner_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240828175242",
+   "img": "images/items/spirit/crow-diviner-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Crow_Diviner_%28Spirit%29"
   },
   {
    "name": "Dragonfly Guai (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/a/a9/Dragonfly_Guai_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240904211530",
+   "img": "images/items/spirit/dragonfly-guai-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Dragonfly_Guai_%28Spirit%29"
   },
   {
    "name": "Earth Rakshasa (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/1/17/Earth_Rakshasa_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240909195453",
+   "img": "images/items/spirit/earth-rakshasa-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Earth_Rakshasa_%28Spirit%29"
   },
   {
    "name": "Earth Wolf (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/6a/Earth_Wolf_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240822171302",
+   "img": "images/items/spirit/earth-wolf-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Earth_Wolf_%28Spirit%29"
   },
   {
    "name": "Elder Amourworm (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/8/8b/Elder_Amourworm_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240831182428",
+   "img": "images/items/spirit/elder-amourworm-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Elder_Amourworm_%28Spirit%29"
   },
   {
    "name": "Enslaved Yaksha (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/e/ee/Enslaved_Yaksha_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240826203828",
+   "img": "images/items/spirit/enslaved-yaksha-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Enslaved_Yaksha_%28Spirit%29"
   },
   {
    "name": "Falcon Hermit",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/5/5a/Falcon_Hermit_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240827183821",
+   "img": "images/items/spirit/falcon-hermit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Falcon_Hermit"
   },
   {
    "name": "Father of Stones (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/a/a9/Father_of_Stones_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240909174624",
+   "img": "images/items/spirit/father-of-stones-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Father_of_Stones_%28Spirit%29"
   },
   {
    "name": "Flint Chief (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/1/18/Flint_Chief_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240909195259",
+   "img": "images/items/spirit/flint-chief-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Flint_Chief_%28Spirit%29"
   },
   {
    "name": "Flint Vanguard (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/8/81/Flint_Vanguard_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240910145311",
+   "img": "images/items/spirit/flint-vanguard-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Flint_Vanguard_%28Spirit%29"
   },
   {
    "name": "Fungiman",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/69/Fungiman_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240826205342",
+   "img": "images/items/spirit/fungiman.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Fungiman"
   },
   {
    "name": "Fungiwoman (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/68/Fungiwoman_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240905164420",
+   "img": "images/items/spirit/fungiwoman-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Fungiwoman_%28Spirit%29"
   },
   {
    "name": "Gore-Eye Daoist (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/b/b2/Gore-Eye_Daoist_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240824202026",
+   "img": "images/items/spirit/gore-eye-daoist-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Gore-Eye_Daoist_%28Spirit%29"
   },
   {
    "name": "Guangmou (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/8/87/Guangmou_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240821093835",
+   "img": "images/items/spirit/guangmou-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Guangmou_%28Spirit%29"
   },
   {
    "name": "Lantern Holder (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/1/16/Lantern_Holder_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240831162403",
+   "img": "images/items/spirit/lantern-holder-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Lantern_Holder_%28Spirit%29"
   },
   {
    "name": "Mad Tiger (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/b/b1/Mad_Tiger_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240824204357",
+   "img": "images/items/spirit/mad-tiger-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Mad_Tiger_%28Spirit%29"
   },
   {
    "name": "Misty Cloud, Cloudy Mist",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/9/9e/Misty_Cloud%2C_Cloudy_Mist_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240909201633",
+   "img": "images/items/spirit/misty-cloud-cloudy-mist.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Misty_Cloud%2C_Cloudy_Mist"
   },
   {
    "name": "Mother of Flamlings (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/c/c1/Mother_of_Flamlings_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240910153824",
+   "img": "images/items/spirit/mother-of-flamlings-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Mother_of_Flamlings_%28Spirit%29"
   },
   {
    "name": "Mountain Patroller",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/8/8f/Mountain_Patroller_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240825173901",
+   "img": "images/items/spirit/mountain-patroller.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Mountain_Patroller"
   },
   {
    "name": "Nine-Capped Lingzhi Guai (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/9/9e/Nine-Capped_Lingzhi_Guai_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240910141531",
+   "img": "images/items/spirit/nine-capped-lingzhi-guai-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Nine-Capped_Lingzhi_Guai_%28Spirit%29"
   },
   {
    "name": "Non-Able (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/0/0d/Non-Able_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240828213648",
+   "img": "images/items/spirit/non-able-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Non-Able_%28Spirit%29"
   },
   {
    "name": "Non-Pure (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/e/ee/Non-Pure_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240829212546",
+   "img": "images/items/spirit/non-pure-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Non-Pure_%28Spirit%29"
   },
   {
    "name": "Non-Void (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/9/92/Non-Void_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240829200001",
+   "img": "images/items/spirit/non-void-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Non-Void_%28Spirit%29"
   },
   {
    "name": "Non-White (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/4/4b/Non-White_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240827221039",
+   "img": "images/items/spirit/non-white-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Non-White_%28Spirit%29"
   },
   {
    "name": "Old Ginseng Guai (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/1/14/Old_Ginseng_Guai_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240828182349",
+   "img": "images/items/spirit/old-ginseng-guai-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Old_Ginseng_Guai_%28Spirit%29"
   },
   {
    "name": "Poisestone (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/e/ea/Poisestone_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240823172602",
+   "img": "images/items/spirit/poisestone-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Poisestone_%28Spirit%29"
   },
   {
    "name": "Puppet Spider (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/8/8d/Puppet_Spider_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240901205134",
+   "img": "images/items/spirit/puppet-spider-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Puppet_Spider_%28Spirit%29"
   },
   {
    "name": "Puppet Tick (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/4/4d/Puppet_Tick_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240903195724",
+   "img": "images/items/spirit/puppet-tick-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Puppet_Tick_%28Spirit%29"
   },
   {
    "name": "Rat Archer (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/5/56/Rat_Archer_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240822171319",
+   "img": "images/items/spirit/rat-archer-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Rat_Archer_%28Spirit%29"
   },
   {
    "name": "Rat Governor (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/1/11/Rat_Governor_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240823190113",
+   "img": "images/items/spirit/rat-governor-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Rat_Governor_%28Spirit%29"
   },
   {
    "name": "Rat Imperial Guard (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/f/ff/Rat_Imperial_Guard_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240823203644",
+   "img": "images/items/spirit/rat-imperial-guard-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Rat_Imperial_Guard_%28Spirit%29"
   },
   {
    "name": "Red-Haired Yaksha (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/0/00/Red-Haired_Yaksha_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240827214050",
+   "img": "images/items/spirit/red-haired-yaksha-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Red-Haired_Yaksha_%28Spirit%29"
   },
   {
    "name": "Scorpion Prince (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/c/c0/Scorpion_Prince_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240831174620",
+   "img": "images/items/spirit/scorpion-prince-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Scorpion_Prince_%28Spirit%29"
   },
   {
    "name": "Second Rat Prince",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/3/3c/Second_Rat_Prince_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240910174711",
+   "img": "images/items/spirit/second-rat-prince.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Second_Rat_Prince"
   },
   {
    "name": "Snake Herbalist (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/9/9e/Snake_Herbalist_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240906184331",
+   "img": "images/items/spirit/snake-herbalist-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Snake_Herbalist_%28Spirit%29"
   },
   {
    "name": "Snake Sheriff (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/c/ce/Snake_Sheriff_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240905161101",
+   "img": "images/items/spirit/snake-sheriff-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Snake_Sheriff_%28Spirit%29"
   },
   {
    "name": "Spearbone (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/7/79/Spearbone_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240823180329",
+   "img": "images/items/spirit/spearbone-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Spearbone_%28Spirit%29"
   },
   {
    "name": "Swift Bat (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/2/29/Swift_Bat_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240822180404",
+   "img": "images/items/spirit/swift-bat-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Swift_Bat_%28Spirit%29"
   },
   {
    "name": "Tiger's Acolyte (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/c/ca/Tiger%27s_Acolyte_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240824200557",
+   "img": "images/items/spirit/tiger-s-acolyte-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Tiger%27s_Acolyte_%28Spirit%29"
   },
   {
    "name": "Top Takes Bottom, Bottom Takes Top (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/3/3c/Top_Takes_Bottom%2C_Bottom_Takes_Top_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240910162610",
+   "img": "images/items/spirit/top-takes-bottom-bottom-takes-top-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Top_Takes_Bottom%2C_Bottom_Takes_Top_%28Spirit%29"
   },
   {
    "name": "Turtle Treasure (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/e/e2/Turtle_Treasure_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240909192352",
+   "img": "images/items/spirit/turtle-treasure-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Turtle_Treasure_%28Spirit%29"
   },
   {
    "name": "Verdant Glow",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/c/ca/Verdant_Glow_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240906183112",
+   "img": "images/items/spirit/verdant-glow.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Verdant_Glow"
   },
   {
    "name": "Wandering Wight (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/9/92/Wandering_Wight_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240821093857",
+   "img": "images/items/spirit/wandering-wight-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Wandering_Wight_%28Spirit%29"
   },
   {
    "name": "Wolf Assassin (Spirit)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/2/27/Wolf_Assassin_Spirit.gif/revision/latest/scale-to-width-down/256?cb=20240821093917",
+   "img": "images/items/spirit/wolf-assassin-spirit.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Wolf_Assassin_%28Spirit%29"
   }
  ],
  "relic": [
   {
    "name": "Craving Eyes",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/c/c4/Craving_Eyes.jpg/revision/latest/scale-to-width-down/256?cb=20240913131523",
+   "img": "images/items/relic/craving-eyes.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Craving_Eyes"
   },
   {
    "name": "Envious Tongue",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/2/2b/Envious_Tongue.jpg/revision/latest/scale-to-width-down/256?cb=20240913133208",
+   "img": "images/items/relic/envious-tongue.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Envious_Tongue"
   },
   {
    "name": "Freed Mind",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/2/27/Free_Mind.jpg/revision/latest/scale-to-width-down/256?cb=20240913155410",
+   "img": "images/items/relic/freed-mind.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Free_Mind"
   },
   {
    "name": "Fuming Ears",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/4/47/Fuming_Ears.jpg/revision/latest/scale-to-width-down/256?cb=20240913132329",
+   "img": "images/items/relic/fuming-ears.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Fuming_Ears"
   },
   {
    "name": "Grieved Body",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/8/80/Grieved_Body.jpg/revision/latest/scale-to-width-down/256?cb=20240913134309",
+   "img": "images/items/relic/grieved-body.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Grieved_Body"
   },
   {
    "name": "Hubris Nose",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/3/31/Hubris_Nose.jpg/revision/latest/scale-to-width-down/256?cb=20240913132705",
+   "img": "images/items/relic/hubris-nose.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Hubris_Nose"
   }
  ],
  "spell": [
   {
    "name": "A Pluck of Many",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/f/fe/A_Pluck_of_Many.png/revision/latest/scale-to-width-down/256?cb=20240902202620",
+   "img": "images/items/spell/a-pluck-of-many.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/A_Pluck_of_Many"
   },
   {
    "name": "Ashen Slumber",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/4/46/Ashen_Slumber.png/revision/latest/scale-to-width-down/256?cb=20240903174141",
+   "img": "images/items/spell/ashen-slumber.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Ashen_Slumber"
   },
   {
    "name": "Azure Dome",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/e/ee/Azure_Dome.png/revision/latest/scale-to-width-down/256?cb=20240914154527",
+   "img": "images/items/spell/azure-dome.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Azure_Dome"
   },
   {
    "name": "Azure Dust",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/8/8c/Azure_Dust.png/revision/latest/scale-to-width-down/256?cb=20240831103400",
+   "img": "images/items/spell/azure-dust.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Azure_Dust"
   },
   {
    "name": "Cloud Step",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/d/d8/Cloud_Step.png/revision/latest/scale-to-width-down/256?cb=20240831100205",
+   "img": "images/items/spell/cloud-step.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Cloud_Step"
   },
   {
    "name": "Dark Thunder",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/3/36/Dark_Thunder.png/revision/latest?cb=20240910132213",
+   "img": "images/items/spell/dark-thunder.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Dark_Thunder"
   },
   {
    "name": "Ebon Flow",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/9/93/Ebon_Flow.png/revision/latest?cb=20240910122340",
+   "img": "images/items/spell/ebon-flow.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Ebon_Flow"
   },
   {
    "name": "Golden Lining",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/8/87/Golden_Lining.png/revision/latest?cb=20240903180752",
+   "img": "images/items/spell/golden-lining.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Golden_Lining"
   },
   {
    "name": "Hoarfrost",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/d/df/Hoarfrost.png/revision/latest?cb=20240903175136",
+   "img": "images/items/spell/hoarfrost.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Hoarfrost"
   },
   {
    "name": "Immobilize",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/e/ec/Immobilize.png/revision/latest/scale-to-width-down/256?cb=20240831100212",
+   "img": "images/items/spell/immobilize.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Immobilize"
   },
   {
    "name": "Life-Saving Strand",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/0/08/Life-Saving_Strand.png/revision/latest/scale-to-width-down/256?cb=20240914163332",
+   "img": "images/items/spell/life-saving-strand.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Life-Saving_Strand"
   },
   {
    "name": "Red Tides",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/9/9d/Red_Tides.png/revision/latest?cb=20240831101016",
+   "img": "images/items/spell/red-tides.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Red_Tides"
   },
   {
    "name": "Ring of Fire",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/f/f8/Ring_of_Fire.png/revision/latest/scale-to-width-down/256?cb=20240831100159",
+   "img": "images/items/spell/ring-of-fire.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Ring_of_Fire"
   },
   {
    "name": "Rock Solid",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/7/76/Rock_Solid.png/revision/latest/scale-to-width-down/256?cb=20240902201012",
+   "img": "images/items/spell/rock-solid.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Rock_Solid"
   },
   {
    "name": "Somersault Cloud",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/3/38/Somersault_Cloud.png/revision/latest/scale-to-width-down/256?cb=20240911160646",
+   "img": "images/items/spell/somersault-cloud.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Somersault_Cloud"
   },
   {
    "name": "Spell Binder",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/5/5a/Spell_Binder.png/revision/latest/scale-to-width-down/256?cb=20240831100220",
+   "img": "images/items/spell/spell-binder.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Spell_Binder"
   },
   {
    "name": "Umbral Abyss",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/f/f3/Umbral_Abyss.png/revision/latest?cb=20240903175831",
+   "img": "images/items/spell/umbral-abyss.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Umbral_Abyss"
   },
   {
    "name": "Violet Hail",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/a/a7/Violet_Hail.png/revision/latest/scale-to-width-down/256?cb=20240910123449",
+   "img": "images/items/spell/violet-hail.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Violet_Hail"
   }
  ],
  "keyitem": [
   {
    "name": "Arhat Gold Piece",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/9/90/Arhat_Gold_Piece.jpg/revision/latest/scale-to-width-down/256?cb=20240822174857",
+   "img": "images/items/keyitem/arhat-gold-piece.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Arhat_Gold_Piece"
   },
   {
    "name": "Blood Stained Needle",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/2/2d/Blood_Stained_Needle.jpg/revision/latest/scale-to-width-down/256?cb=20240903210846",
+   "img": "images/items/keyitem/blood-stained-needle.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Blood_Stained_Needle"
   },
   {
    "name": "Buddha's Eyeball",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/8/85/Buddha%27s_Eyeball.jpg/revision/latest/scale-to-width-down/256?cb=20240822224339",
+   "img": "images/items/keyitem/buddha-s-eyeball.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Buddha%27s_Eyeball"
   },
   {
    "name": "Incense Trail Talisman",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/2/2b/Incense_Trail_Talisman.jpg/revision/latest/scale-to-width-down/256?cb=20240820080448",
+   "img": "images/items/keyitem/incense-trail-talisman.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Incense_Trail_Talisman"
   },
   {
    "name": "Keeness of Tiger",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/9/98/Keeness_of_Tiger.jpg/revision/latest/scale-to-width-down/256?cb=20240822224458",
+   "img": "images/items/keyitem/keeness-of-tiger.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Keeness_of_Tiger"
   },
   {
    "name": "Loong Scales",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/8/81/Loong_Scales.jpg/revision/latest/scale-to-width-down/256?cb=20240821160127",
+   "img": "images/items/keyitem/loong-scales.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Loong_Scales"
   },
   {
    "name": "Old Rattle-Drum",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/7/72/Old_Rattle-Drum.jpg/revision/latest/scale-to-width-down/256?cb=20240824195237",
+   "img": "images/items/keyitem/old-rattle-drum.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Old_Rattle-Drum"
   },
   {
    "name": "Past-Echo",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/3/3f/Past-Echo.jpg/revision/latest/scale-to-width-down/256?cb=20240901214714",
+   "img": "images/items/keyitem/past-echo.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Past-Echo"
   },
   {
    "name": "Proto-Amourworm",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/b/ba/Proto-Amourworm.jpg/revision/latest/scale-to-width-down/256?cb=20240831181311",
+   "img": "images/items/keyitem/proto-amourworm.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Proto-Amourworm"
   },
   {
    "name": "Pungent Flesh Chunk",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/5/5e/Pungent_Flesh_Chunk.jpg/revision/latest/scale-to-width-down/256?cb=20240914195617",
+   "img": "images/items/keyitem/pungent-flesh-chunk.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Pungent_Flesh_Chunk"
   },
   {
    "name": "Rice Cocoons",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/d/df/Rice_Cocoons.jpg/revision/latest/scale-to-width-down/256?cb=20240831170928",
+   "img": "images/items/keyitem/rice-cocoons.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Rice_Cocoons"
   },
   {
    "name": "Skandha of Choice",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/f/fd/Skandha_of_Choice.jpg/revision/latest/scale-to-width-down/256?cb=20240904210221",
+   "img": "images/items/keyitem/skandha-of-choice.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Skandha_of_Choice"
   },
   {
    "name": "Skandha of Consciousness",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/2/22/Skandha_of_Consciousness.jpg/revision/latest/scale-to-width-down/256?cb=20240912171551",
+   "img": "images/items/keyitem/skandha-of-consciousness.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Skandha_of_Consciousness"
   },
   {
    "name": "Skandha of Feeling",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/6a/Skandha_of_Feeling.jpg/revision/latest/scale-to-width-down/256?cb=20240823192340",
+   "img": "images/items/keyitem/skandha-of-feeling.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Skandha_of_Feeling"
   },
   {
    "name": "Skandha of Form",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/68/Skandha_of_Form.jpg/revision/latest/scale-to-width-down/256?cb=20240820084715",
+   "img": "images/items/keyitem/skandha-of-form.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Skandha_of_Form"
   },
   {
    "name": "Skandha of Thought",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/5/50/Skandha_of_Thought.jpg/revision/latest/scale-to-width-down/256?cb=20240828171840",
+   "img": "images/items/keyitem/skandha-of-thought.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Skandha_of_Thought"
   },
   {
    "name": "Sobering Stone",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/b/b8/Sobering_Stone.jpg/revision/latest/scale-to-width-down/256?cb=20240823203134",
+   "img": "images/items/keyitem/sobering-stone.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Sobering_Stone"
   },
   {
    "name": "Special-Made Bone-Strengthening Pellet",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/3/36/Special-made_Bone_-Strengthening_Pellet.jpg/revision/latest/scale-to-width-down/256?cb=20240829204356",
+   "img": "images/items/keyitem/special-made-bone-strengthening-pellet.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Special-Made_Bone-Strengthening_Pellet"
   },
   {
    "name": "Sterness of Stone",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/8/86/Sterness_of_Stone.jpg/revision/latest/scale-to-width-down/256?cb=20240823183935",
+   "img": "images/items/keyitem/sterness-of-stone.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Sterness_of_Stone"
   },
   {
    "name": "Stone Essence",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/9/95/Stone_Essence.jpg/revision/latest/scale-to-width-down/256?cb=20240823173649",
+   "img": "images/items/keyitem/stone-essence.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Stone_Essence"
   },
   {
    "name": "The Spirit of Captain Kalpa-Wave",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/2/2d/The_Spirit_of_Captain_Kalpa-Wave.jpg/revision/latest/scale-to-width-down/256?cb=20240829184457",
+   "img": "images/items/keyitem/the-spirit-of-captain-kalpa-wave.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/The_Spirit_of_Captain_Kalpa-Wave"
   },
   {
    "name": "The Spirit of Captain Lotus-Vision",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/5/5a/The_Spirit_of_Captain_Lotus-Vision.jpg/revision/latest/scale-to-width-down/256?cb=20240826202933",
+   "img": "images/items/keyitem/the-spirit-of-captain-lotus-vision.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/The_Spirit_of_Captain_Lotus-Vision"
   },
   {
    "name": "The Spirit of Captain Void-Illusion",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/0/0b/The_Spirit_of_Captain_Void-Illusion.jpg/revision/latest/scale-to-width-down/256?cb=20240828221345",
+   "img": "images/items/keyitem/the-spirit-of-captain-void-illusion.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/The_Spirit_of_Captain_Void-Illusion"
   },
   {
    "name": "The Spirit of Captain Wise-Voice",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/d/db/The_Spirit_of_Captain_Wise-Voice.jpg/revision/latest/scale-to-width-down/256?cb=20240826214135",
+   "img": "images/items/keyitem/the-spirit-of-captain-wise-voice.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/The_Spirit_of_Captain_Wise-Voice"
   },
   {
    "name": "Violet Hail (Key Item)",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/b/b3/Violet_Hail.jpg/revision/latest/scale-to-width-down/256?cb=20240906193901",
+   "img": "images/items/keyitem/violet-hail-key-item.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Violet_Hail_%28Key_Item%29"
   },
   {
    "name": "Will Gourd",
-   "img": "https://static0.fextralifeimages.com/file/blackmythwukong/1/16/Will_gourd-black-myth-wukong-wiki-guide.png",
+   "img": "images/items/keyitem/will-gourd.webp",
    "wiki": "https://blackmythwukong.wiki.fextralife.com/Key_Items"
   }
  ],
  "consumable": [
   {
    "name": "Amplification Pellets",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/e/e6/Amplification_Pellets.jpg/revision/latest/scale-to-width-down/256?cb=20240820121726",
+   "img": "images/items/consumable/amplification-pellets.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Amplification_Pellets"
   },
   {
    "name": "Antimiasma Powder",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/f/f0/Antimiasma_Powder.jpg/revision/latest/scale-to-width-down/256?cb=20240820090846",
+   "img": "images/items/consumable/antimiasma-powder.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Antimiasma_Powder"
   },
   {
    "name": "Ascension Powder",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/2/2c/Ascension_Powder.jpg/revision/latest/scale-to-width-down/256?cb=20240908205049",
+   "img": "images/items/consumable/ascension-powder.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Ascension_Powder"
   },
   {
    "name": "Bloom Seed Decoction",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/4/43/Bloom_Seed_Decoction.png/revision/latest?cb=20240914192538",
+   "img": "images/items/consumable/bloom-seed-decoction.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Bloom_Seed_Decoction"
   },
   {
    "name": "Body-Cooling Powder",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/0/05/Body-Cooling_Powder.jpg/revision/latest/scale-to-width-down/256?cb=20240820090755",
+   "img": "images/items/consumable/body-cooling-powder.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Body-Cooling_Powder"
   },
   {
    "name": "Body-Fleeting Powder",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/9/9b/Body-Fleeting_Powder.jpg/revision/latest/scale-to-width-down/256?cb=20240829194030",
+   "img": "images/items/consumable/body-fleeting-powder.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Body-Fleeting_Powder"
   },
   {
    "name": "Body-Warming Powder",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/b/b8/Body-Warming_Powder.jpg/revision/latest/scale-to-width-down/256?cb=20240827212651",
+   "img": "images/items/consumable/body-warming-powder.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Body-Warming_Powder"
   },
   {
    "name": "Celestial Jade Lotus Pill",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/f/f2/Celestial_Jade_Lotus_Pill.png/revision/latest/scale-to-width-down/256?cb=20240821090657",
+   "img": "images/items/consumable/celestial-jade-lotus-pill.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Celestial_Jade_Lotus_Pill"
   },
   {
    "name": "Celestial Nonary Pill",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/2/20/Celestial_Nonary_Pill.png/revision/latest/scale-to-width-down/256?cb=20240821090727",
+   "img": "images/items/consumable/celestial-nonary-pill.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Celestial_Nonary_Pill"
   },
   {
    "name": "Celestial Taiyi Pill",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/4/42/Celestial_Taiyi_Pill.png/revision/latest/scale-to-width-down/256?cb=20240821090711",
+   "img": "images/items/consumable/celestial-taiyi-pill.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Celestial_Taiyi_Pill"
   },
   {
    "name": "Enhanced Ginseng Pellets",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/d/dc/Enhanced_Ginseng_Pellets.jpg/revision/latest/scale-to-width-down/256?cb=20240831180507",
+   "img": "images/items/consumable/enhanced-ginseng-pellets.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Enhanced_Ginseng_Pellets"
   },
   {
    "name": "Enhanced Tiger Subduing Pellets",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/6b/Enhanced_Tiger_Subduing_Pellets.jpg/revision/latest/scale-to-width-down/256?cb=20240827202335",
+   "img": "images/items/consumable/enhanced-tiger-subduing-pellets.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Enhanced_Tiger_Subduing_Pellets"
   },
   {
    "name": "Essence Decoction",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/9/95/Essence_Decoction.jpg/revision/latest/scale-to-width-down/256?cb=20240903202144",
+   "img": "images/items/consumable/essence-decoction.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Essence_Decoction"
   },
   {
    "name": "Evil Repelling Medicament",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/3/35/Evil_Repelling_Medicament.jpg/revision/latest/scale-to-width-down/256?cb=20240820090605",
+   "img": "images/items/consumable/evil-repelling-medicament.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Evil_Repelling_Medicament"
   },
   {
    "name": "Five Skandhas Pill",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/0/09/Five_Skandhas_Pill.png/revision/latest/scale-to-width-down/256?cb=20240912172532",
+   "img": "images/items/consumable/five-skandhas-pill.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Five_Skandhas_Pill"
   },
   {
    "name": "Fortifying Medicament",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/9/98/Fortifying_Medicament.jpg/revision/latest/scale-to-width-down/256?cb=20240829205216",
+   "img": "images/items/consumable/fortifying-medicament.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Fortifying_Medicament"
   },
   {
    "name": "Ginseng Pellets",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/e/e2/Ginseng_Pellets.jpg/revision/latest/scale-to-width-down/256?cb=20240829204736",
+   "img": "images/items/consumable/ginseng-pellets.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Ginseng_Pellets"
   },
   {
    "name": "Glimmering Scale Pellets",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/65/Glimmering_Scale_Pellets.jpg/revision/latest/scale-to-width-down/256?cb=20241215164720",
+   "img": "images/items/consumable/glimmering-scale-pellets.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Glimmering_Scale_Pellets"
   },
   {
    "name": "Iron Bull Pill",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/3/32/Iron_Bull_Pill.png/revision/latest?cb=20240914192539",
+   "img": "images/items/consumable/iron-bull-pill.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Iron_Bull_Pill"
   },
   {
    "name": "Jade Lotus Pill",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/e/eb/Jade_Lotus_Pill.png/revision/latest?cb=20240914192543",
+   "img": "images/items/consumable/jade-lotus-pill.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Jade_Lotus_Pill"
   },
   {
    "name": "Life-Saving Pill",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/1/1d/Life-Saving_Pill.jpg/revision/latest/scale-to-width-down/256?cb=20240829190402",
+   "img": "images/items/consumable/life-saving-pill.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Life-Saving_Pill"
   },
   {
    "name": "Longevity Decoction",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/4/4a/Longevity_Decoction.jpg/revision/latest/scale-to-width-down/256?cb=20240826211943",
+   "img": "images/items/consumable/longevity-decoction.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Longevity_Decoction"
   },
   {
    "name": "Loong Aura Amplification Pellets",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/7/7c/Loong_Aura_Amplification_Pellets.jpg/revision/latest/scale-to-width-down/256?cb=20240829210939",
+   "img": "images/items/consumable/loong-aura-amplification-pellets.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Loong_Aura_Amplification_Pellets"
   },
   {
    "name": "Mirage Pill",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/a/a7/Mirage_Pill.jpg/revision/latest/scale-to-width-down/256?cb=20240827190851",
+   "img": "images/items/consumable/mirage-pill.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Mirage_Pill"
   },
   {
    "name": "No-Mind Medicament",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/e/e2/No-Mind_Medicament.png/revision/latest?cb=20240914192546",
+   "img": "images/items/consumable/no-mind-medicament.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/No-Mind_Medicament"
   },
   {
    "name": "Nonary Pill",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/d/da/Nonary_Pill.png/revision/latest?cb=20240914192549",
+   "img": "images/items/consumable/nonary-pill.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Nonary_Pill"
   },
   {
    "name": "Septenary Heartfire Pill",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/c/c5/Septenary_Heartfire_Pill.jpg/revision/latest/scale-to-width-down/256?cb=20240829210550",
+   "img": "images/items/consumable/septenary-heartfire-pill.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Septenary_Heartfire_Pill"
   },
   {
    "name": "Shock-Quelling Powder",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/5/5d/Shock-Quelling_Powder.jpg/revision/latest/scale-to-width-down/256?cb=20240826212142",
+   "img": "images/items/consumable/shock-quelling-powder.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Shock-Quelling_Powder"
   },
   {
    "name": "Soul Remigration Pill",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/d/d3/Soul_Remigration_Pill.jpg/revision/latest/scale-to-width-down/256?cb=20240905170034",
+   "img": "images/items/consumable/soul-remigration-pill.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Soul_Remigration_Pill"
   },
   {
    "name": "Taiyi Pill",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/5/50/Taiyi_Pill.png/revision/latest?cb=20240914192552",
+   "img": "images/items/consumable/taiyi-pill.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Taiyi_Pill"
   },
   {
    "name": "Tiger Subduing Pellets",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/8/84/Tiger_Subduing_Pellets.jpg/revision/latest/scale-to-width-down/256?cb=20240827212832",
+   "img": "images/items/consumable/tiger-subduing-pellets.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Tiger_Subduing_Pellets"
   },
   {
    "name": "Tonifying Decoction",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/a/a0/Tonifying_Decoction.jpg/revision/latest/scale-to-width-down/256?cb=20240822181245",
+   "img": "images/items/consumable/tonifying-decoction.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Tonifying_Decoction"
   },
   {
    "name": "Water Jade Pill",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/6/6e/Water_Jade_Pill.png/revision/latest?cb=20240914192555",
+   "img": "images/items/consumable/water-jade-pill.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Water_Jade_Pill"
   },
   {
    "name": "Wujin Pill",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/7/78/Wujin_Pill.png/revision/latest?cb=20240914192558",
+   "img": "images/items/consumable/wujin-pill.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Wujin_Pill"
   },
   {
    "name": "Yang Supplementing Pill",
-   "img": "https://static.wikia.nocookie.net/blackmythwukong/images/d/d8/Yang_Supplementing_Pill.png/revision/latest?cb=20240914192601",
+   "img": "images/items/consumable/yang-supplementing-pill.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Yang_Supplementing_Pill"
   }
  ]

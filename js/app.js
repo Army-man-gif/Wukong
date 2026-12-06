@@ -265,7 +265,7 @@
     const src = imageFor(ref);
     const name = ref ? ref.name : "";
     if (!src) return `<span class="thumb ${cls}" aria-hidden="true">${esc(name ? initials(name) : "+")}</span>`;
-    return `<img class="thumb ${cls}" src="${esc(src)}" alt="" loading="lazy" data-initials="${esc(initials(name))}">`;
+    return `<img class="thumb ${cls}" src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-initials="${esc(initials(name))}">`;
   }
 
   // Broken image -> initials tile

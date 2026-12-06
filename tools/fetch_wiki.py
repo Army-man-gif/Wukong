@@ -3,6 +3,8 @@
 Usage:  python tools/fetch_wiki.py
 Pulls every item in the equipment categories plus its thumbnail URL, then
 writes data/catalog.js (a plain JS file so the app also works from file://).
+Then run tools/localize_images.py so the pictures are served from images/items/
+instead of being hotlinked from the wiki CDNs (which some visitors can't load).
 """
 import json
 import os
@@ -112,6 +114,7 @@ def main():
         json.dump(catalog, f, indent=1, ensure_ascii=False)
         f.write(";\n")
     print("wrote", path)
+    print("next: python tools/localize_images.py  (stores the pictures in images/items/)")
 
 
 if __name__ == "__main__":
