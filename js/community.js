@@ -227,11 +227,11 @@ window.WukongCommunity = (() => {
           ${GROUPS.map(g => `<section class="group"><h3>${esc(g.title)}</h3><div class="cslots">
             ${SLOT_LIST.filter(s => s.group === g.title).map(s => `<label class="cslot">
               <span class="slot-label">${esc(s.label)}</span>
-              <input data-cslot="${s.key}" list="dl-${s.cat}" value="${esc(d.slots[s.key] || "")}" maxlength="80" placeholder="—">
+              <input data-cslot="${s.key}" data-ccat="${s.cat}" value="${esc(d.slots[s.key] || "")}" maxlength="80" placeholder="Pick or type…"
+                role="combobox" aria-autocomplete="list" aria-expanded="false" autocomplete="off">
             </label>`).join("")}
           </div></section>`).join("")}
         </div>
-        ${Object.keys(CATS).map(cat => `<datalist id="dl-${cat}"><option value="none">${ctx.itemsFor(cat).map(it => `<option value="${esc(it.name)}">`).join("")}</datalist>`).join("")}
         <footer class="community-foot">
           <span id="submit-msg" class="hint" role="status"></span>
           <button type="button" class="ghost" data-cact="reset">Clear form</button>
@@ -482,6 +482,58 @@ window.WukongCommunity = (() => {
     ctx.toast("Copied into your loadouts. Delete it when you're done looking.");
   }
 
+  // ---------- slot picker for the submit form ----------
+  // A <datalist> only suggests entries that match what's already in the box, so a slot filled
+  // from an existing build showed just its own value. This list shows every option for the slot
+  // type (same items as the Editor's picker) until you type, then filters; anything typed that
+  // isn't in the list is kept as a custom entry.
+  let combo = null;   // { input, list, items, active }
+  function comboItems(input, filter) {
+    const cat = input.dataset.ccat;
+    const q = filter ? input.value.trim().toLowerCase() : "";
+    const all = [{ name: "none", cat, hint: "not relevant to the build" }, ...ctx.itemsFor(cat).map(it => ({ ...it, cat }))];
+    const items = q ? all.filter(it => it.name.toLowerCase().includes(q)) : all;
+    const typed = input.value.trim();
+    if (typed && filter && !all.some(it => it.name.toLowerCase() === typed.toLowerCase())) items.unshift({ name: typed, cat, custom: true, hint: "use what you typed" });
+    return items;
+  }
+  function comboOpen(input, filter) {
+    comboClose();
+    const items = comboItems(input, filter);
+    const list = document.createElement("ul");
+    list.className = "combo-list";
+    list.setAttribute("role", "listbox");
+    const cur = input.value.trim().toLowerCase();
+    list.innerHTML = items.length ? items.map((it, i) => `<li role="option" data-ci="${i}" class="${it.name.toLowerCase() === cur ? "current" : ""}">
+        ${it.name === "none" && !it.custom ? '<span class="thumb xs" aria-hidden="true">—</span>' : ctx.thumb(it, "xs")}
+        <span>${ctx.esc(it.name)}</span>${it.hint ? `<span class="combo-hint">${ctx.esc(it.hint)}</span>` : ""}</li>`).join("")
+      : '<li class="combo-empty">No matches. Whatever you type is kept.</li>';
+    input.closest(".cslot").appendChild(list);
+    input.setAttribute("aria-expanded", "true");
+    combo = { input, list, items, active: -1 };
+    const at = list.querySelector(".current");
+    if (at) at.scrollIntoView({ block: "nearest" });
+  }
+  function comboClose() {
+    if (!combo) return;
+    combo.list.remove();
+    combo.input.setAttribute("aria-expanded", "false");
+    combo = null;
+  }
+  function comboPick(i) {
+    const { input, items } = combo;
+    input.value = items[i].name;
+    if (draft) draft.slots[input.dataset.cslot] = input.value;
+    comboClose();
+  }
+  function comboMove(dir) {
+    const lis = combo.list.querySelectorAll("[data-ci]");
+    if (!lis.length) return;
+    combo.active = (combo.active + dir + lis.length) % lis.length;
+    lis.forEach((li, i) => li.classList.toggle("active", i === combo.active));
+    lis[combo.active].scrollIntoView({ block: "nearest" });
+  }
+
   // ---------- events (bound once) ----------
   let bound = false;
   function bind(main) {
@@ -491,8 +543,26 @@ window.WukongCommunity = (() => {
       const t = e.target;
       if (t.dataset.cm) { changeMeta[t.dataset.cm] = t.value; return; }
       if (!draft || !t.closest("#submit-form")) return;
-      if (t.dataset.cslot) draft.slots[t.dataset.cslot] = t.value;
+      if (t.dataset.cslot) { draft.slots[t.dataset.cslot] = t.value; comboOpen(t, true); }
       else if (t.dataset.cf && t.dataset.cf !== "from" && t.dataset.cf !== "website") draft[t.dataset.cf] = t.value;
+    });
+    main.addEventListener("focusin", e => { if (e.target.dataset && e.target.dataset.cslot) comboOpen(e.target, false); });
+    main.addEventListener("focusout", e => { if (combo && e.target === combo.input) comboClose(); });
+    main.addEventListener("mousedown", e => {
+      if (!combo) return;
+      const li = e.target.closest(".combo-list [data-ci]");
+      if (li) { e.preventDefault(); comboPick(+li.dataset.ci); }
+      else if (e.target === combo.input) comboOpen(combo.input, false);
+    });
+    main.addEventListener("keydown", e => {
+      const t = e.target;
+      if (!t.dataset || !t.dataset.cslot) return;
+      if (!combo && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); return comboOpen(t, false); }
+      if (!combo) return;
+      if (e.key === "ArrowDown") { e.preventDefault(); comboMove(1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); comboMove(-1); }
+      else if (e.key === "Enter" && combo.active >= 0) { e.preventDefault(); comboPick(combo.active); }
+      else if (e.key === "Escape" || e.key === "Tab") comboClose();
     });
     main.addEventListener("toggle", e => { if (e.target.classList && e.target.classList.contains("archive")) archiveOpen = e.target.open; }, true);
     main.addEventListener("change", e => {

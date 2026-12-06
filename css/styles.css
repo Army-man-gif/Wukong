@@ -302,7 +302,13 @@ table.compare { width: 100%; border-collapse: collapse; background: var(--panel)
   background: var(--bg2); color: var(--text, inherit); border: 1px solid var(--line); border-radius: 6px; padding: 7px 8px; font: inherit; font-size: 13px; }
 .community .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .cslots { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
-.cslot { display: flex; flex-direction: column; gap: 3px; }
+.cslot { display: flex; flex-direction: column; gap: 3px; position: relative; }
+.combo-list { position: absolute; top: 100%; left: 0; z-index: 30; min-width: 100%; width: max-content; max-width: 320px; max-height: 280px; overflow-y: auto; margin: 2px 0 0; padding: 4px; list-style: none; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
+.combo-list li { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+.combo-list li:hover, .combo-list li.active { background: var(--line); }
+.combo-list li.current { outline: 1px solid var(--line); }
+.combo-list .combo-hint { margin-left: auto; padding-left: 8px; font-size: 11px; color: var(--muted); }
+.combo-list .combo-empty { cursor: default; color: var(--muted); }
 .cslot .slot-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
 .community-foot { display: flex; gap: 10px; align-items: center; justify-content: flex-end; position: sticky; bottom: 0; padding: 10px 0; background: linear-gradient(transparent, var(--bg) 40%); }
 .community-foot #submit-msg { margin-right: auto; }

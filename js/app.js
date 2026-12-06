@@ -627,6 +627,7 @@
     main.innerHTML = `<div class="cards">${state.loadouts.map(l => {
       const w = F(l)["weapon.0"];
       const n = Object.values(F(l)).filter(Boolean).length;
+      const na = naEmpty(l.phases[l.phases.length - 1]);
       return `<article class="card" style="--accent:${esc(l.color)}" data-id="${l.id}" tabindex="0">
         <h3><span>${esc(l.name)}</span>${l.id === state.equippedId ? '<span class="equipped-badge">★</span>' : ""}</h3>
         <div class="hero">${thumb(w)}<div><div>${w ? esc(w.name) : '<span style="color:var(--muted)">No staff</span>'}</div>
