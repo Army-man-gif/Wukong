@@ -31,7 +31,7 @@
             "Equip the setup gear below (check the curio line-up).",
             "Use the Incense Trail Talisman to trigger the Preservation Orb glitch.",
             "Swap the Preservation Orb for a second Back Scratcher.",
-            "Optional: pop a Stamina Enhancing Pill and a Mana Enhancing Pill.",
+            "Optional: pop a Tonifying Decoction and a Essence Decoction.",
             "Cast Spell Binder.",
             "Go to the next phase: swap to the attack gear."
           ],
@@ -74,8 +74,8 @@
               "none"
             ],
             "consumable": [
-              "Stamina Enhancing Pill",
-              "Mana Enhancing Pill",
+              "Tonifying Decoction",
+              "Essence Decoction",
               "none",
               "none"
             ]
@@ -258,7 +258,7 @@
             "Equip the setup gear below (check the curio line-up).",
             "Use the Incense Trail Talisman to trigger the Preservation Orb glitch.",
             "Swap the Preservation Orb for another Back Scratcher.",
-            "Optional: pop a Stamina Enhancing Pill and a Mana Enhancing Pill.",
+            "Optional: pop a Tonifying Decoction and a Essence Decoction.",
             "Cast Spell Binder.",
             "Go to the next phase: swap to the attack gear."
           ],
@@ -299,8 +299,8 @@
               "none"
             ],
             "consumable": [
-              "Stamina Enhancing Pill",
-              "Mana Enhancing Pill",
+              "Tonifying Decoction",
+              "Essence Decoction",
               "none",
               "none"
             ]
@@ -979,7 +979,7 @@
             "Equip the setup gear below (check the curio line-up).",
             "Use the Incense Trail Talisman to trigger the Preservation Orb glitch.",
             "Swap the Preservation Orb for a second Back Scratcher.",
-            "Optional: pop a Stamina Enhancing Pill and a Mana Enhancing Pill.",
+            "Optional: pop a Tonifying Decoction and a Essence Decoction.",
             "Cast Spell Binder.",
             "Go to the next phase: swap to the attack gear."
           ],
@@ -1022,8 +1022,8 @@
               "none"
             ],
             "consumable": [
-              "Stamina Enhancing Pill",
-              "Mana Enhancing Pill",
+              "Tonifying Decoction",
+              "Essence Decoction",
               "none",
               "none"
             ]
@@ -1107,23 +1107,7 @@
       ]
     }
   ],
-  "customItems": [
-    {
-      "name": "Stamina Enhancing Pill",
-      "cat": "consumable",
-      "img": ""
-    },
-    {
-      "name": "Mana Enhancing Pill",
-      "cat": "consumable",
-      "img": ""
-    },
-    {
-      "name": "Incense Trail Talisman",
-      "cat": "keyitem",
-      "img": ""
-    }
-  ],
+  "customItems": [],
   "imageOverrides": {},
   "itemGates": {
     "Envious Tongue": {
