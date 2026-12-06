@@ -49,14 +49,6 @@ if (-not $SupabaseUrl) {
 }
 $SupabaseUrl = ($SupabaseUrl.TrimEnd("/") -replace "/rest/v1$", "")
 
-# --- service_role key ---
-if (-not $ServiceRoleKey) {
-  $secure = Read-Host "Supabase service_role key (Project Settings > API)" -AsSecureString
-  $ServiceRoleKey = [Runtime.InteropServices.Marshal]::PtrToStringAuto(
-    [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure))
-}
-if (-not $ServiceRoleKey) { throw "No service_role key given." }
-
 # --- token ---
 if (-not $Token) {
   $bytes = New-Object byte[] 32
@@ -64,22 +56,42 @@ if (-not $Token) {
   $Token = -join ($bytes | ForEach-Object { $_.ToString("x2") })
 }
 if ($Token.Length -lt 24) { throw "The token must be at least 24 characters." }
-
-# --- 1. Supabase ---
-Write-Host "Saving the token in Supabase ($SupabaseUrl)..."
-$headers = @{ apikey = $ServiceRoleKey; Authorization = "Bearer $ServiceRoleKey" }
 $body = @{ new_token = $Token } | ConvertTo-Json
-try {
-  Invoke-RestMethod -Method Post -Uri "$SupabaseUrl/rest/v1/rpc/set_admin_token" -Headers $headers `
-    -ContentType "application/json" -Body $body | Out-Null
-} catch {
-  $msg = $_.ErrorDetails.Message
-  if ($msg -match "set_admin_token") {
-    throw "Supabase doesn't have set_admin_token yet. Run supabase/setup.sql in the SQL Editor once, then try again."
+
+# --- 1. Supabase: ask for the service_role key, and ask again if Supabase rejects it ---
+while ($true) {
+  if (-not $ServiceRoleKey) {
+    $secure = Read-Host "Supabase service_role key (Project Settings > API)" -AsSecureString
+    $ServiceRoleKey = "$([Runtime.InteropServices.Marshal]::PtrToStringAuto(
+      [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)))".Trim()
+    if (-not $ServiceRoleKey) { Write-Host "  Nothing was pasted. Try again." -ForegroundColor Red; continue }
   }
-  throw "Supabase refused it: $msg $($_.Exception.Message)"
+
+  Write-Host "Saving the token in Supabase ($SupabaseUrl)..."
+  $headers = @{ apikey = $ServiceRoleKey; Authorization = "Bearer $ServiceRoleKey" }
+  try {
+    Invoke-RestMethod -Method Post -Uri "$SupabaseUrl/rest/v1/rpc/set_admin_token" -Headers $headers `
+      -ContentType "application/json" -Body $body | Out-Null
+    Write-Host "  Saved." -ForegroundColor Green
+    break
+  } catch {
+    $msg = "$($_.ErrorDetails.Message)"
+    $status = 0
+    try { $status = [int]$_.Exception.Response.StatusCode } catch { }
+    if ($msg -match "Invalid API key|invalid JWT|JWSError|No API key" -or $status -eq 401) {
+      Write-Host "  Supabase rejected that service_role key: it isn't a valid key for this project." -ForegroundColor Red
+      Write-Host "  Copy the service_role (secret) key from Project Settings > API and paste it again."
+    } elseif ($msg -match "permission denied|42501" -or $status -eq 403) {
+      Write-Host "  Supabase accepted the key but it isn't the service_role key (it looks like the anon/public one)." -ForegroundColor Red
+      Write-Host "  Use the service_role (secret) key from Project Settings > API."
+    } elseif ($msg -match "set_admin_token|PGRST202" -or $status -eq 404) {
+      throw "Supabase doesn't have set_admin_token yet. Run supabase/setup.sql in the SQL Editor once, then try again."
+    } else {
+      throw "Supabase refused it: $msg $($_.Exception.Message)"
+    }
+    $ServiceRoleKey = $null
+  }
 }
-Write-Host "  Saved." -ForegroundColor Green
 
 # --- 2. GitHub secret ---
 if (-not $SkipGitHub) {
@@ -106,9 +118,14 @@ if (-not $SkipGitHub) {
       Write-Host ""
       Write-Host "Sign in to GitHub so the script can update the secret." -ForegroundColor Yellow
       Write-Host "Copy the one-time code it shows, press Enter, and approve it in the browser."
-      gh auth login --hostname github.com --git-protocol https --web
-      cmd /c "gh auth status >nul 2>&1"
-      if ($LASTEXITCODE -ne 0) { throw "GitHub sign-in didn't finish" }
+      while ($true) {
+        gh auth login --hostname github.com --git-protocol https --web
+        cmd /c "gh auth status >nul 2>&1"
+        if ($LASTEXITCODE -eq 0) { break }
+        Write-Host "  GitHub sign-in didn't finish (the code wasn't approved, or the browser was closed)." -ForegroundColor Red
+        $again = Read-Host "  Try signing in to GitHub again? (Y/n)"
+        if ($again -match "^n") { throw "GitHub sign-in was skipped" }
+      }
     }
   }
   if (Get-Command gh -ErrorAction SilentlyContinue) {
