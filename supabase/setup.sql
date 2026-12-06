@@ -3,7 +3,8 @@
 -- already made: missing columns are added and the table's old policies are replaced.
 --
 -- Rules:
---   * Anyone (the public anon key) can INSERT a build, and only as status 'pending'.
+--   * Anyone (the public anon key) can INSERT a suggestion (new build, edit or removal), and
+--     only as status 'pending'. Nothing changes on the site until you approve it.
 --   * Reading and updating rows needs the admin token, sent as the "x-admin-token" request
 --     header. The token is stored in private.admin_token, which the anon key can't read.
 
@@ -22,7 +23,11 @@ alter table public.pending_builds
   add column if not exists build       jsonb not null default '{}'::jsonb,
   add column if not exists status      text not null default 'pending',
   add column if not exists reviewed_at timestamptz,
-  add column if not exists merged_at   timestamptz;
+  add column if not exists merged_at   timestamptz,
+  -- what the submission asks for: a new build, an edit to an existing one, or removing one
+  add column if not exists kind        text not null default 'create',
+  add column if not exists target_id   text,
+  add column if not exists reason      text not null default '';
 
 -- Columns left over from an older version of this table must not block inserts:
 -- make any NOT NULL column this app doesn't fill optional (no data is changed).
@@ -33,7 +38,7 @@ begin
     select column_name from information_schema.columns
     where table_schema = 'public' and table_name = 'pending_builds' and is_nullable = 'NO'
       and column_default is null
-      and column_name not in ('id', 'created_at', 'name', 'tags', 'notes', 'submitter', 'build', 'status')
+      and column_name not in ('id', 'created_at', 'name', 'tags', 'notes', 'submitter', 'build', 'status', 'kind', 'reason')
   loop
     execute format('alter table public.pending_builds alter column %I drop not null', col.column_name);
   end loop;
@@ -48,6 +53,9 @@ alter table public.pending_builds add constraint pending_builds_limits check (
   and char_length(submitter) <= 60
   and octet_length(build::text) <= 20000
   and status in ('pending', 'approved', 'rejected', 'merged')
+  and kind in ('create', 'edit', 'delete')
+  and (kind = 'create' or char_length(coalesce(target_id, '')) between 1 and 80)
+  and char_length(reason) <= 1000
 ) not valid;
 
 -- The admin token lives in a schema the API doesn't expose.

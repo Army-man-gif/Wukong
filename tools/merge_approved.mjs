@@ -1,13 +1,15 @@
-// Merge approved community builds from Supabase into data/loadouts.json.
+// Apply approved community suggestions from Supabase to data/loadouts.json.
 // Run by .github/workflows/approve-build.yml. Node 20+, no dependencies.
 //
-//   node tools/merge_approved.mjs merge   append approved rows to data/loadouts.json
-//   node tools/merge_approved.mjs mark    mark rows already in loadouts.json as "merged"
+//   node tools/merge_approved.mjs merge   apply approved rows (new builds, edits, removals)
+//   node tools/merge_approved.mjs mark    mark the rows the merge step handled as "merged"
 //
 // Needs SUPABASE_URL, SUPABASE_ANON_KEY and SUPABASE_ADMIN_TOKEN in the environment.
-import { readFileSync, writeFileSync } from "node:fs";
+// MERGED_IDS_FILE (default .merged-ids.json) passes the handled row ids from merge to mark.
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
 
 const FILE = "data/loadouts.json";
+const IDS_FILE = process.env.MERGED_IDS_FILE || ".merged-ids.json";
 const SLOTS = { weapon: 1, headgear: 1, chest: 1, arms: 1, legs: 1, gourd: 1, drink: 1, soak: 4, curio: 5,
   vessel: 1, spirit: 1, transformation: 1, spell: 4, relic: 6, keyitem: 2, consumable: 4 };
 const COLORS = ["#d6a84a", "#b5382d", "#5f8fbf", "#6fae6a", "#9a6fc4", "#c97a3a", "#3fb5a8"];
@@ -31,16 +33,27 @@ async function approvedRows() {
   return res.json();
 }
 
+// ---------- cleaning: only known fields, plain text, sane sizes ----------
 const str = (v, max) => (typeof v === "string" ? v : v == null ? "" : String(v)).replace(/[\u0000-\u001f]/g, " ").trim().slice(0, max);
+const lines = (v, n, max) => (Array.isArray(v) ? v : str(v, n * max).split("\n")).map(x => str(x, max)).filter(Boolean).slice(0, n);
 
-// Keep only known slot types and plain item names; anything else is dropped.
+function cleanItem(x) {
+  if (x == null) return null;
+  if (typeof x === "object") {
+    const name = str(x.name, 80);
+    if (!name) return null;
+    return x.relevant === false ? { name, relevant: false } : name;
+  }
+  return str(x, 80) || null;
+}
+
 function cleanSlots(slots) {
   const out = {};
   for (const [cat, n] of Object.entries(SLOTS)) {
     const v = slots && slots[cat];
     if (v == null) continue;
-    const list = (Array.isArray(v) ? v : n > 1 && str(v, 80).toLowerCase() === "none" ? Array(n).fill("none") : [v])
-      .slice(0, n).map(x => (x == null ? null : str(x, 80) || null));
+    const list = (Array.isArray(v) ? v : n > 1 && typeof v === "string" && str(v, 80).toLowerCase() === "none" ? Array(n).fill("none") : [v])
+      .slice(0, n).map(cleanItem);
     while (list.length && list[list.length - 1] === null) list.pop();
     if (list.length) out[cat] = n === 1 ? list[0] : list;
   }
@@ -56,6 +69,37 @@ function cleanGating(g) {
   return Object.keys(out).length ? out : undefined;
 }
 
+function cleanBuild(b, row) {
+  b = b && typeof b === "object" ? b : {};
+  const l = {
+    name: str(b.name || row.name, 80) || "Community build",
+    color: /^#[0-9a-f]{6}$/i.test(b.color || "") ? b.color : COLORS[Math.floor(Math.random() * COLORS.length)],
+    tags: (Array.isArray(b.tags) ? b.tags : row.tags || []).map(t => str(t, 24)).filter(Boolean).slice(0, 12),
+    notes: lines(b.notes ?? row.notes, 40, 500),
+  };
+  const gating = cleanGating(b.gating);
+  if (gating) l.gating = gating;
+  if (Array.isArray(b.phases) && b.phases.length) {
+    l.phases = b.phases.slice(0, 6).map((p, i) => {
+      const ph = { name: str(p && p.name, 40) || `Phase ${i + 1}`, steps: lines(p && p.steps, 30, 300), notes: lines(p && p.notes, 20, 500), slots: cleanSlots(p && p.slots) };
+      const pg = cleanGating(p && p.gating);
+      if (pg) ph.gating = pg;
+      return ph;
+    });
+  } else {
+    l.slots = cleanSlots(b.slots);
+  }
+  l.alternatives = (Array.isArray(b.alternatives) ? b.alternatives : []).slice(0, 40)
+    .filter(a => a && SLOTS[a.slot] && str(a.item, 80))
+    .map(a => {
+      const out = { slot: a.slot, item: str(a.item, 80) };
+      if (a.group) out.group = str(a.group, 60);
+      if (a.note) out.note = str(a.note, 200);
+      return out;
+    });
+  return l;
+}
+
 function slugify(name, taken) {
   const root = str(name, 60).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "community-build";
   let id = root, i = 2;
@@ -64,56 +108,66 @@ function slugify(name, taken) {
   return id;
 }
 
-function toLoadout(row, taken) {
-  const b = row.build || {};
-  const now = Date.now();
-  const notes = Array.isArray(b.notes) ? b.notes : str(row.notes, 4000).split("\n");
-  const l = {
-    id: slugify(b.name || row.name, taken),
-    name: str(b.name || row.name, 80) || "Community build",
-    color: COLORS[Math.floor(Math.random() * COLORS.length)],
-    created: now,
-    updated: now,
-    tags: (Array.isArray(b.tags) ? b.tags : row.tags || []).map(t => str(t, 24)).filter(Boolean).slice(0, 12),
-    notes: notes.map(x => str(x, 500)).filter(Boolean).slice(0, 40),
-    slots: cleanSlots(b.slots),
-    alternatives: [],
-    community: { submissionId: row.id, submitted: row.created_at },
-  };
-  const by = str(row.submitter, 60);
-  if (by) l.community.submittedBy = by;
-  const gating = cleanGating(b.gating);
-  if (gating) l.gating = gating;
-  return l;
-}
-
+// ---------- applying ----------
 const readData = () => JSON.parse(readFileSync(FILE, "utf8"));
-const mergedIds = data => new Set((data.loadouts || []).map(l => l.community && l.community.submissionId).filter(Boolean));
+
+function apply(data, row, taken) {
+  const kind = row.kind || "create";
+  const now = Date.now();
+  const list = data.loadouts;
+  if (kind === "create") {
+    if (list.some(l => l.community && l.community.submissionId === row.id)) return "already added";
+    const b = cleanBuild(row.build, row);
+    const l = { id: slugify(b.name, taken), ...b, created: now, updated: now, community: { submissionId: row.id, submitted: row.created_at } };
+    const by = str(row.submitter, 60);
+    if (by) l.community.submittedBy = by;
+    list.push(l);
+    return `added "${l.name}" as ${l.id}`;
+  }
+  const i = list.findIndex(l => l.id === row.target_id);
+  if (i < 0) return `skipped: no build with id "${row.target_id}"`;
+  if (kind === "delete") {
+    const [gone] = list.splice(i, 1);
+    if (data.equipped === gone.id) data.equipped = list[0] ? list[0].id : null;
+    return `removed "${gone.name}"`;
+  }
+  if (kind === "edit") {
+    const old = list[i];
+    const b = cleanBuild(row.build, row);
+    const next = { id: old.id, ...b, created: old.created || now, updated: now };
+    next.community = { ...(old.community || {}), lastEditSubmission: row.id };
+    list[i] = next;
+    return `updated "${next.name}"`;
+  }
+  return `skipped: unknown kind "${kind}"`;
+}
 
 async function merge() {
   const rows = await approvedRows();
   const data = readData();
-  const done = mergedIds(data);
-  const taken = new Set((data.loadouts || []).map(l => l.id));
-  const fresh = rows.filter(r => !done.has(r.id));
-  for (const r of fresh) data.loadouts.push(toLoadout(r, taken));
-  if (fresh.length) writeFileSync(FILE, JSON.stringify(data, null, 2) + "\n");
-  console.log(`Approved rows: ${rows.length}, newly added: ${fresh.length}`);
-  for (const r of fresh) console.log(`  + ${r.name} (${r.id})`);
+  const taken = new Set(data.loadouts.map(l => l.id));
+  const before = JSON.stringify(data);
+  const handled = [];
+  for (const r of rows) {
+    console.log(`  ${r.kind || "create"} ${r.id}: ${apply(data, r, taken)}`);
+    handled.push(r.id);
+  }
+  if (JSON.stringify(data) !== before) writeFileSync(FILE, JSON.stringify(data, null, 2) + "\n");
+  writeFileSync(IDS_FILE, JSON.stringify(handled));
+  console.log(`Approved rows handled: ${handled.length}`);
 }
 
-// Only after the commit is pushed: flip rows that are now in loadouts.json to "merged".
+// Only after the commit is pushed: flip the rows the merge step handled to "merged".
 async function mark() {
-  const done = mergedIds(readData());
-  const rows = (await approvedRows()).filter(r => done.has(r.id));
-  for (const r of rows) {
-    const res = await fetch(`${base}?id=eq.${encodeURIComponent(r.id)}`, {
+  const ids = existsSync(IDS_FILE) ? JSON.parse(readFileSync(IDS_FILE, "utf8")) : [];
+  for (const id of ids) {
+    const res = await fetch(`${base}?id=eq.${encodeURIComponent(id)}&status=eq.approved`, {
       method: "PATCH", headers: { ...headers, Prefer: "return=minimal" },
       body: JSON.stringify({ status: "merged", merged_at: new Date().toISOString() }),
     });
-    if (!res.ok) throw new Error(`Supabase ${res.status} marking ${r.id}: ${await res.text()}`);
+    if (!res.ok) throw new Error(`Supabase ${res.status} marking ${id}: ${await res.text()}`);
   }
-  console.log(`Marked merged: ${rows.length}`);
+  console.log(`Marked merged: ${ids.length}`);
 }
 
 const mode = process.argv[2];

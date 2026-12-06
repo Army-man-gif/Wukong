@@ -35,6 +35,8 @@ jobs:
           mkdir _site
           cp -r index.html css js data images _site/
           touch _site/.nojekyll
+          # Stamp this commit on the script/style links so browsers load the new files, not a cached copy.
+          sed -i "s/?v=[0-9A-Za-z]*/?v=${GITHUB_SHA::8}/g" _site/index.html
 
       - name: Upload the site
         uses: actions/upload-pages-artifact@v5

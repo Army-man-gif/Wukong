@@ -315,3 +315,15 @@ table.compare { width: 100%; border-collapse: collapse; background: var(--panel)
 .sub-items { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; }
 .sub-notes { white-space: pre-wrap; font-size: 13px; }
 .views .admin-tab { opacity: .6; }
+
+/* Review queue: change kinds, change list, diffs */
+.kind { font-size: 10px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; flex: none; }
+.kind-create { background: #1f3320; color: #8fd48a; border: 1px solid #355a33; }
+.kind-edit { background: #2d2614; color: var(--gold); border: 1px solid #5a4220; }
+.kind-delete { background: #3a1a17; color: #f08a7e; border: 1px solid #6a2a24; }
+.change-list { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.change { display: flex; gap: 10px; align-items: flex-start; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg2); cursor: pointer; }
+.change-body { display: flex; flex-direction: column; gap: 2px; }
+.diff { margin: 4px 0 0; padding-left: 18px; font-size: 13px; }
+.sub-reason { margin: 0; font-style: italic; color: var(--muted); }
+.changes .community-foot { position: static; background: none; }

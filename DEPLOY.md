@@ -52,12 +52,14 @@ python tools/fetch_wiki.py
 
 ## Community submissions (Supabase)
 
-Visitors can send a build from the **Submit a build** tab without an account. Submissions land in a Supabase table; you approve or reject them in the **Admin** tab, and a GitHub Action copies approved builds into `data/loadouts.json` and republishes the site.
+Every change to the shared builds goes through review. On the public site, visitors can edit, add and delete builds in the editor as usual, but that only changes their own browser copy. The **Submit for review** tab lists those changes (new build / edit / remove) and sends the ones they tick to a Supabase table, with an optional reason. It also has a form for typing a new build in from scratch. You approve or reject each one in the **Admin** tab (edits show exactly which slots and fields changed), and a GitHub Action applies approved ones to `data/loadouts.json` and republishes the site.
+
+When you run the app locally with `start.bat` you edit `loadouts.json` directly; that is the owner path and skips review.
 
 ```
-visitor ──submit──▶ Supabase pending_builds (status: pending)
+visitor ──submit──▶ Supabase pending_builds (kind: create / edit / delete, status: pending)
 you (Admin tab) ──approve──▶ status: approved
-GitHub Action (every 5 min) ──▶ appends to data/loadouts.json, commits, redeploys ──▶ status: merged
+GitHub Action (every 5 min) ──▶ adds / updates / removes in data/loadouts.json, commits, redeploys ──▶ status: merged
 ```
 
 ### 1. Supabase URL and anon key
