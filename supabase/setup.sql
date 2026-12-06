@@ -111,10 +111,74 @@ create policy "admin reads" on public.pending_builds
 create policy "admin updates" on public.pending_builds
   for update to anon, authenticated using (public.is_admin()) with check (public.is_admin());
 
--- No delete policy: rejected rows stay for the record (delete them in the dashboard if you like).
+-- No delete policy: rejected rows stay for the record. The Admin tab moves them to its Archive
+-- section 6 hours after rejection, where they can be restored (delete them in the dashboard if you like).
 
 revoke all on public.pending_builds from anon, authenticated;
 grant insert, select, update on public.pending_builds to anon, authenticated;
+
+-- ---------- Bot detection ----------
+-- Each submission records a short hash of the sender's IP address (never the address itself).
+-- Someone who sends 5 or more separate submissions within 10 seconds is stopped:
+--   * that burst is kept for review with flagged = true, so it shows up in the Admin tab with a
+--     "flagged: rapid submissions" warning, and
+--   * for the next 10 minutes anything else they send is dropped and only counted, in
+--     blocked_attempts on their flagged row.
+-- Sending lots of builds is fine: ticking 20 changes and sending them at once is one submission.
+-- "Not a bot" in the Admin tab clears the flag and lifts the block.
+alter table public.pending_builds
+  add column if not exists source           text    not null default '',
+  add column if not exists flagged          boolean not null default false,
+  add column if not exists flag_reason      text    not null default '',
+  add column if not exists blocked_attempts int     not null default 0;
+create index if not exists pending_builds_source_idx on public.pending_builds (source, created_at desc);
+
+create or replace function public.pending_builds_guard() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare
+  hdrs json := coalesce(nullif(current_setting('request.headers', true), ''), '{}')::json;
+  ip text;
+  recent int;
+  alert uuid;
+begin
+  -- Visitors can't choose these.
+  new.created_at := now();
+  new.flagged := false;
+  new.flag_reason := '';
+  new.blocked_attempts := 0;
+  ip := coalesce(nullif(hdrs ->> 'cf-connecting-ip', ''),
+                 nullif(trim(split_part(coalesce(hdrs ->> 'x-forwarded-for', ''), ',', 1)), ''),
+                 nullif(hdrs ->> 'x-real-ip', ''));
+  new.source := case when ip is null then '' else left(md5('wukong:' || ip), 12) end;
+  -- Rows added in the dashboard, or a request with no address, aren't checked.
+  if ip is null then return new; end if;
+
+  -- Already stopped in the last 10 minutes: drop this one and count it.
+  -- (created_at <> now() leaves out rows from this same request.)
+  select id into alert from public.pending_builds
+   where source = new.source and flagged and created_at > now() - interval '10 minutes' and created_at <> now()
+   order by created_at desc limit 1;
+  if alert is not null then
+    update public.pending_builds set blocked_attempts = blocked_attempts + 1 where id = alert;
+    return null;
+  end if;
+
+  -- Separate submissions (requests) from this sender in the last 10 seconds.
+  select count(distinct created_at) into recent from public.pending_builds
+   where source = new.source and created_at > now() - interval '10 seconds' and created_at <> now();
+  if recent >= 4 then
+    new.flagged := true;
+    new.flag_reason := format('%s submissions in under 10 seconds', recent + 1);
+    update public.pending_builds set flagged = true, flag_reason = 'part of a rapid burst'
+     where source = new.source and created_at > now() - interval '10 seconds' and created_at <> now() and not flagged;
+  end if;
+  return new;
+end $$;
+revoke all on function public.pending_builds_guard() from public, anon, authenticated;
+
+drop trigger if exists pending_builds_guard on public.pending_builds;
+create trigger pending_builds_guard before insert on public.pending_builds
+  for each row execute function public.pending_builds_guard();
 
 -- Finally, set your admin token (any long random string, at least 24 characters).
 -- Replace the text below, run it, and use the same value for the GitHub secret SUPABASE_ADMIN_TOKEN:

@@ -129,6 +129,13 @@ Until the secrets exist, the workflow runs and exits without doing anything.
 
 After the Action commits, run `git pull` before editing `loadouts.json` locally.
 
+### Bots and the Archive
+
+- **Bot detection:** someone who sends 5 or more separate submissions within 10 seconds is stopped. That burst still reaches the Admin tab, marked **⚠ flagged: rapid submissions** with a red alert at the top, and anything else they send in the next 10 minutes is dropped and counted ("37 later submissions from this sender were blocked"). Approve or reject flagged ones as usual, or press **Not a bot** to clear the flag and lift the block. Sending lots of builds at once is fine: ticking 20 changes and sending them together is one submission. The check runs in the database (`supabase/setup.sql`, "Bot detection"), so it also catches scripts that skip the website; senders are told apart by a short hash of their IP address, never the address itself.
+- **Archive:** rejected submissions stay under **Rejected** for 6 hours, then move to the **Archive** section at the bottom of the Admin tab. From there, **Back to pending** or **Approve** brings one back.
+
+Both need the latest `supabase/setup.sql`: if you set up before they existed, run it again in the SQL Editor.
+
 ### Optional: merge straight away with a Supabase webhook
 
 Instead of waiting for the 5-minute schedule, Supabase can poke GitHub when a row changes:

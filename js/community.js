@@ -18,6 +18,10 @@ window.WukongCommunity = (() => {
   const SENT_KEY = "wukong-sent-changes";      // change signature -> time sent, so sent ones don't show again
   const NG_LABELS = ["NG", "NG+1", "NG+2", "NG+3"];
   const KIND_LABEL = { create: "New build", edit: "Edit", delete: "Remove" };
+  const ARCHIVE_AFTER = 6 * 3600_000;          // rejected rows leave the main view 6 hours after rejection
+  // Client-side speed check (the database does the real one, see supabase/setup.sql "Bot detection").
+  const BURST_KEY = "wukong-submit-times";
+  const BURST_N = 5, BURST_MS = 10_000, BURST_LOCK_MS = 10 * 60_000;
 
   const configured = () => CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && !/YOUR-|PASTE/.test(CFG.SUPABASE_URL + CFG.SUPABASE_ANON_KEY);
   // Admin sign-in lives only in this page's memory and is wiped whenever you leave the Admin tab,
@@ -48,6 +52,7 @@ window.WukongCommunity = (() => {
   let draft = null;        // new-build form contents, kept while switching tabs
   let adminRows = null;    // last loaded submissions
   let adminMsg = "";
+  let archiveOpen = false;
   let published = null;    // { byId: Map(id -> file-format loadout) } from the deployed loadouts.json
   let publishedErr = "";
   let changeSel = {};      // change key -> checked
@@ -274,6 +279,21 @@ window.WukongCommunity = (() => {
 
   function cooldownLeft() { return 30_000 - (Date.now() - (+localStorage.getItem(COOLDOWN_KEY) || 0)); }
 
+  // Submit attempts in this browser (tries count too, not only successful sends). 5 within
+  // 10 seconds is faster than a person clicks: lock submitting for 10 minutes. The database
+  // flags the same burst for the Admin tab, so a script that skips this page is caught too.
+  function burstCheck() {
+    const now = Date.now();
+    let t;
+    try { t = JSON.parse(localStorage.getItem(BURST_KEY)) || {}; } catch { t = {}; }
+    if (t.lockedUntil > now) return Math.ceil((t.lockedUntil - now) / 60_000);
+    t.times = (t.times || []).filter(x => now - x < BURST_MS).concat(now);
+    if (t.times.length >= BURST_N) { t.lockedUntil = now + BURST_LOCK_MS; t.times = []; }
+    localStorage.setItem(BURST_KEY, JSON.stringify(t));
+    return t.lockedUntil > now ? Math.ceil(BURST_LOCK_MS / 60_000) : 0;
+  }
+  const burstMsg = mins => `Too many tries too fast, so submitting is paused for ${mins} minute${mins > 1 ? "s" : ""}. If you're a person, sorry: wait and try again.`;
+
   async function post(rows) {
     const res = await api("pending_builds", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify(rows) });
     if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 200)}`);
@@ -284,6 +304,8 @@ window.WukongCommunity = (() => {
     const msg = form.querySelector("#submit-msg");
     const d = draft;
     if (form.querySelector('[data-cf="website"]').value) return;   // bot filled the hidden field
+    const locked = burstCheck();
+    if (locked) { msg.textContent = burstMsg(locked); return; }
     if (!d.name.trim()) { msg.textContent = "Give the build a name."; return; }
     const filled = Object.values(d.slots).filter(v => v && v.trim() && v.trim().toLowerCase() !== "none").length;
     if (!filled) { msg.textContent = "Fill in at least one item."; return; }
@@ -304,6 +326,8 @@ window.WukongCommunity = (() => {
     const msg = document.querySelector("#changes-msg");
     const picked = localChanges().filter(c => changeSel[c.key]);
     if (!picked.length) return;
+    const locked = burstCheck();
+    if (locked) { msg.textContent = burstMsg(locked); return; }
     if (picked.length > 20) { msg.textContent = "That's a lot at once. Send 20 or fewer."; return; }
     if (cooldownLeft() > 0) { msg.textContent = "You just sent something. Give it a few seconds."; return; }
     btn.disabled = true;
@@ -349,6 +373,12 @@ window.WukongCommunity = (() => {
     }
     if (adminRows === null) { loadAdmin(); main.innerHTML = '<div class="community"><p class="hint">Loading submissions…</p></div>'; return; }
     const by = s => adminRows.filter(r => r.status === s);
+    const rejectedAt = r => new Date(r.reviewed_at || r.created_at).getTime();
+    const rejected = by("rejected");
+    const recentRejected = rejected.filter(r => Date.now() - rejectedAt(r) < ARCHIVE_AFTER);
+    const archived = rejected.filter(r => Date.now() - rejectedAt(r) >= ARCHIVE_AFTER).sort((a, b) => rejectedAt(b) - rejectedAt(a));
+    const flaggedOpen = adminRows.filter(r => r.flagged && r.status === "pending");
+    const blocked = adminRows.reduce((n, r) => n + (r.blocked_attempts || 0), 0);
     const section = (title, rows, actions) => `<section class="panel wide">
       <header><h3>${title} <span class="hint">(${rows.length})</span></h3></header>
       ${rows.length ? rows.map(r => rowHtml(r, actions)).join("") : '<p class="hint empty-panel">Nothing here.</p>'}
@@ -358,12 +388,17 @@ window.WukongCommunity = (() => {
         <h2>Review submissions</h2>
         <p class="hint">Approved suggestions are applied to loadouts.json by the GitHub Action within about 5 minutes, then marked merged.</p>
         ${adminMsg ? `<p class="status-inline">${esc(adminMsg)}</p>` : ""}
+        ${flaggedOpen.length ? `<p class="bot-alert">⚠ ${flaggedOpen.length} pending submission${flaggedOpen.length > 1 ? "s were" : " was"} sent at inhuman speed (possible bot)${blocked ? `, and ${blocked} more ${blocked > 1 ? "were" : "was"} blocked` : ""}. They're marked below: approve, reject, or press "Not a bot".</p>` : ""}
         <div class="row-btns"><button class="ghost" data-cact="reload">Refresh</button><button class="ghost" data-cact="logout">Lock</button></div>
       </header>
       ${section("Pending", by("pending"), ["approve", "reject", "try"])}
       ${section("Approved, waiting to merge", by("approved"), ["unapprove", "try"])}
-      ${section("Rejected", by("rejected"), ["restore"])}
+      ${section("Rejected <span class=\"hint\">(moves to the Archive 6 hours after rejection)</span>", recentRejected, ["restore"])}
       ${section("Merged", by("merged").slice(0, 20), [])}
+      <details class="panel wide archive" ${archiveOpen ? "open" : ""}>
+        <summary><h3>Archive: older rejections <span class="hint">(${archived.length})</span></h3></summary>
+        ${archived.length ? archived.map(r => rowHtml(r, ["restore", "approve"])).join("") : '<p class="hint empty-panel">Nothing archived yet.</p>'}
+      </details>
     </div>`;
   }
 
@@ -372,7 +407,8 @@ window.WukongCommunity = (() => {
     const kind = r.kind || "create";
     const b = r.build || {};
     const pub = r.target_id && published ? published.byId.get(r.target_id) : null;
-    const labels = { approve: "Approve", reject: "Reject", unapprove: "Back to pending", restore: "Back to pending", try: "Copy to my loadouts" };
+    const labels = { approve: "Approve", reject: "Reject", unapprove: "Back to pending", restore: "Back to pending", try: "Copy to my loadouts", unflag: "Not a bot" };
+    if (r.flagged && !actions.includes("unflag") && actions.length) actions = [...actions, "unflag"];
     let body = "";
     if (kind === "edit") {
       body = pub
@@ -396,10 +432,12 @@ window.WukongCommunity = (() => {
       <div class="sub-head">
         <span class="kind kind-${kind}">${KIND_LABEL[kind] || kind}</span>
         <h4>${esc(r.name)}</h4>
-        <span class="hint">${new Date(r.created_at).toLocaleString()}${r.submitter ? ` · by ${esc(r.submitter)}` : ""}</span>
+        ${r.flagged ? `<span class="kind kind-flag" title="${esc(r.flag_reason || "")}">⚠ flagged: rapid submissions</span>` : ""}
+        <span class="hint">${new Date(r.created_at).toLocaleString()}${r.submitter ? ` · by ${esc(r.submitter)}` : ""}${r.source ? ` · sender #${esc(r.source.slice(0, 6))}` : ""}${r.status === "rejected" && r.reviewed_at ? ` · rejected ${new Date(r.reviewed_at).toLocaleString()}` : ""}</span>
         <span class="spacer"></span>
         ${actions.filter(a => a !== "try" || kind !== "delete").map(a => `<button class="${a === "approve" ? "primary" : a === "reject" ? "danger" : "ghost"} small" data-cact="${a}">${labels[a]}</button>`).join("")}
       </div>
+      ${r.flagged ? `<p class="bot-note">Possible bot: ${esc(r.flag_reason || "rapid submissions")}.${r.blocked_attempts ? ` ${r.blocked_attempts} later submission${r.blocked_attempts > 1 ? "s" : ""} from this sender ${r.blocked_attempts > 1 ? "were" : "was"} blocked.` : ""}</p>` : ""}
       ${r.reason ? `<p class="sub-reason">“${esc(r.reason)}”</p>` : ""}
       ${body}
     </article>`;
@@ -409,7 +447,7 @@ window.WukongCommunity = (() => {
     adminMsg = "";
     try {
       await loadPublished(true);
-      const res = await api("pending_builds?select=*&order=created_at.desc&limit=200", {}, true);
+      const res = await api("pending_builds?select=*&order=created_at.desc&limit=500", {}, true);
       if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 200)}`);
       adminRows = await res.json();
       if (!adminRows.length) adminMsg = "No submissions yet. (If you expected some, check the admin token: a wrong token also shows an empty list.)";
@@ -421,7 +459,9 @@ window.WukongCommunity = (() => {
   }
 
   async function setStatus(id, status) {
-    const body = { status, reviewed_at: status === "pending" ? null : new Date().toISOString() };
+    return patchRow(id, { status, reviewed_at: status === "pending" ? null : new Date().toISOString() });
+  }
+  async function patchRow(id, body) {
     const res = await api(`pending_builds?id=eq.${encodeURIComponent(id)}`, { method: "PATCH", headers: { Prefer: "return=representation" }, body: JSON.stringify(body) }, true);
     if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 200)}`);
     const rows = await res.json();
@@ -454,6 +494,7 @@ window.WukongCommunity = (() => {
       if (t.dataset.cslot) draft.slots[t.dataset.cslot] = t.value;
       else if (t.dataset.cf && t.dataset.cf !== "from" && t.dataset.cf !== "website") draft[t.dataset.cf] = t.value;
     });
+    main.addEventListener("toggle", e => { if (e.target.classList && e.target.classList.contains("archive")) archiveOpen = e.target.open; }, true);
     main.addEventListener("change", e => {
       const t = e.target;
       if (t.dataset.change !== undefined) { changeSel[t.dataset.change] = t.checked; return ctx.rerender(); }
@@ -490,6 +531,12 @@ window.WukongCommunity = (() => {
       const id = b.closest("[data-rid]").dataset.rid;
       const row = adminRows.find(r => r.id === id);
       if (a === "try") return tryBuild(row);
+      if (a === "unflag") {
+        b.disabled = true;
+        try { await patchRow(id, { flagged: false, flag_reason: "" }); adminMsg = ""; }
+        catch (err) { adminMsg = `Couldn't update "${row.name}": ${err.message}`; }
+        return ctx.rerender();
+      }
       const next = { approve: "approved", reject: "rejected", unapprove: "pending", restore: "pending" }[a];
       b.disabled = true;
       try { await setStatus(id, next); adminMsg = ""; }
