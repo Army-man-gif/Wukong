@@ -21,7 +21,11 @@ window.WukongStore = (() => {
 
   const FILE_URL = "data/loadouts.json";
   const API_URL = "api/loadouts";
-  const LOCAL_KEY = "wukong-loadouts-v1";   // static/local mode copy of the loadouts.json data
+  const LOCAL_KEY = "wukong-loadouts-v1";
+  // Public site (static mode): a visitor's edits live in sessionStorage and are cleared on every
+  // load, so a refresh or closing the tab discards them. Only submitted + approved changes last.
+  // Opened from disk (local mode) keeps using localStorage, as before.
+  const box = () => (mode === "static" ? sessionStorage : localStorage);   // static/local mode copy of the loadouts.json data
   const UI_KEY = "wukong-ui-v1";            // view settings
   const SCHEMA = 1;
 
@@ -206,6 +210,8 @@ window.WukongStore = (() => {
           const json = JSON.parse(text);
           mode = "static";
           fileSig = sig(text);
+          sessionStorage.removeItem(LOCAL_KEY);   // a refresh starts from the published builds
+          localStorage.removeItem(LOCAL_KEY);     // and drop copies older versions kept for good
           const local = readLocal();
           if (local && local.edited) {
             result = fromFile(local.data);
@@ -228,7 +234,7 @@ window.WukongStore = (() => {
 
   function readLocal() {
     try {
-      const raw = localStorage.getItem(LOCAL_KEY);
+      const raw = box().getItem(LOCAL_KEY);
       if (!raw) return null;
       const parsed = JSON.parse(raw);
       // The first version of the app stored its whole state here with position-keyed slots.
@@ -284,7 +290,7 @@ window.WukongStore = (() => {
 
   function writeLocal(data) {
     try {
-      localStorage.setItem(LOCAL_KEY, JSON.stringify({ data, edited: true, fileSig }));
+      box().setItem(LOCAL_KEY, JSON.stringify({ data, edited: true, fileSig }));
     } catch {
       statusHandler("Browser storage is full. Remove some uploaded images or export a backup.");
     }
@@ -292,7 +298,7 @@ window.WukongStore = (() => {
 
   // Static mode: drop this browser's edits and take the published file.
   function useFile(text) {
-    localStorage.removeItem(LOCAL_KEY);
+    box().removeItem(LOCAL_KEY);
     return fromFile(JSON.parse(text));
   }
 

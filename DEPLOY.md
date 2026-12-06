@@ -40,7 +40,9 @@ Your site address will be:
 
 ## Your data on the live site
 
-Loadouts are saved in your browser's local storage, per address. The live site, `localhost:8642` (from `start.bat`) and opening `index.html` directly each have their own separate saves. To move loadouts between them, use **Export** in one and **Import** in the other.
+On the live site, visitors' edits are temporary: they're kept in the tab's sessionStorage and thrown away on refresh or when the tab closes. The editor says so in a banner. To keep a change, send it from **Submit for review**; it goes live for everyone once you approve it in **Admin**.
+
+Running `start.bat` edits `data/loadouts.json` directly, and opening `index.html` straight from disk keeps edits in that browser's localStorage.
 
 ## Updating the item list
 

@@ -327,3 +327,7 @@ table.compare { width: 100%; border-collapse: collapse; background: var(--panel)
 .diff { margin: 4px 0 0; padding-left: 18px; font-size: 13px; }
 .sub-reason { margin: 0; font-style: italic; color: var(--muted); }
 .changes .community-foot { position: static; background: none; }
+
+/* Public site: edits aren't saved until submitted and approved */
+.edit-warning { margin: 0 0 12px; padding: 10px 12px; border-radius: 8px; border: 1px solid #6a4a1c; background: #2a1f10; color: #f0d6a0; font-size: 13px; line-height: 1.45; }
+.edit-warning a { color: var(--gold); }

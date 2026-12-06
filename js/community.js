@@ -87,7 +87,7 @@ window.WukongCommunity = (() => {
     return out.map(c => ({ ...c, sig: `${c.key}:${hash(canon(c.build))}` })).filter(c => !sent[c.sig]);
   }
   const hash = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
-  const sentMap = () => { try { return JSON.parse(localStorage.getItem(SENT_KEY)) || {}; } catch { return {}; } };
+  const sentMap = () => { try { return JSON.parse(sessionStorage.getItem(SENT_KEY)) || {}; } catch { return {}; } };
 
   // ---------- what changed, in words ----------
   function flatSlots(l) {
@@ -300,7 +300,7 @@ window.WukongCommunity = (() => {
       await post(picked.map(changePayload));
       const sent = sentMap();
       for (const c of picked) sent[c.sig] = Date.now();
-      localStorage.setItem(SENT_KEY, JSON.stringify(sent));
+      sessionStorage.setItem(SENT_KEY, JSON.stringify(sent));
       changeMeta.note = "";
       ctx.rerender();
       ctx.toast(`Sent ${picked.length} change${picked.length > 1 ? "s" : ""} for review. Thanks!`);

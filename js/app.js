@@ -446,6 +446,10 @@
     const prev = pi > 0 ? l.phases[pi - 1] : null;
     const multi = l.phases.length > 1;
     main.innerHTML = `
+      ${Store.mode === "static" ? `<div class="edit-warning" role="note">
+        <b>Your edits aren't saved.</b> They're lost when you refresh or close this tab unless you send them from
+        <a href="#" data-act="go-submit">Submit for review</a>, and they only go live for everyone once an admin approves them.
+      </div>` : ""}
       <div class="editor-head">
         <div class="title-block">
           <input class="name-input" data-field="name" value="${esc(l.name)}" maxlength="80" aria-label="Loadout name">
@@ -688,7 +692,8 @@
       if (a === "up" || a === "down") return moveLoadout(rowId, a === "up" ? -1 : 1);
       if (a === "open") return select(rowId, "detail");
       if (a === "compare") { state.compare = [{ id: l.id }]; state.view = "compare"; save(); return render(); }
-      if (a === "share") { window.WukongCommunity.startFrom(l, communityCtx()); state.view = "submit"; save(); return render(); }
+      if (a === "go-submit") { state.view = "submit"; save(); return render(); }
+        if (a === "share") { window.WukongCommunity.startFrom(l, communityCtx()); state.view = "submit"; save(); return render(); }
         if (a === "swap") { state.compare.reverse(); save(); return render(); }
       if (a === "phase") { state.phaseSel[l.id] = +act.dataset.i; return render(); }
       if (a === "phase-add") {
@@ -991,7 +996,7 @@
   // ---------- start-up ----------
   const MODE_TEXT = {
     file: ["Saving to data/loadouts.json", "Every change is written to data/loadouts.json. Edits made to that file directly appear here within 2 seconds."],
-    static: ["Saved in this browser", "Loaded from data/loadouts.json. Changes are kept in this browser; use “Download loadouts.json” and commit it to make them permanent."],
+    static: ["Not saved: submit to keep", "Your edits only last until you refresh or close this tab. Send them from “Submit for review”; they go live once an admin approves them."],
     local: ["Saved in this browser", "Opened straight from disk, so loadouts.json can't be read. Run start.bat to save to the file."],
   };
 
