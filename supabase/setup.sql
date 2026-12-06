@@ -24,6 +24,21 @@ alter table public.pending_builds
   add column if not exists reviewed_at timestamptz,
   add column if not exists merged_at   timestamptz;
 
+-- Columns left over from an older version of this table must not block inserts:
+-- make any NOT NULL column this app doesn't fill optional (no data is changed).
+do $
+declare col record;
+begin
+  for col in
+    select column_name from information_schema.columns
+    where table_schema = 'public' and table_name = 'pending_builds' and is_nullable = 'NO'
+      and column_default is null
+      and column_name not in ('id', 'created_at', 'name', 'tags', 'notes', 'submitter', 'build', 'status')
+  loop
+    execute format('alter table public.pending_builds alter column %I drop not null', col.column_name);
+  end loop;
+end $;
+
 -- Size and value limits (re-created so re-running stays clean).
 alter table public.pending_builds drop constraint if exists pending_builds_limits;
 alter table public.pending_builds add constraint pending_builds_limits check (
@@ -86,6 +101,3 @@ grant insert, select, update on public.pending_builds to anon, authenticated;
 --   insert into private.admin_token (id, token) values (1, 'PASTE-A-LONG-RANDOM-STRING-HERE')
 --   on conflict (id) do update set token = excluded.token;
 --
--- If your old pending_builds table had other required columns (NOT NULL with no default),
--- submissions will fail with a "null value in column" error. If the table holds nothing you
--- need, the simplest fix is:  drop table public.pending_builds;  and then run this file again.
