@@ -1365,6 +1365,80 @@
         "submittedBy": "John Harvard",
         "lastEditSubmission": "bc361df5-62b5-4c6c-b567-07a018334fc2"
       }
+    },
+    {
+      "id": "ng3-15-wukong-one-shot",
+      "name": "NG+3 15 Sun Wukong One-Shot",
+      "color": "#d4a017",
+      "created": 1796959148090,
+      "updated": 1796959148090,
+      "tags": [
+        "one-shot",
+        "burst",
+        "clones",
+        "focus",
+        "NG+3"
+      ],
+      "notes": [
+        "Puts a huge amount of damage into one four-Focus Smash heavy attack: 14 A Pluck of Many clones plus the Destined One, so 15 Sun Wukongs hit at once. Tested against Gauntlet Training opponents scaled to roughly NG+3.",
+        "Turtle Treasure is the key piece: its passive considerably raises the damage of heavy attacks that cost three or four Focus, which is exactly the finishing four-Focus Smash.",
+        "Fanged Cyan Staff adds bane build-up and its secondary explosion. The clones wield the staff but do not copy the explosion; only the Destined One triggers it.",
+        "Stranded Loong's Whisker makes Immobilize last longer, giving the clones more time to land their hits.",
+        "Septenary Heartfire Pill resets the A Pluck of Many cooldown, which allows the second full summon. Enhanced Ginseng Pellets supply the Focus for the finisher, so you never build Focus through normal combat.",
+        "Resources: only one gourd sip is needed (to start the Loong Balm attack buff). Spend healing freely to survive the setup; against aggressive bosses, survive their opening pressure and wait for an opening to finish the setup.",
+        "Confirmed full one-shots (Gauntlet Training, ~NG+3): Violet Spider, Scorpionlord, Yellow Loong, Wandering Wight, Yin Tiger, Yellowbrow, Tiger Vanguard, Black Loong, Non-Able, Cyan Loong, Yaksha King.",
+        "Giant Erlang: one-shot the first phase, but did not defeat the second phase.",
+        "Yellowbrow needs an adapted order: deal with his golden phase before summoning the clones, so it doesn't break up the main setup.",
+        "Verdict: an extremely specialised burst build that gives up sustained combat for one huge buffed hit. The limit isn't damage, it's whether the boss gives you the time and space to finish the setup."
+      ],
+      "phases": [
+        {
+          "name": "Setup and strike",
+          "steps": [
+            "Cast Cloud Step.",
+            "Take an Enhanced Tiger Subduing Pellet.",
+            "Take a Loong Aura Amplification Pellet.",
+            "Take one sip from the Immortal Blessing Gourd to start the Loong Balm attack buff.",
+            "Cast A Pluck of Many: 7 clones. They inherit the buffs active when they're summoned.",
+            "Take the Septenary Heartfire Pill to reset the spell cooldown.",
+            "Cast A Pluck of Many again: 7 more clones (14 in total).",
+            "Take Enhanced Ginseng Pellets for the Focus the finisher needs.",
+            "Cast Immobilize to hold the boss (Stranded Loong's Whisker extends it).",
+            "Unleash the four-Focus Smash heavy attack: all 15 Sun Wukongs attack together."
+          ],
+          "notes": "",
+          "slots": {
+            "weapon": "Fanged Cyan Staff",
+            "headgear": "Yaksha Mask of Outrage",
+            "chest": "Embroidered Shirt of Outrage",
+            "arms": "Yaksha Bracers of Outrage",
+            "legs": "Yaksha Greaves of Outrage",
+            "gourd": "Immortal Blessing Gourd",
+            "drink": "Loong Balm",
+            "soak": [
+              "Tiger Relic",
+              "Tiger Relic",
+              "Tiger Relic",
+              "Stranded Loong's Whisker"
+            ],
+            "spirit": "Turtle Treasure (Spirit)",
+            "spell": [
+              "Cloud Step",
+              "A Pluck of Many",
+              "Immobilize",
+              null
+            ],
+            "consumable": [
+              "Enhanced Tiger Subduing Pellets",
+              "Loong Aura Amplification Pellets",
+              "Septenary Heartfire Pill",
+              "Enhanced Ginseng Pellets"
+            ]
+          }
+        }
+      ],
+      "alternatives": [],
+      "relicOptions": {}
     }
   ],
   "customItems": [],
