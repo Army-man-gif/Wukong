@@ -1371,7 +1371,7 @@
       "name": "NG+3 15 Sun Wukong One-Shot",
       "color": "#d4a017",
       "created": 1796959148090,
-      "updated": 1796959148090,
+      "updated": 1796959314956,
       "tags": [
         "one-shot",
         "burst",
@@ -1384,6 +1384,7 @@
         "Turtle Treasure is the key piece: its passive considerably raises the damage of heavy attacks that cost three or four Focus, which is exactly the finishing four-Focus Smash.",
         "Fanged Cyan Staff adds bane build-up and its secondary explosion. The clones wield the staff but do not copy the explosion; only the Destined One triggers it.",
         "Stranded Loong's Whisker makes Immobilize last longer, giving the clones more time to land their hits.",
+        "Celestial Birthstone Fragment is optional: use it against bosses with high elemental/bane resistance so Fanged Cyan's bane can still apply. Fully bane-immune bosses will still ignore it. Other curios barely matter, since Loong Aura Amplification Pellets already supply the buff.",
         "Septenary Heartfire Pill resets the A Pluck of Many cooldown, which allows the second full summon. Enhanced Ginseng Pellets supply the Focus for the finisher, so you never build Focus through normal combat.",
         "Resources: only one gourd sip is needed (to start the Loong Balm attack buff). Spend healing freely to survive the setup; against aggressive bosses, survive their opening pressure and wait for an opening to finish the setup.",
         "Confirmed full one-shots (Gauntlet Training, ~NG+3): Violet Spider, Scorpionlord, Yellow Loong, Wandering Wight, Yin Tiger, Yellowbrow, Tiger Vanguard, Black Loong, Non-Able, Cyan Loong, Yaksha King.",
@@ -1433,6 +1434,13 @@
               "Loong Aura Amplification Pellets",
               "Septenary Heartfire Pill",
               "Enhanced Ginseng Pellets"
+            ],
+            "curio": [
+              "Celestial Birthstone Fragment",
+              null,
+              null,
+              null,
+              null
             ]
           }
         }
