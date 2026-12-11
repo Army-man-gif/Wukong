@@ -1371,7 +1371,7 @@
       "name": "15 Sun Wukong One-Shot",
       "color": "#d4a017",
       "created": 1796959148090,
-      "updated": 1796959570502,
+      "updated": 1796959627853,
       "tags": [
         "one-shot",
         "burst",
@@ -1379,8 +1379,8 @@
         "focus"
       ],
       "notes": [
-        "Puts a huge amount of damage into one four-Focus Smash heavy attack: 14 A Pluck of Many clones plus the Destined One, so 15 Sun Wukongs hit at once. Works from early Chapter 6 (after Chapter 5) on an NG+ cycle. It was tested against Gauntlet Training opponents scaled to roughly NG+3.",
-        "Unlocks needed: Septenary Heartfire Pill (Chapter 5 secret area), the full Yaksha King set (beat the Chapter 5 final boss) and Fanged Cyan Staff (NG+1 or later: unlock and finish every gauntlet).",
+        "Puts a huge amount of damage into one four-Focus Smash heavy attack: 14 A Pluck of Many clones plus the Destined One, so 15 Sun Wukongs hit at once. Works from Chapter 1 of NG+1 onwards. It was tested against Gauntlet Training opponents scaled to roughly NG+3.",
+        "Unlocks needed (all carry over into NG+): Septenary Heartfire Pill (Chapter 5 secret area), the full Yaksha King set (beat the Chapter 5 final boss) and Fanged Cyan Staff (NG+1 or later: unlock and finish every gauntlet).",
         "Turtle Treasure is the key piece: its passive considerably raises the damage of heavy attacks that cost three or four Focus, which is exactly the finishing four-Focus Smash.",
         "Fanged Cyan Staff adds bane build-up and its secondary explosion. The clones wield the staff but do not copy the explosion; only the Destined One triggers it.",
         "Stranded Loong's Whisker makes Immobilize last longer, giving the clones more time to land their hits.",
@@ -1456,7 +1456,7 @@
       ],
       "relicOptions": {},
       "gating": {
-        "chapter": 6,
+        "chapter": 1,
         "ng": 1,
         "secret": "Finish every gauntlet (Fanged Cyan Staff)"
       }
@@ -1491,23 +1491,23 @@
     "Septenary Heartfire Pill": {
       "chapter": 5,
       "secret": "Chapter 5 secret area",
-      "note": "Found in the Chapter 5 secret area"
+      "note": "Found in the Chapter 5 secret area; carries over into NG+"
     },
     "Yaksha Mask of Outrage": {
       "chapter": 6,
-      "note": "Yaksha King set: reward for beating the Chapter 5 final boss"
+      "note": "Yaksha King set: reward for beating the Chapter 5 final boss; carries over into NG+"
     },
     "Embroidered Shirt of Outrage": {
       "chapter": 6,
-      "note": "Yaksha King set: reward for beating the Chapter 5 final boss"
+      "note": "Yaksha King set: reward for beating the Chapter 5 final boss; carries over into NG+"
     },
     "Yaksha Bracers of Outrage": {
       "chapter": 6,
-      "note": "Yaksha King set: reward for beating the Chapter 5 final boss"
+      "note": "Yaksha King set: reward for beating the Chapter 5 final boss; carries over into NG+"
     },
     "Yaksha Greaves of Outrage": {
       "chapter": 6,
-      "note": "Yaksha King set: reward for beating the Chapter 5 final boss"
+      "note": "Yaksha King set: reward for beating the Chapter 5 final boss; carries over into NG+"
     }
   }
 }
