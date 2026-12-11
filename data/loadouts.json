@@ -1368,19 +1368,19 @@
     },
     {
       "id": "ng3-15-wukong-one-shot",
-      "name": "NG+3 15 Sun Wukong One-Shot",
+      "name": "15 Sun Wukong One-Shot",
       "color": "#d4a017",
       "created": 1796959148090,
-      "updated": 1796959314956,
+      "updated": 1796959570502,
       "tags": [
         "one-shot",
         "burst",
         "clones",
-        "focus",
-        "NG+3"
+        "focus"
       ],
       "notes": [
-        "Puts a huge amount of damage into one four-Focus Smash heavy attack: 14 A Pluck of Many clones plus the Destined One, so 15 Sun Wukongs hit at once. Tested against Gauntlet Training opponents scaled to roughly NG+3.",
+        "Puts a huge amount of damage into one four-Focus Smash heavy attack: 14 A Pluck of Many clones plus the Destined One, so 15 Sun Wukongs hit at once. Works from early Chapter 6 (after Chapter 5) on an NG+ cycle. It was tested against Gauntlet Training opponents scaled to roughly NG+3.",
+        "Unlocks needed: Septenary Heartfire Pill (Chapter 5 secret area), the full Yaksha King set (beat the Chapter 5 final boss) and Fanged Cyan Staff (NG+1 or later: unlock and finish every gauntlet).",
         "Turtle Treasure is the key piece: its passive considerably raises the damage of heavy attacks that cost three or four Focus, which is exactly the finishing four-Focus Smash.",
         "Fanged Cyan Staff adds bane build-up and its secondary explosion. The clones wield the staff but do not copy the explosion; only the Destined One triggers it.",
         "Stranded Loong's Whisker makes Immobilize last longer, giving the clones more time to land their hits.",
@@ -1390,6 +1390,7 @@
         "Confirmed full one-shots (Gauntlet Training, ~NG+3): Violet Spider, Scorpionlord, Yellow Loong, Wandering Wight, Yin Tiger, Yellowbrow, Tiger Vanguard, Black Loong, Non-Able, Cyan Loong, Yaksha King.",
         "Giant Erlang: one-shot the first phase, but did not defeat the second phase.",
         "Yellowbrow needs an adapted order: deal with his golden phase before summoning the clones, so it doesn't break up the main setup.",
+        "Spell-immune bosses (such as Yellowbrow, whose aggressive phase ignores spells): swap Immobilize for Spell Binder. The clones can't copy Spell Binder, but they don't need to: these bosses usually move slower, so the setup is easier without Immobilize.",
         "Verdict: an extremely specialised burst build that gives up sustained combat for one huge buffed hit. The limit isn't damage, it's whether the boss gives you the time and space to finish the setup."
       ],
       "phases": [
@@ -1445,8 +1446,20 @@
           }
         }
       ],
-      "alternatives": [],
-      "relicOptions": {}
+      "alternatives": [
+        {
+          "group": "Spell-immune bosses (e.g. Yellowbrow)",
+          "slot": "spell",
+          "item": "Spell Binder",
+          "note": "Instead of Immobilize; skip step 9"
+        }
+      ],
+      "relicOptions": {},
+      "gating": {
+        "chapter": 6,
+        "ng": 1,
+        "secret": "Finish every gauntlet (Fanged Cyan Staff)"
+      }
     }
   ],
   "customItems": [],
@@ -1474,6 +1487,27 @@
       "ng": 1,
       "secret": "Shadowy Assembly gauntlet",
       "note": "Reward for beating the Shadowy Assembly gauntlet"
+    },
+    "Septenary Heartfire Pill": {
+      "chapter": 5,
+      "secret": "Chapter 5 secret area",
+      "note": "Found in the Chapter 5 secret area"
+    },
+    "Yaksha Mask of Outrage": {
+      "chapter": 6,
+      "note": "Yaksha King set: reward for beating the Chapter 5 final boss"
+    },
+    "Embroidered Shirt of Outrage": {
+      "chapter": 6,
+      "note": "Yaksha King set: reward for beating the Chapter 5 final boss"
+    },
+    "Yaksha Bracers of Outrage": {
+      "chapter": 6,
+      "note": "Yaksha King set: reward for beating the Chapter 5 final boss"
+    },
+    "Yaksha Greaves of Outrage": {
+      "chapter": 6,
+      "note": "Yaksha King set: reward for beating the Chapter 5 final boss"
     }
   }
 }
