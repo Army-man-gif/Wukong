@@ -1371,7 +1371,7 @@
       "name": "15 Sun Wukong One-Shot",
       "color": "#d4a017",
       "created": 1796959148090,
-      "updated": 1796959627853,
+      "updated": 1796959914780,
       "tags": [
         "one-shot",
         "burst",
@@ -1380,7 +1380,8 @@
       ],
       "notes": [
         "Puts a huge amount of damage into one four-Focus Smash heavy attack: 14 A Pluck of Many clones plus the Destined One, so 15 Sun Wukongs hit at once. Works from Chapter 1 of NG+1 onwards. It was tested against Gauntlet Training opponents scaled to roughly NG+3.",
-        "Unlocks needed (all carry over into NG+): Septenary Heartfire Pill (Chapter 5 secret area), the full Yaksha King set (beat the Chapter 5 final boss) and Fanged Cyan Staff (NG+1 or later: unlock and finish every gauntlet).",
+        "Unlocks needed (all carry over into NG+): Septenary Heartfire Pill (Chapter 5 secret area), the full Yaksha King set (beat the Chapter 5 final boss), Fanged Cyan Staff (NG+1 or later: unlock and finish every gauntlet), and the Freed Mind relic with its Unified Minds talent (beat the secret boss Erlang, the Sacred Divinity).",
+        "Freed Mind's Unified Minds talent is required: it makes the clones copy the Destined One's powerful moves, so all 14 join the four-Focus Smash.",
         "Turtle Treasure is the key piece: its passive considerably raises the damage of heavy attacks that cost three or four Focus, which is exactly the finishing four-Focus Smash.",
         "Fanged Cyan Staff adds bane build-up and its secondary explosion. The clones wield the staff but do not copy the explosion; only the Destined One triggers it.",
         "Stranded Loong's Whisker makes Immobilize last longer, giving the clones more time to land their hits.",
@@ -1442,6 +1443,14 @@
               null,
               null,
               null
+            ],
+            "relic": [
+              "Freed Mind",
+              null,
+              null,
+              null,
+              null,
+              null
             ]
           }
         }
@@ -1454,7 +1463,11 @@
           "note": "Instead of Immobilize; skip step 9"
         }
       ],
-      "relicOptions": {},
+      "relicOptions": {
+        "Freed Mind": [
+          "Unified Minds"
+        ]
+      },
       "gating": {
         "chapter": 1,
         "ng": 1,
@@ -1508,6 +1521,10 @@
     "Yaksha Greaves of Outrage": {
       "chapter": 6,
       "note": "Yaksha King set: reward for beating the Chapter 5 final boss; carries over into NG+"
+    },
+    "Freed Mind": {
+      "secret": "Beat Erlang, the Sacred Divinity",
+      "note": "Unlocked by beating the secret boss Erlang, the Sacred Divinity; carries over into NG+"
     }
   }
 }
