@@ -693,10 +693,20 @@ window.WukongMedia = (() => {
         if (v.currentTime >= end || v.ended) return stop();
         v.requestVideoFrameCallback ? v.requestVideoFrameCallback(draw) : requestAnimationFrame(draw);
       };
+      // Frame callbacks stop when the clip reaches its very end, so also finish on "ended",
+      // on a time check, and if playback stalls for 3 s.
+      let lastT = -1, idle = 0;
+      const watch = setInterval(() => {
+        if (v.ended || v.currentTime >= end - 0.02) return stop();
+        idle = v.currentTime === lastT ? idle + 1 : 0; lastT = v.currentTime;
+        if (idle >= 12) { v.play().catch(() => {}); if (idle >= 24) stop(); }
+      }, 250);
+      v.addEventListener("ended", () => stop(), { once: true });
       rec.start(1000);
       await v.play();
       draw();
       await finished;
+      clearInterval(watch);
       v.pause();
       const recorded = await new Promise(r => { rec.onstop = () => r(new Blob(chunks, { type: vt.split(";")[0] })); rec.stop(); });
       if (ac) ac.close();
