@@ -76,29 +76,26 @@
   ],
   "bosses": [
     {
-      "id": "black-bear-guai",
-      "name": "Black Bear Guai",
+      "id": "bullguard",
+      "name": "Bullguard",
       "chapter": "ch1",
-      "kind": "Chapter boss",
-      "area": "",
-      "find": "",
+      "kind": "Yaoguai chief",
+      "area": "Forest of Wolves (Front Hills)",
+      "find": [],
       "strats": [],
       "phases": [],
       "buildIds": [],
-      "rewards": "",
-      "lore": "The Black Bear Demon of the novel stole Tang Sanzang's kasaya and was made a guardian of Mount Potalaka by Guanyin. In the game he is a refined, ambitious guai who wants to become an immortal.",
+      "rewards": [],
+      "lore": [],
       "media": [],
-      "tags": [
-        "fire",
-        "chapter-end"
-      ]
+      "tags": []
     },
     {
       "id": "guangzhi",
       "name": "Guangzhi",
       "chapter": "ch1",
       "kind": "Yaoguai chief",
-      "area": "",
+      "area": "Forest of Wolves (Outside the Forest)",
       "find": "",
       "strats": [],
       "phases": [],
@@ -112,11 +109,26 @@
       ]
     },
     {
+      "id": "wandering-wight",
+      "name": "Wandering Wight",
+      "chapter": "ch1",
+      "kind": "Yaoguai chief",
+      "area": "Forest of Wolves (Outside the Forest)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": []
+    },
+    {
       "id": "lingxuzi",
       "name": "Lingxuzi",
       "chapter": "ch1",
-      "kind": "Yaoguai chief",
-      "area": "",
+      "kind": "Yaoguai king",
+      "area": "Forest of Wolves (Guanyin Temple)",
       "find": "",
       "strats": [],
       "phases": [],
@@ -129,11 +141,43 @@
       ]
     },
     {
+      "id": "guangmou",
+      "name": "Guangmou",
+      "chapter": "ch1",
+      "kind": "Yaoguai chief",
+      "area": "Bamboo Grove (Snake Trail)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": []
+    },
+    {
+      "id": "baw-li-guhh-lang",
+      "name": "Baw-Li-Guhh-Lang",
+      "chapter": "ch1",
+      "kind": "Yaoguai chief",
+      "area": "Bamboo Grove (Snake Trail)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional"
+      ]
+    },
+    {
       "id": "whiteclad-noble",
       "name": "Whiteclad Noble",
       "chapter": "ch1",
-      "kind": "Yaoguai chief",
-      "area": "",
+      "kind": "Character",
+      "area": "Bamboo Grove (Marsh of White Mist)",
       "find": "",
       "strats": [],
       "phases": [],
@@ -146,11 +190,345 @@
       ]
     },
     {
+      "id": "red-loong",
+      "name": "Red Loong",
+      "chapter": "ch1",
+      "kind": "Yaoguai king",
+      "area": "Bamboo Grove (Loong Claw Grove)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional",
+        "secret"
+      ]
+    },
+    {
+      "id": "black-wind-king",
+      "name": "Black Wind King",
+      "chapter": "ch1",
+      "kind": "Yaoguai king",
+      "area": "Black Wind Cave",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": []
+    },
+    {
+      "id": "elder-jinchi",
+      "name": "Elder Jinchi",
+      "chapter": "ch1",
+      "kind": "Yaoguai king",
+      "area": "Ancient Guanyin Temple",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional",
+        "secret"
+      ]
+    },
+    {
+      "id": "black-bear-guai",
+      "name": "Black Bear Guai",
+      "chapter": "ch1",
+      "kind": "Chapter boss",
+      "area": "Bodhi Peak",
+      "find": "",
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": "",
+      "lore": "The Black Bear Demon of the novel stole Tang Sanzang's kasaya and was made a guardian of Mount Potalaka by Guanyin. In the game he is a refined, ambitious guai who wants to become an immortal.",
+      "media": [],
+      "tags": [
+        "fire",
+        "chapter-end"
+      ]
+    },
+    {
+      "id": "second-prince-of-flowing-sands",
+      "name": "Second Prince of Flowing Sands",
+      "chapter": "ch2",
+      "kind": "Yaoguai chief",
+      "area": "Sandgate Village (Village Entrance)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": []
+    },
+    {
+      "id": "earth-wolf",
+      "name": "Earth Wolf",
+      "chapter": "ch2",
+      "kind": "Yaoguai chief",
+      "area": "Sandgate Village",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional"
+      ]
+    },
+    {
+      "id": "lang-li-guhh-baw",
+      "name": "Lang-Li-Guhh-Baw",
+      "chapter": "ch2",
+      "kind": "Yaoguai chief",
+      "area": "Sandgate Village",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional"
+      ]
+    },
+    {
+      "id": "mad-tiger",
+      "name": "Mad Tiger",
+      "chapter": "ch2",
+      "kind": "Yaoguai chief",
+      "area": "Sandgate Village (Bottom of the Well)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional"
+      ]
+    },
+    {
+      "id": "first-prince-of-flowing-sands",
+      "name": "First Prince of Flowing Sands",
+      "chapter": "ch2",
+      "kind": "Yaoguai chief",
+      "area": "Valley of Despair",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": []
+    },
+    {
+      "id": "king-of-flowing-sands",
+      "name": "King of Flowing Sands",
+      "chapter": "ch2",
+      "kind": "Yaoguai chief",
+      "area": "Sandgate Village",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "needs-check"
+      ]
+    },
+    {
+      "id": "gore-eye-daoist",
+      "name": "Gore-Eye Daoist",
+      "chapter": "ch2",
+      "kind": "Yaoguai chief",
+      "area": "Wind Seal Gate",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": []
+    },
+    {
+      "id": "tigers-acolyte",
+      "name": "Tiger's Acolyte",
+      "chapter": "ch2",
+      "kind": "Yaoguai chief",
+      "area": "Windrest Hamlet",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional"
+      ]
+    },
+    {
+      "id": "tiger-vanguard",
+      "name": "Tiger Vanguard",
+      "chapter": "ch2",
+      "kind": "Yaoguai king",
+      "area": "Crouching Tiger Temple",
+      "find": "",
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": "",
+      "lore": "In the novel the Yellow Wind Demon's tiger vanguard captures Tang Sanzang and is later killed by Zhu Bajie.",
+      "media": [],
+      "tags": [
+        "tiger"
+      ]
+    },
+    {
+      "id": "mother-of-stones",
+      "name": "Mother of Stones",
+      "chapter": "ch2",
+      "kind": "Yaoguai chief",
+      "area": "Fright Cliff (Squall Hideout)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional"
+      ]
+    },
+    {
+      "id": "man-in-stone",
+      "name": "Man-in-Stone",
+      "chapter": "ch2",
+      "kind": "Character",
+      "area": "Fright Cliff (Squall Hideout)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional"
+      ]
+    },
+    {
+      "id": "stone-vanguard",
+      "name": "Stone Vanguard",
+      "chapter": "ch2",
+      "kind": "Yaoguai king",
+      "area": "Fright Cliff (Rockrest Flat)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": []
+    },
+    {
+      "id": "shigandang",
+      "name": "Shigandang",
+      "chapter": "ch2",
+      "kind": "Yaoguai king",
+      "area": "Fright Cliff (Rockrest Flat)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional"
+      ]
+    },
+    {
+      "id": "yellow-robed-squire",
+      "name": "Yellow-Robed Squire",
+      "chapter": "ch2",
+      "kind": "Character",
+      "area": "Fright Cliff (Rockrest Flat)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional"
+      ]
+    },
+    {
+      "id": "black-loong",
+      "name": "Black Loong",
+      "chapter": "ch2",
+      "kind": "Yaoguai king",
+      "area": "Fright Cliff (Hidden Loong Cavern)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional"
+      ]
+    },
+    {
+      "id": "fuban",
+      "name": "Fuban",
+      "chapter": "ch2",
+      "kind": "Yaoguai king",
+      "area": "Kingdom of Sahali",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional",
+        "secret"
+      ]
+    },
+    {
       "id": "yellow-wind-sage",
       "name": "Yellow Wind Sage",
       "chapter": "ch2",
       "kind": "Chapter boss",
-      "area": "",
+      "area": "Wind Seal Gate",
       "find": "",
       "strats": [],
       "phases": [],
@@ -164,45 +542,11 @@
       ]
     },
     {
-      "id": "tiger-vanguard",
-      "name": "Tiger Vanguard",
-      "chapter": "ch2",
-      "kind": "Yaoguai king",
-      "area": "",
-      "find": "",
-      "strats": [],
-      "phases": [],
-      "buildIds": [],
-      "rewards": "",
-      "lore": "In the novel the Yellow Wind Demon's tiger vanguard captures Tang Sanzang and is later killed by Zhu Bajie.",
-      "media": [],
-      "tags": [
-        "tiger"
-      ]
-    },
-    {
-      "id": "yellowbrow",
-      "name": "Yellowbrow",
-      "chapter": "ch3",
-      "kind": "Chapter boss",
-      "area": "",
-      "find": "",
-      "strats": [],
-      "phases": [],
-      "buildIds": [],
-      "rewards": "",
-      "lore": "Maitreya's servant boy turned false Buddha of Lesser Thunderclap, armed with stolen golden cymbals and a cloth bag that can swallow armies.",
-      "media": [],
-      "tags": [
-        "chapter-end"
-      ]
-    },
-    {
       "id": "kang-jin-loong",
       "name": "Kang-Jin Loong",
       "chapter": "ch3",
       "kind": "Yaoguai king",
-      "area": "",
+      "area": "Snowhill Path (Mirrormere)",
       "find": "",
       "strats": [],
       "phases": [],
@@ -216,11 +560,553 @@
       ]
     },
     {
+      "id": "macaque-chief",
+      "name": "Macaque Chief",
+      "chapter": "ch3",
+      "kind": "Yaoguai chief",
+      "area": "Snowhill Path",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional"
+      ]
+    },
+    {
+      "id": "yin-tiger",
+      "name": "Yin Tiger",
+      "chapter": "ch3",
+      "kind": "Yaoguai chief",
+      "area": "Zodiac Village",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional",
+        "needs-check"
+      ]
+    },
+    {
+      "id": "captain-wise-voice",
+      "name": "Captain Wise-Voice",
+      "chapter": "ch3",
+      "kind": "Yaoguai king",
+      "area": "Pagoda Realm (Mani Wheel)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": []
+    },
+    {
+      "id": "captain-lotus-vision",
+      "name": "Captain Lotus-Vision",
+      "chapter": "ch3",
+      "kind": "Yaoguai chief",
+      "area": "Pagoda Realm (Upper Pagoda)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional"
+      ]
+    },
+    {
+      "id": "kang-jin-star",
+      "name": "Kang-Jin Star",
+      "chapter": "ch3",
+      "kind": "Yaoguai king",
+      "area": "Bitter Lake (Turtle Island)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional"
+      ]
+    },
+    {
+      "id": "cyan-loong",
+      "name": "Cyan Loong",
+      "chapter": "ch3",
+      "kind": "Yaoguai king",
+      "area": "Bitter Lake (Turtle Island)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional"
+      ]
+    },
+    {
+      "id": "chen-loong",
+      "name": "Chen Loong",
+      "chapter": "ch3",
+      "kind": "Character",
+      "area": "Bitter Lake (North Shore)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional"
+      ]
+    },
+    {
+      "id": "apramana-bat",
+      "name": "Apramana Bat",
+      "chapter": "ch3",
+      "kind": "Yaoguai chief",
+      "area": "Bitter Lake (North Shore)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional"
+      ]
+    },
+    {
+      "id": "captain-kalpa-wave",
+      "name": "Captain Kalpa-Wave",
+      "chapter": "ch3",
+      "kind": "Yaoguai chief",
+      "area": "Valley of Ecstasy (Longevity Road)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": []
+    },
+    {
+      "id": "captain-void-illusion",
+      "name": "Captain Void-Illusion",
+      "chapter": "ch3",
+      "kind": "Yaoguai chief",
+      "area": "Valley of Ecstasy (Longevity Road)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional",
+        "needs-check"
+      ]
+    },
+    {
+      "id": "green-capped-martialist",
+      "name": "Green-Capped Martialist",
+      "chapter": "ch3",
+      "kind": "Character",
+      "area": "Valley of Ecstasy (Melon Field)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional",
+        "needs-check"
+      ]
+    },
+    {
+      "id": "lang-li-guhh-lang",
+      "name": "Lang-Li-Guhh-Lang",
+      "chapter": "ch3",
+      "kind": "Yaoguai chief",
+      "area": "Valley of Ecstasy (Forest of Felicity)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional"
+      ]
+    },
+    {
+      "id": "non-white",
+      "name": "Non-White",
+      "chapter": "ch3",
+      "kind": "Yaoguai chief",
+      "area": "Valley of Ecstasy (Mindfulness Cliff)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional"
+      ]
+    },
+    {
+      "id": "non-able",
+      "name": "Non-Able",
+      "chapter": "ch3",
+      "kind": "Yaoguai chief",
+      "area": "Valley of Ecstasy",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "needs-check"
+      ]
+    },
+    {
+      "id": "old-ginseng-guai",
+      "name": "Old Ginseng Guai",
+      "chapter": "ch3",
+      "kind": "Yaoguai chief",
+      "area": "Valley of Ecstasy (Towers of Karma)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional"
+      ]
+    },
+    {
+      "id": "non-pure",
+      "name": "Non-Pure",
+      "chapter": "ch3",
+      "kind": "Yaoguai chief",
+      "area": "New Thunderclap Temple",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional"
+      ]
+    },
+    {
+      "id": "non-void",
+      "name": "Non-Void",
+      "chapter": "ch3",
+      "kind": "Yaoguai chief",
+      "area": "New Thunderclap Temple",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "needs-check"
+      ]
+    },
+    {
+      "id": "monk-from-the-sea",
+      "name": "Monk from the Sea",
+      "chapter": "ch3",
+      "kind": "Yaoguai chief",
+      "area": "New Thunderclap Temple",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "needs-check"
+      ]
+    },
+    {
+      "id": "yellowbrow",
+      "name": "Yellowbrow",
+      "chapter": "ch3",
+      "kind": "Chapter boss",
+      "area": "New Thunderclap Temple",
+      "find": "",
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": "",
+      "lore": "Maitreya's servant boy turned false Buddha of Lesser Thunderclap, armed with stolen golden cymbals and a cloth bag that can swallow armies.",
+      "media": [],
+      "tags": [
+        "chapter-end"
+      ]
+    },
+    {
+      "id": "second-sister",
+      "name": "Second Sister",
+      "chapter": "ch4",
+      "kind": "Yaoguai king",
+      "area": "Village of Lanxi (Estate of the Zhu)",
+      "find": "",
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": "",
+      "lore": "One of the seven spider spirits of Gossamer Cave, the sworn sisters of the Hundred-Eyed Daoist Master.",
+      "media": [],
+      "tags": [
+        "spider",
+        "poison"
+      ]
+    },
+    {
+      "id": "zhu-bajie",
+      "name": "Zhu Bajie",
+      "chapter": "ch4",
+      "kind": "Character",
+      "area": "Webbed Hollow",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": []
+    },
+    {
+      "id": "centipede-guai",
+      "name": "Centipede Guai",
+      "chapter": "ch4",
+      "kind": "Yaoguai chief",
+      "area": "Webbed Hollow",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "needs-check"
+      ]
+    },
+    {
+      "id": "baw-li-guhh-baw",
+      "name": "Baw-Li-Guhh-Baw",
+      "chapter": "ch4",
+      "kind": "Yaoguai chief",
+      "area": "Webbed Hollow",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "needs-check"
+      ]
+    },
+    {
+      "id": "venom-daoist",
+      "name": "Venom Daoist",
+      "chapter": "ch4",
+      "kind": "Yaoguai chief",
+      "area": "Webbed Hollow",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": []
+    },
+    {
+      "id": "elder-armourworm",
+      "name": "Elder Armourworm",
+      "chapter": "ch4",
+      "kind": "Yaoguai chief",
+      "area": "Webbed Hollow (Verdure Bridge)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional"
+      ]
+    },
+    {
+      "id": "buddhas-right-hand",
+      "name": "Buddha's Right Hand",
+      "chapter": "ch4",
+      "kind": "Yaoguai chief",
+      "area": "Webbed Hollow (Cliff of Oblivion)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional"
+      ]
+    },
+    {
+      "id": "yellow-loong",
+      "name": "Yellow Loong",
+      "chapter": "ch4",
+      "kind": "Yaoguai king",
+      "area": "Webbed Hollow (Relief of the Fallen Loong)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional"
+      ]
+    },
+    {
+      "id": "violet-spider",
+      "name": "Violet Spider",
+      "chapter": "ch4",
+      "kind": "Yaoguai king",
+      "area": "Webbed Hollow (Gathering Cave)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": []
+    },
+    {
+      "id": "commander-beetle",
+      "name": "Commander Beetle",
+      "chapter": "ch4",
+      "kind": "Yaoguai chief",
+      "area": "Temple of the Yellow Flowers",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "needs-check"
+      ]
+    },
+    {
+      "id": "daoist-mi",
+      "name": "Daoist Mi",
+      "chapter": "ch4",
+      "kind": "Character",
+      "area": "Purple Cloud Mountain (Petalfall Hamlet)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional",
+        "secret"
+      ]
+    },
+    {
+      "id": "the-duskveil",
+      "name": "The Duskveil",
+      "chapter": "ch4",
+      "kind": "Yaoguai king",
+      "area": "Purple Cloud Mountain",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional",
+        "secret"
+      ]
+    },
+    {
+      "id": "the-scorpionlord",
+      "name": "The Scorpionlord",
+      "chapter": "ch4",
+      "kind": "Yaoguai king",
+      "area": "Purple Cloud Mountain",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional",
+        "secret",
+        "needs-check"
+      ]
+    },
+    {
       "id": "hundred-eyed-daoist-master",
       "name": "Hundred-Eyed Daoist Master",
       "chapter": "ch4",
       "kind": "Chapter boss",
-      "area": "",
+      "area": "Temple of the Yellow Flowers (Court of Illumination)",
       "find": "",
       "strats": [],
       "phases": [],
@@ -235,21 +1121,291 @@
       ]
     },
     {
-      "id": "second-sister",
-      "name": "Second Sister",
-      "chapter": "ch4",
-      "kind": "Yaoguai king",
-      "area": "",
-      "find": "",
+      "id": "keeper-of-flaming-mountains",
+      "name": "Keeper of Flaming Mountains",
+      "chapter": "ch5",
+      "kind": "Character",
+      "area": "Furnace Valley (Emerald Hall)",
+      "find": [],
       "strats": [],
       "phases": [],
       "buildIds": [],
-      "rewards": "",
-      "lore": "One of the seven spider spirits of Gossamer Cave, the sworn sisters of the Hundred-Eyed Daoist Master.",
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": []
+    },
+    {
+      "id": "yin-yang-fish",
+      "name": "Yin-Yang Fish",
+      "chapter": "ch5",
+      "kind": "Yaoguai king",
+      "area": "Furnace Valley (Emerald Hall)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": []
+    },
+    {
+      "id": "cloudy-mist-misty-cloud",
+      "name": "Cloudy Mist, Misty Cloud",
+      "chapter": "ch5",
+      "kind": "Yaoguai chief",
+      "area": "Furnace Valley (Valley Entrance)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
       "media": [],
       "tags": [
-        "spider",
-        "poison"
+        "optional"
+      ]
+    },
+    {
+      "id": "crimson-silver-cart",
+      "name": "Crimson-Silver Cart",
+      "chapter": "ch5",
+      "kind": "Yaoguai chief",
+      "area": "Furnace Valley",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "needs-check"
+      ]
+    },
+    {
+      "id": "flint-chief",
+      "name": "Flint Chief",
+      "chapter": "ch5",
+      "kind": "Yaoguai chief",
+      "area": "Furnace Valley",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "needs-check"
+      ]
+    },
+    {
+      "id": "gray-bronze-cart",
+      "name": "Gray-Bronze Cart",
+      "chapter": "ch5",
+      "kind": "Yaoguai chief",
+      "area": "Woods of Ember (Height of Ember)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional"
+      ]
+    },
+    {
+      "id": "father-of-stones",
+      "name": "Father of Stones",
+      "chapter": "ch5",
+      "kind": "Yaoguai chief",
+      "area": "Woods of Ember (Height of Ember)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional"
+      ]
+    },
+    {
+      "id": "brown-iron-cart",
+      "name": "Brown-Iron Cart",
+      "chapter": "ch5",
+      "kind": "Yaoguai chief",
+      "area": "Woods of Ember",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "needs-check"
+      ]
+    },
+    {
+      "id": "quick-as-fire-fast-as-wind",
+      "name": "Quick as Fire, Fast as Wind",
+      "chapter": "ch5",
+      "kind": "Yaoguai chief",
+      "area": "Woods of Ember",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "needs-check"
+      ]
+    },
+    {
+      "id": "rusty-gold-cart",
+      "name": "Rusty-Gold Cart",
+      "chapter": "ch5",
+      "kind": "Yaoguai chief",
+      "area": "Ashen Pass III",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "needs-check"
+      ]
+    },
+    {
+      "id": "nine-capped-lingzhi-guai",
+      "name": "Nine-Capped Lingzhi Guai",
+      "chapter": "ch5",
+      "kind": "Yaoguai chief",
+      "area": "Field of Fire (Ashen Pass III)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional"
+      ]
+    },
+    {
+      "id": "flint-vanguard",
+      "name": "Flint Vanguard",
+      "chapter": "ch5",
+      "kind": "Yaoguai chief",
+      "area": "Field of Fire",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "needs-check"
+      ]
+    },
+    {
+      "id": "mother-of-flamlings",
+      "name": "Mother of Flamlings",
+      "chapter": "ch5",
+      "kind": "Yaoguai chief",
+      "area": "Field of Fire",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "needs-check"
+      ]
+    },
+    {
+      "id": "yaksha-king",
+      "name": "Yaksha King",
+      "chapter": "ch5",
+      "kind": "Yaoguai king",
+      "area": "Field of Fire",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "needs-check"
+      ]
+    },
+    {
+      "id": "baw-lang-lang",
+      "name": "Baw-Lang-Lang",
+      "chapter": "ch5",
+      "kind": "Yaoguai chief",
+      "area": "Bishui Cave",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional",
+        "needs-check"
+      ]
+    },
+    {
+      "id": "top-takes-bottom-bottom-takes-top",
+      "name": "Top Takes Bottom, Bottom Takes Top",
+      "chapter": "ch5",
+      "kind": "Yaoguai chief",
+      "area": "Bishui Cave",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional",
+        "needs-check"
+      ]
+    },
+    {
+      "id": "bishui-golden-eyed-beast",
+      "name": "Bishui Golden-Eyed Beast",
+      "chapter": "ch5",
+      "kind": "Yaoguai king",
+      "area": "Bishui Cave",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional",
+        "needs-check"
       ]
     },
     {
@@ -257,7 +1413,7 @@
       "name": "Red Boy",
       "chapter": "ch5",
       "kind": "Chapter boss",
-      "area": "",
+      "area": "Field of Fire (Fallen Furnace Crater)",
       "find": [],
       "strats": [],
       "phases": [],
@@ -270,6 +1426,203 @@
       "tags": [
         "fire",
         "chapter-end"
+      ]
+    },
+    {
+      "id": "supreme-inspector",
+      "name": "Supreme Inspector",
+      "chapter": "ch6",
+      "kind": "Character",
+      "area": "Foothills (Verdant Path)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": []
+    },
+    {
+      "id": "lang-baw-baw",
+      "name": "Lang-Baw-Baw",
+      "chapter": "ch6",
+      "kind": "Yaoguai chief",
+      "area": "Foothills (Verdant Path)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional"
+      ]
+    },
+    {
+      "id": "giant-shigandang",
+      "name": "Giant Shigandang",
+      "chapter": "ch6",
+      "kind": "Yaoguai king",
+      "area": "Foothills (Verdant Path)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional"
+      ]
+    },
+    {
+      "id": "gold-armored-rhino",
+      "name": "Gold Armored Rhino",
+      "chapter": "ch6",
+      "kind": "Yaoguai chief",
+      "area": "Foothills (Rhino Watch Slope)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": []
+    },
+    {
+      "id": "emerald-armed-mantis",
+      "name": "Emerald-Armed Mantis",
+      "chapter": "ch6",
+      "kind": "Yaoguai chief",
+      "area": "Foothills (Mantis-Catching Swamp)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": []
+    },
+    {
+      "id": "cloudtreading-deer",
+      "name": "Cloudtreading Deer",
+      "chapter": "ch6",
+      "kind": "Yaoguai chief",
+      "area": "Foothills (Deer Sight Forest)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "optional"
+      ]
+    },
+    {
+      "id": "feng-tail-general",
+      "name": "Feng-Tail General",
+      "chapter": "ch6",
+      "kind": "Yaoguai chief",
+      "area": "Foothills",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "needs-check"
+      ]
+    },
+    {
+      "id": "jiao-loong-of-waves",
+      "name": "Jiao-Loong of Waves",
+      "chapter": "ch6",
+      "kind": "Yaoguai chief",
+      "area": "Foothills",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "needs-check"
+      ]
+    },
+    {
+      "id": "son-of-stones",
+      "name": "Son of Stones",
+      "chapter": "ch6",
+      "kind": "Yaoguai chief",
+      "area": "Foothills",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "needs-check"
+      ]
+    },
+    {
+      "id": "water-wood-beast",
+      "name": "Water-Wood Beast",
+      "chapter": "ch6",
+      "kind": "Yaoguai chief",
+      "area": "Foothills",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": [
+        "needs-check"
+      ]
+    },
+    {
+      "id": "stone-monkey",
+      "name": "Stone Monkey",
+      "chapter": "ch6",
+      "kind": "Character",
+      "area": "Birthstone (Heart of Birthstone)",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [],
+      "media": [],
+      "tags": []
+    },
+    {
+      "id": "great-sage-broken-shell",
+      "name": "Great Sage's Broken Shell",
+      "chapter": "ch6",
+      "kind": "Final boss",
+      "area": "Birthstone",
+      "find": "",
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": "",
+      "lore": "What remains of the Great Sage: his body and power without his mind. The game's ending turns on whether the Destined One takes up the Great Sage's last relic.",
+      "media": [],
+      "tags": [
+        "final",
+        "wukong"
       ]
     },
     {
@@ -291,21 +1644,21 @@
       ]
     },
     {
-      "id": "great-sage-broken-shell",
-      "name": "Great Sage's Broken Shell",
+      "id": "the-four-heavenly-kings",
+      "name": "The Four Heavenly Kings",
       "chapter": "ch6",
-      "kind": "Final boss",
+      "kind": "Secret boss",
       "area": "",
-      "find": "",
+      "find": [],
       "strats": [],
       "phases": [],
       "buildIds": [],
-      "rewards": "",
-      "lore": "What remains of the Great Sage: his body and power without his mind. The game's ending turns on whether the Destined One takes up the Great Sage's last relic.",
+      "rewards": [],
+      "lore": [],
       "media": [],
       "tags": [
-        "final",
-        "wukong"
+        "secret",
+        "needs-check"
       ]
     }
   ],

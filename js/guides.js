@@ -24,7 +24,10 @@ window.WukongGuides = (() => {
   const LOC_KINDS = { shrine: "Shrine", item: "Item", curio: "Curio", farming: "Farming spot", secret: "Secret area", npc: "NPC / quest", boss: "Boss arena", other: "Other" };
   const BUILD_KINDS = { gauntlet: "Gauntlet", "one-shot": "One-shot", training: "Training", gameplay: "Gameplay", farming: "Farming" };
   const LORE_TOPICS = { daoism: "Daoism (Taoism)", wukong: "Sun Wukong", game: "The game's story", other: "Other" };
-  const BOSS_KINDS = ["Chapter boss", "Yaoguai king", "Yaoguai chief", "Secret boss", "Final boss", "Lesser yaoguai"];
+  const BOSS_KINDS = ["Chapter boss", "Yaoguai king", "Yaoguai chief", "Character", "Secret boss", "Final boss", "Lesser yaoguai"];
+  // Boss list filters: a boss type, or one of its tags (tag:...)
+  const BOSS_FILTERS = { "Chapter boss": "Chapter bosses", "Yaoguai king": "Kings", "Yaoguai chief": "Chiefs", Character: "Characters",
+    "tag:secret": "Secret areas", "tag:optional": "Optional", "tag:needs-check": "Needs checking" };
 
   const UI_KEY = "wukong-guides-ui-v1";
   const ui = Object.assign({ tab: "bosses", chapter: "", kind: "", q: "", open: null, editing: null },
@@ -175,9 +178,10 @@ window.WukongGuides = (() => {
     const t = ui.tab;
     if (t === "media") return mediaHtml(words);
     const list = TABS.find(x => x.id === t).list;
-    const kinds = t === "locations" ? LOC_KINDS : t === "builds" ? BUILD_KINDS : t === "lore" ? LORE_TOPICS : null;
+    const kinds = t === "locations" ? LOC_KINDS : t === "builds" ? BUILD_KINDS : t === "lore" ? LORE_TOPICS : t === "bosses" ? BOSS_FILTERS : null;
     const kindKey = t === "lore" ? "topic" : "kind";
-    let items = G.all(list).filter(e => byCh(e) && (!ui.kind || !kinds || e[kindKey] === ui.kind) && matches(e, words));
+    const kindOk = e => !ui.kind || !kinds || (ui.kind.startsWith("tag:") ? (e.tags || []).includes(ui.kind.slice(4)) : e[kindKey] === ui.kind);
+    let items = G.all(list).filter(e => byCh(e) && kindOk(e) && matches(e, words));
     if (t === "chapters") items = items.slice().sort((a, b) => a.num - b.num);
     const noun = { bosses: "boss", locations: "location", lore: "lore entry", builds: "build guide", chapters: "chapter" }[t];
     const add = `<button class="primary" data-g="new" data-list="${list}">+ Add ${noun}</button>`;
@@ -188,7 +192,9 @@ window.WukongGuides = (() => {
       builds: "Gauntlet runs, one-shot setups, training routines and gameplay videos, linked to your loadouts.",
       chapters: "The six chapters: their region, story and the novel episodes behind them.",
     }[t];
-    return `<p class="g-intro">${intro}</p>${filtersHtml(kinds, `Search ${t}…`)}<div class="g-toolbar">${add}</div>
+    const total = G.all(list).length;
+    const count = t === "bosses" ? `<span class="g-count">${items.length === total ? `${total} bosses` : `${items.length} of ${total} bosses`}</span>` : "";
+    return `<p class="g-intro">${intro}</p>${filtersHtml(kinds, `Search ${t}…`)}<div class="g-toolbar">${count}${add}</div>
       ${items.length ? `<div class="g-grid">${items.map(e => cardHtml(list, e)).join("")}</div>`
         : `<div class="empty small"><h3>Nothing here yet</h3><p>${words.length || ui.chapter || ui.kind ? "No match for these filters." : emptyHint(t)}</p></div>`}`;
   }
@@ -202,7 +208,7 @@ window.WukongGuides = (() => {
     const sub = list === "bosses" ? [e.kind, chapterName(e.chapter)] : list === "locations" ? [LOC_KINDS[e.kind] || e.kind, chapterName(e.chapter)]
       : list === "builds" ? [BUILD_KINDS[e.kind] || e.kind, (e.loadoutIds || []).map(loadoutName).filter(Boolean).join(", ")]
       : list === "lore" ? [LORE_TOPICS[e.topic] || e.topic] : [e.region];
-    const blurb = list === "lore" ? (e.body || [])[0] : list === "chapters" ? e.summary : list === "bosses" ? (e.strats || [])[0] || e.lore : e.summary || e.find || e.notes;
+    const blurb = list === "lore" ? (e.body || [])[0] : list === "chapters" ? e.summary : list === "bosses" ? (e.strats || [])[0] || [].concat(e.lore || [])[0] || (e.area ? `Found in ${e.area}.` : "") : e.summary || e.find || e.notes;
     const counts = mediaCounts(e.media);
     return `<article class="g-card" data-g-open="${list}" data-id="${esc(e.id)}" tabindex="0">
       <div class="g-cover">${c ? `<img src="${esc(coverSrc(c))}" data-media="${esc(coverSrc(c))}" alt="" loading="lazy" decoding="async" ${c.w ? `width="${c.w}" height="${c.h}"` : ""}>`

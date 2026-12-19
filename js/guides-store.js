@@ -15,6 +15,7 @@ window.WukongGuidesStore = (() => {
   const FILE_URL = "data/guides.json";
   const API_URL = "api/guides";
   const LOCAL_KEY = "wukong-guides-v1";
+  const REMOVED_KEY = "wukong-guides-removed-v1";   // ids deleted in this browser, so a merge doesn't bring them back
   const LISTS = ["chapters", "bosses", "locations", "builds", "lore"];
   const EMPTY = () => ({ schema: 1, chapters: [], bosses: [], locations: [], builds: [], lore: [] });
 
@@ -60,6 +61,7 @@ window.WukongGuidesStore = (() => {
           mode = "static";
           const local = localStorage.getItem(LOCAL_KEY);
           data = normalize(JSON.parse(local || publishedText));
+          if (local) mergePublished(normalize(JSON.parse(publishedText)));
         } catch (e) { console.warn("Could not read", FILE_URL, e); }
       }
     }
@@ -68,6 +70,19 @@ window.WukongGuidesStore = (() => {
     }
     reindex();
     return data;
+  }
+
+  // Local edits are kept, but entries added to the published guides.json since then (new bosses etc.)
+  // are added in too, unless they were deleted in this browser.
+  function removedIds() { try { return new Set(JSON.parse(localStorage.getItem(REMOVED_KEY) || "[]")); } catch { return new Set(); } }
+  function mergePublished(pub) {
+    const gone = removedIds();
+    let added = 0;
+    for (const k of LISTS) {
+      const have = new Set(data[k].map(x => x.id));
+      for (const x of pub[k]) if (!have.has(x.id) && !gone.has(`${k}:${x.id}`)) { data[k].push(x); added++; }
+    }
+    return added;
   }
 
   async function poll() {
@@ -120,6 +135,7 @@ window.WukongGuidesStore = (() => {
   }
   function remove(list, id) {
     data[list] = data[list].filter(x => x.id !== id);
+    if (mode !== "file") try { const g = removedIds(); g.add(`${list}:${id}`); localStorage.setItem(REMOVED_KEY, JSON.stringify([...g])); } catch { /* full */ }
     save();
   }
   function move(list, id, delta) {
@@ -131,7 +147,7 @@ window.WukongGuidesStore = (() => {
   // Called after a successful publish to GitHub: what's in this browser is now the published version.
   function markPublished() {
     publishedText = JSON.stringify(data, null, 2) + "\n";
-    localStorage.removeItem(LOCAL_KEY);
+    localStorage.removeItem(LOCAL_KEY); localStorage.removeItem(REMOVED_KEY);
   }
   const fileText = () => JSON.stringify(data, null, 2) + "\n";
 
@@ -142,7 +158,7 @@ window.WukongGuidesStore = (() => {
   }
   function reset() {
     if (!publishedText) return false;
-    localStorage.removeItem(LOCAL_KEY);
+    localStorage.removeItem(LOCAL_KEY); localStorage.removeItem(REMOVED_KEY);
     data = normalize(JSON.parse(publishedText)); reindex();
     return true;
   }

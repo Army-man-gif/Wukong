@@ -15,7 +15,8 @@
 .chip.on { border-color: var(--gold); color: var(--gold2); background: var(--panel2); }
 .chip.build { border-color: #5f8fbf; }
 .chip.missing { opacity: .55; border: 1px dashed var(--line); }
-.g-toolbar { margin: 6px 0 12px; }
+.g-toolbar { margin: 6px 0 12px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.g-count { opacity: .75; font-size: .9em; }
 .muted { color: var(--muted); }
 .small { font-size: 12px; }
 
