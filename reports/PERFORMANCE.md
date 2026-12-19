@@ -1,12 +1,12 @@
 # Performance report
 
-Generated 2026-12-19 15:42 UTC at commit `4da1a94` by `tools/perf_report.py`. Updated automatically by the **Performance report** workflow (weekly and after each push to main).
+Generated 2026-12-19 15:47 UTC at commit `2ec88bc2` by `tools/perf_report.py`. Updated automatically by the **Performance report** workflow (weekly and after each push to main).
 
 ## Summary
 
 | | |
 |---|---|
-| Repository size (without .git) | 3.1 MB in 399 files |
+| Repository size (without .git) | 3.1 MB in 401 files |
 | First page load | 422.3 KB raw, **107.3 KB gzipped** (17 files) |
 | Item images | 361 files, 2.5 MB (avg 7.2 KB) |
 | Your photos and videos | 0 files, 0 B |
@@ -24,12 +24,12 @@ Generated 2026-12-19 15:42 UTC at commit `4da1a94` by `tools/perf_report.py`. Up
 
 | Metric | Value |
 |---|---|
-| DOMContentLoaded | 42 ms |
-| Load event | 42 ms |
-| First view rendered | 154 ms |
-| Open Guides tab | 59 ms |
-| Switch Guides sub-tab | 46 ms |
-| Search (after debounce) | 25 ms |
+| DOMContentLoaded | 54 ms |
+| Load event | 54 ms |
+| First view rendered | 159 ms |
+| Open Guides tab | 54 ms |
+| Switch Guides sub-tab | 40 ms |
+| Search (after debounce) | 27 ms |
 | Requests | 94 |
 | JS heap used | 9.5 MB |
 
@@ -62,9 +62,9 @@ Estimates: gzip size over the network's bandwidth plus about three round trips. 
 |---|---|
 | Item images | 2.5 MB |
 | App code | 264.4 KB |
-| Data | 164.3 KB |
-| Tools & CI | 80.0 KB |
-| Docs & other | 27.0 KB |
+| Data | 166.6 KB |
+| Tools & CI | 81.5 KB |
+| Docs & other | 29.9 KB |
 | Other | 1.1 KB |
 | Your item images | 504 B |
 
@@ -113,4 +113,5 @@ n = entries in a list, w = words in the search, k = photos/videos in one gallery
 
 | Date | Commit | First load (gzip) | Media | DCL |
 |---|---|---|---|---|
+| 2026-12-19 15:47 | 2ec88bc2 | 107.3 KB | 0 B | 54 ms |
 | 2026-12-19 15:42 | 4da1a94 | 107.3 KB | 0 B | 42 ms |
