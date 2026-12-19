@@ -1,0 +1,493 @@
+{
+  "schema": 1,
+  "chapters": [
+    {
+      "id": "ch1",
+      "num": 1,
+      "name": "Fire Illuminates the Black Clouds",
+      "region": "Black Wind Mountain",
+      "summary": "The Destined One sets out from Mount Huaguo and climbs Black Wind Mountain, where the Black Bear Guai rules from his cave above the old Guanyin temple.",
+      "lore": [
+        "In Journey to the West (chapters 16–17) the Black Bear Demon steals Tang Sanzang's precious kasaya after the abbot of the Guanyin Chan Temple tries to keep it by burning the pilgrims' lodgings. Sun Wukong cannot beat him alone and asks Guanyin for help; she subdues the bear and makes him the guardian of Mount Potalaka.",
+        "The chapter's temple setting, greedy monks and a bear who is half bandit, half aspiring immortal all come straight from that episode."
+      ],
+      "media": []
+    },
+    {
+      "id": "ch2",
+      "num": 2,
+      "name": "Yellow Sand, Lone Sorrow",
+      "region": "Yellow Wind Ridge",
+      "summary": "A desert ridge of rat and tiger guai, sandstorms and a buried kingdom, ruled by the Yellow Wind Sage.",
+      "lore": [
+        "In the novel (chapters 20–21) the Yellow Wind Demon is a yellow marten (a weasel-like creature) from Spirit Mountain who stole the Buddha's lamp oil and fled to Yellow Wind Ridge. His Samadhi Wind blinds Wukong, and the Bodhisattva Lingji subdues him with the Wind-Stopping Pill and a flying dragon staff.",
+        "The game expands this into a fallen desert kingdom and a story about sand, loss and the cost of chasing enlightenment."
+      ],
+      "media": []
+    },
+    {
+      "id": "ch3",
+      "num": 3,
+      "name": "The Snow-Veiled Temple",
+      "region": "The New West",
+      "summary": "Frozen temples and a false Buddhist paradise built by Yellowbrow, who preaches that desire is the true path.",
+      "lore": [
+        "The Yellow-Browed Great King (chapters 65–66) is Maitreya's servant boy who steals his master's treasures, builds a fake Thunderclap Monastery called Lesser Thunderclap, and traps Wukong under a pair of golden cymbals. Maitreya himself finally comes to collect him.",
+        "The chapter plays on that fake-temple idea: a monastery full of guai who have copied the outward forms of Buddhism without the substance."
+      ],
+      "media": []
+    },
+    {
+      "id": "ch4",
+      "num": 4,
+      "name": "The Webbed Hollow",
+      "region": "The Webbed Hollow",
+      "summary": "Spider spirits, Daoist temples and the Hundred-Eyed Daoist Master, with Zhu Bajie travelling beside you.",
+      "lore": [
+        "Two linked episodes from the novel meet here: the seven spider spirits of Gossamer Cave (chapters 72–73), and their sworn brother, the Daoist of the Yellow Flower Temple, a centipede with a thousand golden eyes along his body who poisons the pilgrims' tea. The Bodhisattva Pilanpo defeats him with an embroidery needle forged in the sun's eye.",
+        "Zhu Bajie, Wukong's fellow disciple, has a large role in this chapter; in the novel he is the gluttonous, lustful former Marshal of the Heavenly Canopy, banished for flirting with the moon goddess Chang'e."
+      ],
+      "media": []
+    },
+    {
+      "id": "ch5",
+      "num": 5,
+      "name": "Golden Child, Crimson Blood",
+      "region": "Flaming Mountains",
+      "summary": "Burning mountains, fire guai and the family of the Bull Demon King: Princess Iron Fan and their son Red Boy.",
+      "lore": [
+        "Red Boy (chapters 40–42) is the son of the Bull Demon King and Princess Iron Fan. He breathes Samadhi Fire that even Wukong cannot put out, and is finally subdued by Guanyin, who makes him her attendant Sudhana (Shancai Tongzi).",
+        "The Flaming Mountains (chapters 59–61) are the episode where Wukong must borrow the palm-leaf fan from Princess Iron Fan to put out the fires, fighting his old sworn brother the Bull Demon King to get it."
+      ],
+      "media": []
+    },
+    {
+      "id": "ch6",
+      "num": 6,
+      "name": "The Unfinished Journey",
+      "region": "Mount Huaguo",
+      "summary": "Home: Flower-Fruit Mountain, where Sun Wukong was born. The last relics, the last trials, and the question of what the Great Sage left behind.",
+      "lore": [
+        "Mount Huaguo (Flower-Fruit Mountain) is where Sun Wukong was born from a stone egg and became king of the monkeys at the Water Curtain Cave (chapter 1).",
+        "Erlang Shen, the Sacred Divinity with the third eye, is the general who finally captured Wukong during the Havoc in Heaven (chapter 6), with Laozi knocking him down with his diamond snare."
+      ],
+      "media": []
+    }
+  ],
+  "bosses": [
+    {
+      "id": "black-bear-guai",
+      "name": "Black Bear Guai",
+      "chapter": "ch1",
+      "kind": "Chapter boss",
+      "area": "",
+      "find": "",
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": "",
+      "lore": "The Black Bear Demon of the novel stole Tang Sanzang's kasaya and was made a guardian of Mount Potalaka by Guanyin. In the game he is a refined, ambitious guai who wants to become an immortal.",
+      "media": [],
+      "tags": [
+        "fire",
+        "chapter-end"
+      ]
+    },
+    {
+      "id": "guangzhi",
+      "name": "Guangzhi",
+      "chapter": "ch1",
+      "kind": "Yaoguai chief",
+      "area": "",
+      "find": "",
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": "",
+      "lore": "A wolf monk with twin fire blades. His transformation becomes your first transformation spell after you beat him.",
+      "media": [],
+      "tags": [
+        "fire",
+        "transformation"
+      ]
+    },
+    {
+      "id": "lingxuzi",
+      "name": "Lingxuzi",
+      "chapter": "ch1",
+      "kind": "Yaoguai chief",
+      "area": "",
+      "find": "",
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": "",
+      "lore": "In the novel, Lingxuzi is the white-robed Daoist (a wolf spirit) at the Black Bear Demon's birthday gathering; Guanyin takes on his form to trick the bear. Here he is the grey wolf guarding the shrine of Black Wind Mountain.",
+      "media": [],
+      "tags": [
+        "wolf"
+      ]
+    },
+    {
+      "id": "whiteclad-noble",
+      "name": "Whiteclad Noble",
+      "chapter": "ch1",
+      "kind": "Yaoguai chief",
+      "area": "",
+      "find": "",
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": "",
+      "lore": "The white-robed scholar is the novel's white-flower snake spirit, one of the Black Bear Demon's guests whom Wukong kills before confronting the bear.",
+      "media": [],
+      "tags": [
+        "snake"
+      ]
+    },
+    {
+      "id": "yellow-wind-sage",
+      "name": "Yellow Wind Sage",
+      "chapter": "ch2",
+      "kind": "Chapter boss",
+      "area": "",
+      "find": "",
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": "",
+      "lore": "A yellow marten who stole the Buddha's lamp oil and fled to the ridge. His Samadhi Wind is said to be so fierce it can blind even the Great Sage.",
+      "media": [],
+      "tags": [
+        "wind",
+        "chapter-end"
+      ]
+    },
+    {
+      "id": "tiger-vanguard",
+      "name": "Tiger Vanguard",
+      "chapter": "ch2",
+      "kind": "Yaoguai king",
+      "area": "",
+      "find": "",
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": "",
+      "lore": "In the novel the Yellow Wind Demon's tiger vanguard captures Tang Sanzang and is later killed by Zhu Bajie.",
+      "media": [],
+      "tags": [
+        "tiger"
+      ]
+    },
+    {
+      "id": "yellowbrow",
+      "name": "Yellowbrow",
+      "chapter": "ch3",
+      "kind": "Chapter boss",
+      "area": "",
+      "find": "",
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": "",
+      "lore": "Maitreya's servant boy turned false Buddha of Lesser Thunderclap, armed with stolen golden cymbals and a cloth bag that can swallow armies.",
+      "media": [],
+      "tags": [
+        "chapter-end"
+      ]
+    },
+    {
+      "id": "kang-jin-loong",
+      "name": "Kang-Jin Loong",
+      "chapter": "ch3",
+      "kind": "Yaoguai king",
+      "area": "",
+      "find": "",
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": "",
+      "lore": "The Kang-Jin Loong (Gold Dragon of Kang constellation) is one of the 28 lunar mansions; in the novel he pierces the golden cymbals with his horn so Wukong can escape.",
+      "media": [],
+      "tags": [
+        "dragon",
+        "lightning"
+      ]
+    },
+    {
+      "id": "hundred-eyed-daoist-master",
+      "name": "Hundred-Eyed Daoist Master",
+      "chapter": "ch4",
+      "kind": "Chapter boss",
+      "area": "",
+      "find": "",
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": "",
+      "lore": "The centipede Daoist of Yellow Flower Temple whose many golden eyes release a blinding light. A pointed Daoist villain: the novel often mocks Daoist priests who chase immortality through poison and alchemy.",
+      "media": [],
+      "tags": [
+        "daoist",
+        "poison",
+        "chapter-end"
+      ]
+    },
+    {
+      "id": "second-sister",
+      "name": "Second Sister",
+      "chapter": "ch4",
+      "kind": "Yaoguai king",
+      "area": "",
+      "find": "",
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": "",
+      "lore": "One of the seven spider spirits of Gossamer Cave, the sworn sisters of the Hundred-Eyed Daoist Master.",
+      "media": [],
+      "tags": [
+        "spider",
+        "poison"
+      ]
+    },
+    {
+      "id": "red-boy",
+      "name": "Red Boy",
+      "chapter": "ch5",
+      "kind": "Chapter boss",
+      "area": "",
+      "find": [],
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": [],
+      "lore": [
+        "Son of the Bull Demon King and Princess Iron Fan, master of Samadhi Fire. In the novel he becomes Guanyin's attendant Sudhana."
+      ],
+      "media": [],
+      "tags": [
+        "fire",
+        "chapter-end"
+      ]
+    },
+    {
+      "id": "erlang",
+      "name": "Erlang, the Sacred Divinity",
+      "chapter": "ch6",
+      "kind": "Secret boss",
+      "area": "",
+      "find": "",
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": "",
+      "lore": "The general of Heaven who captured Wukong during the Havoc in Heaven, with his third eye and his hound Xiaotian.",
+      "media": [],
+      "tags": [
+        "secret",
+        "heaven"
+      ]
+    },
+    {
+      "id": "great-sage-broken-shell",
+      "name": "Great Sage's Broken Shell",
+      "chapter": "ch6",
+      "kind": "Final boss",
+      "area": "",
+      "find": "",
+      "strats": [],
+      "phases": [],
+      "buildIds": [],
+      "rewards": "",
+      "lore": "What remains of the Great Sage: his body and power without his mind. The game's ending turns on whether the Destined One takes up the Great Sage's last relic.",
+      "media": [],
+      "tags": [
+        "final",
+        "wukong"
+      ]
+    }
+  ],
+  "locations": [],
+  "builds": [
+    {
+      "id": "gauntlet-starter",
+      "kind": "gauntlet",
+      "title": "Gauntlet build (fill in)",
+      "loadoutIds": [
+        "safer-glass-cannon"
+      ],
+      "summary": "",
+      "steps": [],
+      "media": []
+    },
+    {
+      "id": "one-shot-15-wukong",
+      "kind": "one-shot",
+      "title": "15 Sun Wukong one-shot",
+      "loadoutIds": [
+        "ng3-15-wukong-one-shot"
+      ],
+      "summary": "",
+      "steps": [],
+      "media": []
+    },
+    {
+      "id": "spellbind-one-shot",
+      "kind": "one-shot",
+      "title": "Spell Binder burst",
+      "loadoutIds": [
+        "spellbinder-tank",
+        "spellbinder-poison"
+      ],
+      "summary": "",
+      "steps": [],
+      "media": []
+    },
+    {
+      "id": "stunlock-gameplay",
+      "kind": "gameplay",
+      "title": "Stunlock gameplay",
+      "loadoutIds": [
+        "stunlock-core"
+      ],
+      "summary": "",
+      "steps": [],
+      "media": []
+    }
+  ],
+  "lore": [
+    {
+      "id": "dao-basics",
+      "topic": "daoism",
+      "title": "The Dao: Daoism (Taoism) in brief",
+      "body": [
+        "“Daoist” and “Taoist” are the same word: Dao is the pinyin spelling and Tao the older Wade–Giles spelling of 道, “the Way”.",
+        "Daoism grows from texts such as the Daodejing (attributed to Laozi) and the Zhuangzi. The Dao is the nameless source and pattern of all things; the sage lives by following it rather than forcing things, a quality called wu wei (effortless action).",
+        "Religious Daoism added practices aimed at long life and immortality: breathing and meditation, internal alchemy (cultivating qi and the elixir inside the body) and external alchemy (pills and elixirs). Journey to the West borrows this vocabulary constantly, and many of its villains are guai trying to become immortal by shortcut."
+      ],
+      "related": {
+        "bosses": [
+          "hundred-eyed-daoist-master"
+        ],
+        "chapters": [
+          "ch4"
+        ]
+      },
+      "media": []
+    },
+    {
+      "id": "yin-yang-wuxing",
+      "topic": "daoism",
+      "title": "Yin–yang and the Five Phases",
+      "body": [
+        "Yin and yang are the paired, interdependent forces (dark and light, still and moving) whose balance makes up everything. The Five Phases (wuxing: wood, fire, earth, metal, water) describe how things generate and overcome each other.",
+        "Wukong is imprisoned under the Five Elements Mountain (五行山) for 500 years: the Buddha's palm turned into a mountain of the five phases. The novel also maps the pilgrims onto alchemical symbols: Wukong is often called the “Metal Lord” and the “mind-monkey”, Zhu Bajie the “Wood Mother”, and Sha Wujing the “Yellow Dame” (earth)."
+      ],
+      "related": {
+        "bosses": [],
+        "chapters": []
+      },
+      "media": []
+    },
+    {
+      "id": "laozi",
+      "topic": "daoism",
+      "title": "Laozi, Taishang Laojun and the elixir",
+      "body": [
+        "Laozi, deified as Taishang Laojun (the Supreme Old Lord), is one of the highest Daoist gods in the novel. During the Havoc in Heaven, Wukong eats Laojun's golden elixir pills, gulping down years of work.",
+        "After Wukong's capture, Laojun puts him in the Eight Trigrams Furnace for 49 days to refine him away. Instead the smoke gives him his “fiery golden eyes” (火眼金睛), the eyes that see through any disguise, and he breaks out."
+      ],
+      "related": {
+        "bosses": [
+          "erlang"
+        ],
+        "chapters": [
+          "ch6"
+        ]
+      },
+      "media": []
+    },
+    {
+      "id": "wukong-birth",
+      "topic": "wukong",
+      "title": "Sun Wukong: the stone monkey",
+      "body": [
+        "Sun Wukong is born from a stone egg on the summit of Mount Huaguo, nourished by heaven and earth. He leads the monkeys through the waterfall into the Water Curtain Cave and becomes the Handsome Monkey King.",
+        "Fearing death, he travels for years to find the Patriarch Subhuti, who names him Sun Wukong (“awakened to emptiness”) and teaches him the 72 earthly transformations and the cloud somersault, which carries him 108,000 li in one leap."
+      ],
+      "related": {
+        "bosses": [],
+        "chapters": [
+          "ch6"
+        ]
+      },
+      "media": []
+    },
+    {
+      "id": "wukong-staff",
+      "topic": "wukong",
+      "title": "Ruyi Jingu Bang: the staff",
+      "body": [
+        "Wukong takes his weapon from the Dragon King of the Eastern Sea: the Ruyi Jingu Bang (as-you-will gold-banded staff), once used to measure the depth of the Milky Way. It weighs 13,500 jin and can shrink to the size of a needle, which he keeps behind his ear.",
+        "In the game, Jingubang is the staff you earn late, and the Destined One's whole combat style (staff stances, transformations, clones from hair) echoes the novel's Wukong."
+      ],
+      "related": {
+        "bosses": [],
+        "chapters": []
+      },
+      "media": []
+    },
+    {
+      "id": "havoc-in-heaven",
+      "topic": "wukong",
+      "title": "Havoc in Heaven and the Five Elements Mountain",
+      "body": [
+        "Heaven tries to tame Wukong with minor posts: keeper of the heavenly horses, then guardian of the Peach Garden. He eats the peaches of immortality, crashes the Queen Mother's banquet, eats Laozi's pills, and fights the armies of Heaven to a standstill, calling himself the Great Sage Equal to Heaven.",
+        "Erlang Shen finally captures him. After the furnace fails, the Buddha bets Wukong cannot leap out of his palm; Wukong somersaults to the pillars at the end of the world, and finds they are the Buddha's fingers. He is pinned beneath the Five Elements Mountain for 500 years."
+      ],
+      "related": {
+        "bosses": [
+          "erlang"
+        ],
+        "chapters": [
+          "ch6"
+        ]
+      },
+      "media": []
+    },
+    {
+      "id": "journey",
+      "topic": "wukong",
+      "title": "The journey west",
+      "body": [
+        "Guanyin frees Wukong to protect the monk Tang Sanzang on the pilgrimage to India for the scriptures. A golden headband, tightened by a spell, keeps him in line. Zhu Bajie, Sha Wujing and the White Dragon Horse join them, and they survive 81 trials.",
+        "At the end Wukong becomes the Victorious Fighting Buddha (斗战胜佛) and the headband disappears. Black Myth: Wukong begins after this: the Great Sage gives up his title, is struck down by Heaven, and his power is scattered as six relics."
+      ],
+      "related": {
+        "bosses": [
+          "great-sage-broken-shell"
+        ],
+        "chapters": []
+      },
+      "media": []
+    },
+    {
+      "id": "six-senses",
+      "topic": "game",
+      "title": "The six relics and the six senses",
+      "body": [
+        "The relics the Destined One gathers stand for the six senses (the six roots, 六根, of Buddhism: eye, ear, nose, tongue, body and mind). The game's six chapters each lead to one.",
+        "The novel itself plays on this: early on, Wukong kills six bandits named after the six senses (Eye That Sees and Delights, Ear That Hears and Rages, and so on), and the monk's disciples are often read as parts of one mind on the path to enlightenment."
+      ],
+      "related": {
+        "bosses": [
+          "great-sage-broken-shell"
+        ],
+        "chapters": []
+      },
+      "media": []
+    }
+  ]
+}

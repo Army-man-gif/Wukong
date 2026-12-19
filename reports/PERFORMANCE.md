@@ -1,0 +1,116 @@
+# Performance report
+
+Generated 2026-12-19 15:42 UTC at commit `4da1a94` by `tools/perf_report.py`. Updated automatically by the **Performance report** workflow (weekly and after each push to main).
+
+## Summary
+
+| | |
+|---|---|
+| Repository size (without .git) | 3.1 MB in 399 files |
+| First page load | 422.3 KB raw, **107.3 KB gzipped** (17 files) |
+| Item images | 361 files, 2.5 MB (avg 7.2 KB) |
+| Your photos and videos | 0 files, 0 B |
+| Loadouts | 14 |
+| Catalog items | 360 |
+| Guide bosses | 13 |
+| Guide locations | 0 |
+| Guide lore | 8 |
+| Guide builds | 4 |
+| Guide chapters | 6 |
+| Guide media items | 0 |
+| Videos without a poster | 0 |
+
+## Measured in headless Chromium (median of 5 runs, local server)
+
+| Metric | Value |
+|---|---|
+| DOMContentLoaded | 42 ms |
+| Load event | 42 ms |
+| First view rendered | 154 ms |
+| Open Guides tab | 59 ms |
+| Switch Guides sub-tab | 46 ms |
+| Search (after debounce) | 25 ms |
+| Requests | 94 |
+| JS heap used | 9.5 MB |
+
+![Measured times](charts/time-trend.svg)
+
+## Load size and estimated time
+
+Estimates: gzip size over the network's bandwidth plus about three round trips. Images and videos aren't included: they load lazily, as you scroll to them or press play.
+
+| Network | Estimated first load |
+|---|---|
+| Slow 3G | 3.40 s |
+| Fast 3G | 1.00 s |
+| 4G | 0.28 s |
+| Broadband | 0.08 s |
+
+![Estimated load time](charts/load-time-estimate.svg)
+
+![First-load files](charts/initial-load.svg)
+
+![Size over time](charts/size-trend.svg)
+
+## Storage
+
+![Storage by category](charts/storage-by-category.svg)
+
+![Formats](charts/media-formats.svg)
+
+| Category | Size |
+|---|---|
+| Item images | 2.5 MB |
+| App code | 264.4 KB |
+| Data | 164.3 KB |
+| Tools & CI | 80.0 KB |
+| Docs & other | 27.0 KB |
+| Other | 1.1 KB |
+| Your item images | 504 B |
+
+### Largest images and media
+
+| File | Size |
+|---|---|
+| `images/items/sources.json` | 67.8 KB |
+| `images/items/spell/a-pluck-of-many.webp` | 20.6 KB |
+| `images/items/consumable/celestial-jade-lotus-pill.webp` | 18.7 KB |
+| `images/items/headgear/golden-feng-tail-crown-original.webp` | 18.5 KB |
+| `images/items/consumable/celestial-nonary-pill.webp` | 17.7 KB |
+| `images/items/spell/immobilize.webp` | 17.5 KB |
+| `images/items/headgear/golden-feng-tail-crown.webp` | 17.3 KB |
+| `images/items/chest/gold-suozi-armor.webp` | 13.7 KB |
+| `images/items/headgear/lion-head-of-opulence.webp` | 13.4 KB |
+| `images/items/relic/envious-tongue.webp` | 12.8 KB |
+
+### Suggestions
+
+- Nothing to fix: all photos are in modern formats and nothing is near GitHub's size limits.
+
+
+## Time and space complexity
+
+| Operation | Time | Space | How |
+|---|---|---|---|
+| Find a guide entry by id | O(1) | O(n) index | `Map` per list in `js/guides-store.js`, rebuilt only when data changes |
+| Search guides | O(n · w) per search, after typing stops | O(n) cached text | Each entry's searchable text is built once and cached (`WeakMap`); input debounced 120 ms |
+| Filter by chapter / type | O(n) | O(1) | Single pass with the search |
+| Render a list of cards | O(n) DOM nodes, but off-screen cards skip layout and paint | O(n) | CSS `content-visibility: auto` |
+| Gallery with k photos/videos | O(k) markup, O(1) network until viewed | O(k) | `loading="lazy"` images, `preload="none"` videos with a WebP poster, YouTube as a thumbnail until clicked |
+| Swipe / next / previous | O(1) | O(1) | Native scroll-snap; dots update once per animation frame |
+| All gallery and editor events | O(1) listeners per page | O(1) | One delegated listener on `#main` instead of one per item |
+| Save guides | O(n) serialise, at most once per 400 ms of edits | O(n) | Edits coalesced into one write |
+| Photo upload (quick) | O(pixels) | O(pixels) | Downscale to 1920 px + WebP encode (usually 5–20× smaller than PNG screenshots) |
+| Photo editor preview | O(preview pixels ≤ 900²) per slider move | same | Full-size render only when computing the final size and on save |
+| Sharpen (upscale) | O(pixels) | O(pixels) | 3×3 unsharp mask, single pass |
+| Video trim / speed / colour | O(1) | O(1) | Stored as settings and applied on playback; no re-encode |
+| Video re-encode | O(duration ÷ speed), real time | streamed chunks | `MediaRecorder` on a canvas at the chosen resolution and bitrate |
+| Loadout picker search | O(n) per search | O(n) | Debounced 90 ms |
+
+n = entries in a list, w = words in the search, k = photos/videos in one gallery.
+
+## History
+
+| Date | Commit | First load (gzip) | Media | DCL |
+|---|---|---|---|---|
+| 2026-12-19 15:42 | 4da1a94 | 107.3 KB | 0 B | 42 ms |

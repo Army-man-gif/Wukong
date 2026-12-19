@@ -37,6 +37,27 @@ See **[DEPLOY.md](DEPLOY.md)**. In short: Settings → Pages → Source = **GitH
 
 Data is saved in your browser's local storage. Uploaded images are shrunk to 256 px to keep that small.
 
+## Guides
+
+The **Guides** tab holds everything that isn't a loadout. Open it directly with `#guides` at the end of the URL.
+
+- **Bosses**: how to find each arena, your strats step by step, phases, rewards, recommended loadouts (one click opens them) and lore.
+- **Locations**: shrines, items, curios, secret areas, NPC quests and farming spots, with the route and what you get.
+- **Lore**: Daoism (Taoism), Sun Wukong's story from Journey to the West, and how the game uses them. Bosses and chapters carry their own lore too.
+- **Builds & gameplay**: gauntlet, one-shot, training and farming guides linked to your loadouts, with gameplay clips.
+- **Chapters**: each chapter's story, bosses and locations.
+- **Media**: every photo and video in one swipeable library.
+
+Everything is in **`data/guides.json`** (format in [data/GUIDES.md](data/GUIDES.md)); your screenshots and clips go in **`media/`**. Click **Edit** on any entry to change it. Drop files on the editor, paste a screenshot with Ctrl+V, or paste a YouTube link.
+
+**Photos and videos.** Galleries swipe on touch, trackpad, mouse drag or arrow keys, and open fullscreen with zoom. Photos can be cropped, rotated, flipped, colour-adjusted, sharpened, scaled down or up (10–400 %) and saved as WebP, AVIF, JPEG or PNG at the quality you pick, with the resulting size shown before you save. Videos can be trimmed, sped up or slowed, and colour-adjusted without re-encoding (the settings are applied on playback), or re-encoded to a new file at 360p to 4K, 24–60 fps and the bitrate you choose. Nothing heavy loads until you look at it: pictures load lazily, videos show a small poster until played, and YouTube stays a thumbnail until clicked.
+
+With `start.bat` running, guide edits save to `data/guides.json` and uploads to `media/`. On GitHub Pages, edits stay in your browser until you **Download guides.json**, and each upload is kept in the browser and downloaded so you can put it in `media/` and push.
+
+## Performance report
+
+**[reports/PERFORMANCE.md](reports/PERFORMANCE.md)** is rebuilt by the *Performance report* workflow every Monday, after every push to `main` and on demand. It covers storage by category and format, first-load size and estimated time on different networks, load and render times measured in headless Chromium, the time and space complexity of each operation, suggestions, and trend charts. Run it locally with `python tools/perf_report.py` (add `--measure` for real timings if you have Node and Playwright).
+
 ## Files
 
 | Path | What |
@@ -51,7 +72,12 @@ Data is saved in your browser's local storage. Uploaded images are shrunk to 256
 | `data/stats.js` | Item stats (attack, defense, crit, resistances...) for the Compare view, generated |
 | `tools/fetch_stats.py` | Rebuilds the stats from the wiki: `python tools/fetch_stats.py` |
 | `js/compare.js`, `css/compare.css` | The Compare view |
+| `data/guides.json` | **Guides**: bosses, locations, lore, builds, chapters. Format in `data/GUIDES.md` |
+| `media/` | Your screenshots and clips for the guides |
+| `js/guides.js`, `js/guides-store.js`, `js/media.js`, `css/guides.css` | The Guides tab, its data layer, and the galleries and media editor |
+| `tools/perf_report.py`, `tools/perf_measure.mjs` | Builds `reports/PERFORMANCE.md` |
 | `start.bat` | Local launcher for Windows |
 | `.github/workflows/deploy.yml` | GitHub Pages auto-deploy |
+| `.github/workflows/perf-report.yml` | Weekly performance report |
 
 Black Myth: Wukong is © Game Science. Item images belong to their owners and are loaded from the Fandom wiki. This is a fan tool.

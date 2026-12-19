@@ -1,0 +1,52 @@
+# Regenerates reports/PERFORMANCE.md (storage, page weight, measured load times, complexity, charts)
+# and commits it. Runs weekly, after every push to main, and on demand from the Actions tab.
+name: Performance report
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["reports/**"]
+  schedule:
+    - cron: "0 6 * * 1"      # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: perf-report
+  cancel-in-progress: true
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install headless Chromium for the timing runs
+        run: |
+          npm install --no-save --prefix /tmp/pw playwright@1
+          /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
+
+      - name: Build the report
+        env:
+          NODE_PATH: /tmp/pw/node_modules
+        run: python tools/perf_report.py --measure
+
+      - name: Commit it
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git commit -m "Update performance report"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
