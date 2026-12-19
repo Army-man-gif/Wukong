@@ -61,7 +61,7 @@ window.WukongGuides = (() => {
   const chapterName = id => { const c = G.get("chapters", id); return c ? `Ch. ${c.num}: ${c.region || c.name}` : ""; };
   const loadoutName = id => { const l = ctx.loadouts().find(x => x.id === id); return l ? l.name : null; };
   const cover = e => (e.media || []).find(m => m.type === "image" || (m.type === "video" && m.poster) || m.type === "youtube");
-  const coverSrc = m => !m ? "" : m.type === "image" ? m.src : m.type === "video" ? m.poster : `https://i.ytimg.com/vi/${m.id}/mqdefault.jpg`;
+  const coverSrc = m => !m ? "" : m.type === "image" ? m.src : m.type === "video" ? m.poster || "" : m.type === "youtube" ? `https://i.ytimg.com/vi/${m.id}/mqdefault.jpg` : "";
   const initials = n => String(n || "?").split(/[\s-]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
 
   // ---------- render ----------
@@ -149,7 +149,7 @@ window.WukongGuides = (() => {
   }
   function mediaCounts(media) {
     const m = media || [];
-    const p = m.filter(x => x.type === "image").length, v = m.filter(x => x.type === "video" || x.type === "youtube").length;
+    const p = m.filter(x => x.type === "image").length, v = m.length - p;
     return [p && `📷 ${p}`, v && `🎬 ${v}`].filter(Boolean).join(" ");
   }
 
@@ -221,7 +221,7 @@ window.WukongGuides = (() => {
       if (m.bytes) { bytes += m.bytes; known++; }
     }
     const kind = ui.kind;
-    const shown = all.filter(x => (!kind || (kind === "video" ? x.m.type === "video" || x.m.type === "youtube" : x.m.type === kind))
+    const shown = all.filter(x => (!kind || (kind === "video" ? x.m.type !== "image" : x.m.type === kind))
       && (!ui.chapter || x.e.chapter === ui.chapter) && (!words.length || words.every(w => `${x.m.caption || ""} ${x.e.name || x.e.title}`.toLowerCase().includes(w))));
     const key = "library";
     const lbList = shown.map(x => x.m);
@@ -279,7 +279,7 @@ window.WukongGuides = (() => {
           <label class="check"><input type="checkbox" class="mm-editor" ${localStorage.getItem("wukong-mm-editor") === "1" ? "checked" : ""}> Open the editor for each file (crop, filters, scale, trim)</label>
           <p class="muted small">Without the editor, photos are converted to ${M.canvasType.webp ? "WebP" : "JPEG"} and capped at 1920 px; videos are kept as they are, with a small poster frame so pages stay fast.
           ${G.mode === "file" ? "Files are saved into the media/ folder." : "You're not running start.bat, so each file is kept in this browser and also downloaded: put it in the repo's media/ folder at the path shown to publish it."}</p>
-          <div class="mm-url"><input class="search mm-link" placeholder="…or paste a YouTube or other video link"><button type="button" data-g="add-link">Add link</button></div>
+          <div class="mm-url"><input class="search mm-link" placeholder="…or paste a video link: YouTube, Vimeo, Streamable, Google Drive, Dropbox or a direct .mp4/.webm"><button type="button" data-g="add-link">Add link</button></div>
           <p class="mm-progress muted small"></p>
         </div>
       </section>
@@ -290,7 +290,7 @@ window.WukongGuides = (() => {
     return `<div class="mm-item" data-mi="${i}">
       <div class="mm-thumb">${src ? `<img src="${esc(src)}" data-media="${esc(src)}" alt="" loading="lazy" decoding="async">` : "🔗"}${m.type !== "image" ? `<span class="lib-play">▶</span>` : ""}</div>
       <input class="mm-cap" data-mi-cap="${i}" placeholder="Caption" value="${esc(m.caption || "")}">
-      <span class="muted small">${esc(m.type)}${m.w ? ` ${m.w}×${m.h}` : ""}${m.bytes ? ` · ${M.fmtBytes(m.bytes)}` : ""}${m.start || m.end ? ` · ${m.start || 0}s–${m.end || "end"}` : ""}</span>
+      <span class="muted small">${esc(m.type)}${m.w ? ` ${m.w}×${m.h}` : ""}${m.bytes ? ` · ${M.fmtBytes(m.bytes)}` : ""}${m.start || m.end ? ` · ${m.start || 0}s–${m.end || "end"}` : ""}${m.chunks ? ` · ${m.chunks.length} parts` : ""}${m.provider ? ` · ${esc(m.provider)}` : ""}</span>
       <div class="mm-btns">${m.type === "image" || m.type === "video" ? `<button type="button" data-mm="edit" title="Edit">✎</button>` : ""}
         <button type="button" data-mm="left" title="Move earlier">◀</button><button type="button" data-mm="right" title="Move later">▶</button>
         <button type="button" class="danger" data-mm="del" title="Remove">✕</button></div></div>`;
@@ -375,9 +375,10 @@ window.WukongGuides = (() => {
         const inp = $(".mm-link", root), url = inp.value.trim();
         if (!url) return;
         readForm(form);
-        const yt = M.parseYouTube(url);
-        if (!yt && !/^https?:\/\//.test(url)) return ctx.toast("That doesn't look like a link.");
-        (ui.editing.draft.media = ui.editing.draft.media || []).push(yt || { type: "link", src: url });
+        const item = M.parseVideoLink(url);
+        if (!item) return ctx.toast("That doesn't look like a link.");
+        if (item.type === "embed") item.src = url;
+        (ui.editing.draft.media = ui.editing.draft.media || []).push(item);
         refreshMedia();
       }
     });

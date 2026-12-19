@@ -14,5 +14,8 @@ choose otherwise. Videos are kept as you upload them (or re-encoded to WebM/MP4 
 press play. Trims, speed and colour edits on videos are stored in guides.json and applied on playback,
 so they never cost a re-encode.
 
-GitHub warns on files over 50 MB and refuses files over 100 MB. For long videos, either re-encode
-them smaller in the editor or upload to YouTube and paste the link instead.
+**Big videos.** GitHub refuses files over 100 MB, so any video over 45 MB is saved as parts
+(`name.part000.webm`, `name.part001.webm`, …) and `guides.json` lists them. The player joins the parts
+back up and plays them on the page; re-encoded WebM clips start playing as soon as the first part arrives.
+The whole GitHub Pages site has a 1 GB limit, so for long gameplay videos it's still better to upload them
+to YouTube, Vimeo, Streamable or Google Drive and paste the link: those play in an embedded player on the page too.

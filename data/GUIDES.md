@@ -33,7 +33,10 @@ Any text field can be a string or a list of strings (one paragraph or step each)
 { "type": "video", "src": "media/builds/x/b2.mp4", "poster": "media/builds/x/b2.poster.webp",
   "start": 12.5, "end": 40, "rate": 1.5, "filter": "brightness(110%) contrast(105%)", "caption": "Full kill" }
 { "type": "youtube", "id": "VIDEO_ID", "start": 30, "caption": "..." }
-{ "type": "link", "src": "https://...", "caption": "..." }
+{ "type": "video", "src": "media/x/c3.part000.webm", "chunks": ["media/x/c3.part000.webm", "media/x/c3.part001.webm"],
+  "mime": "video/webm", "codecs": "vp9,opus", "poster": "media/x/c3.poster.webp" }   // a big video split into 45 MB parts
+{ "type": "embed", "provider": "Vimeo", "url": "https://player.vimeo.com/video/123", "src": "https://vimeo.com/123" }
+{ "type": "link", "src": "https://...", "caption": "..." }   // shown in an embedded frame, with an open-in-new-tab button
 ```
 
 `start`/`end` trim a video and `rate` sets its speed when it plays; the file itself isn't changed.

@@ -90,6 +90,66 @@ window.WukongMedia = (() => {
     return src;
   }
 
+  // Videos bigger than this are split into parts. GitHub refuses files over 100 MB and warns
+  // over 50 MB; GitHub Pages serves any number of parts, and the player joins them back up.
+  const CHUNK = window.WUKONG_CHUNK_BYTES || 45 * 1024 * 1024;   // overridable for testing
+  async function storeVideo(path, ext, blob) {
+    if (blob.size <= CHUNK) return { src: await storeFile(`${path}.${ext}`, blob) };
+    const chunks = [];
+    for (let i = 0, off = 0; off < blob.size; i++, off += CHUNK) {
+      chunks.push(await storeFile(`${path}.part${String(i).padStart(3, "0")}.${ext}`, blob.slice(off, off + CHUNK, blob.type)));
+    }
+    return { src: chunks[0], chunks, mime: (blob.type || `video/${ext}`).split(";")[0] };
+  }
+  // The whole file for a media item, joining parts and falling back to this browser's copy.
+  async function mediaBlob(m) {
+    if (!m.chunks) return blobFor(m.src);
+    const parts = [];
+    for (const c of m.chunks) parts.push(await blobFor(c));
+    return new Blob(parts, { type: m.mime || "video/mp4" });
+  }
+
+  // Plays a split video. Streams it through MediaSource when the browser can (playback starts
+  // after the first part); otherwise downloads every part and joins them.
+  async function playChunked(v) {
+    if (v.dataset.loading) return;
+    v.dataset.loading = "1";
+    const chunks = JSON.parse(v.dataset.chunks), mime = v.dataset.mime || "video/mp4", codecs = v.dataset.codecs;
+    const overlay = v.parentElement.querySelector(".chunk-play");
+    const say = t => { if (overlay) overlay.textContent = t; };
+    const type = codecs ? `${mime}; codecs="${codecs}"` : "";
+    const start = () => {
+      if (overlay) overlay.remove();
+      if (v.dataset.start) v.currentTime = +v.dataset.start;
+      v.play().catch(() => {});
+    };
+    try {
+      if (type && window.MediaSource && MediaSource.isTypeSupported(type)) {
+        const ms = new MediaSource();
+        v.src = URL.createObjectURL(ms);
+        await new Promise(r => ms.addEventListener("sourceopen", r, { once: true }));
+        const sb = ms.addSourceBuffer(type);
+        sb.mode = "sequence";
+        for (let i = 0; i < chunks.length; i++) {
+          say(`Loading part ${i + 1} of ${chunks.length}…`);
+          const buf = await (await blobFor(chunks[i])).arrayBuffer();
+          sb.appendBuffer(buf);
+          await new Promise(r => sb.addEventListener("updateend", r, { once: true }));
+          if (i === 0) start();
+        }
+        ms.endOfStream();
+      } else {
+        const parts = [];
+        for (let i = 0; i < chunks.length; i++) { say(`Loading part ${i + 1} of ${chunks.length}…`); parts.push(await blobFor(chunks[i])); }
+        v.src = URL.createObjectURL(new Blob(parts, { type: mime }));
+        start();
+      }
+    } catch (err) {
+      say(`Couldn't load this video: ${err.message}`);
+      delete v.dataset.loading;
+    }
+  }
+
   // ---------- encoding support ----------
   const canvasType = (() => {
     const c = document.createElement("canvas"); c.width = c.height = 1;
@@ -111,20 +171,43 @@ window.WukongMedia = (() => {
     const t = /[?&#]t=(\d+)/.exec(url);
     return { type: "youtube", id: m[1], start: t ? +t[1] : 0 };
   }
+  // Any video link becomes something that plays on the page: YouTube, Vimeo, Streamable, Google Drive,
+  // Dropbox and direct video files have known players; anything else is tried in an embedded frame.
+  function parseVideoLink(url) {
+    url = String(url || "").trim();
+    if (!/^https?:\/\//i.test(url)) return null;
+    const yt = parseYouTube(url);
+    if (yt) return yt;
+    let m;
+    if ((m = /vimeo\.com\/(?:video\/)?(\d+)/.exec(url))) return { type: "embed", provider: "Vimeo", url: `https://player.vimeo.com/video/${m[1]}` };
+    if ((m = /streamable\.com\/(?:e\/)?(\w+)/.exec(url))) return { type: "embed", provider: "Streamable", url: `https://streamable.com/e/${m[1]}` };
+    if ((m = /drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/.exec(url))) return { type: "embed", provider: "Google Drive", url: `https://drive.google.com/file/d/${m[1]}/preview` };
+    if (/dropbox\.com\//.test(url)) return { type: "video", src: url.replace("www.dropbox.com", "dl.dropboxusercontent.com").replace(/[?&]dl=0/, "") };
+    if (/\.(mp4|webm|mov|m4v|ogv)(\?|#|$)/i.test(url)) return { type: "video", src: url };
+    return { type: "embed", provider: new URL(url).hostname.replace(/^www\./, ""), url };
+  }
 
   function slideHtml(m, i, big) {
     const cap = m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : "";
     const dims = m.w && m.h ? ` width="${m.w}" height="${m.h}"` : "";
     let inner;
-    if (m.type === "video") {
+    if (m.type === "video" && m.chunks) {
+      inner = `<video data-chunks="${esc(JSON.stringify(m.chunks))}" data-mime="${esc(m.mime || "")}" data-codecs="${esc(m.codecs || "")}"
+        ${m.poster ? `poster="${esc(m.poster)}"` : ""} preload="none" controls playsinline ${m.rate && m.rate !== 1 ? `data-rate="${m.rate}"` : ""}
+        ${m.end ? `data-end="${m.end}"` : ""} ${m.start ? `data-start="${m.start}"` : ""} style="${m.filter ? `filter:${esc(m.filter)}` : ""}"></video>
+        <button class="chunk-play" data-chunked aria-label="Play video">▶ Play${m.bytes ? ` (${fmtBytes(m.bytes)})` : ""}</button>`;
+    } else if (m.type === "video") {
       inner = `<video data-media="${esc(m.src)}" data-frag="${frag(m)}" src="${esc(m.src)}${frag(m)}" ${m.poster ? `poster="${esc(m.poster)}"` : ""}
         preload="${big ? "metadata" : "none"}" controls playsinline ${m.rate && m.rate !== 1 ? `data-rate="${m.rate}"` : ""}
         ${m.end ? `data-end="${m.end}"` : ""} ${m.start ? `data-start="${m.start}"` : ""} style="${m.filter ? `filter:${esc(m.filter)}` : ""}"></video>`;
     } else if (m.type === "youtube") {
       inner = `<button class="yt" data-yt="${esc(m.id)}" data-start="${+m.start || 0}" aria-label="Play video">
         <img src="${ytThumb(m.id)}" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="yt-play">▶</span></button>`;
-    } else if (m.type === "link") {
-      inner = `<a class="media-link" href="${esc(m.src)}" target="_blank" rel="noopener">🔗 ${esc(m.caption || m.src)}</a>`;
+    } else if (m.type === "embed" || m.type === "link") {
+      const e = m.type === "link" ? parseVideoLink(m.src) || { url: m.src, provider: "" } : m;
+      inner = `<button class="yt embed-btn" data-embed="${esc(e.url || e.src)}" aria-label="Play video">
+        <span class="yt-play">▶</span><span class="embed-from">${esc(e.provider ? `Play from ${e.provider}` : "Play video")}</span></button>
+        <a class="embed-open" href="${esc(m.src || e.url)}" target="_blank" rel="noopener" title="Open in a new tab">↗</a>`;
     } else {
       inner = `<img data-media="${esc(m.src)}" src="${esc(m.src)}" alt="${esc(m.caption || "")}"${dims} loading="lazy" decoding="async"
         style="${m.filter ? `filter:${esc(m.filter)}` : ""}">`;
@@ -158,6 +241,11 @@ window.WukongMedia = (() => {
       if (full) { const g = full.closest(".gallery"); return openLightbox(g.dataset.gallery, current(g)); }
       const yt = e.target.closest("[data-yt]");
       if (yt) return playYouTube(yt);
+      const em = e.target.closest("[data-embed]");
+      if (em) return void (em.outerHTML = `<iframe class="yt-frame" src="${esc(em.dataset.embed)}" title="Embedded video"
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`);
+      const ch = e.target.closest("[data-chunked]");
+      if (ch) return playChunked(ch.parentElement.querySelector("video"));
       const img = e.target.closest(".gallery .slide img");
       if (img && !e.target.closest(".yt")) { const g = img.closest(".gallery"); openLightbox(g.dataset.gallery, +img.closest(".slide").dataset.i); }
     });
@@ -200,6 +288,7 @@ window.WukongMedia = (() => {
     root.addEventListener("play", e => {
       const v = e.target;
       if (v.tagName !== "VIDEO") return;
+      if (v.dataset.chunks && !v.currentSrc) { v.pause(); return playChunked(v); }
       if (v.dataset.rate) v.playbackRate = +v.dataset.rate;
       document.querySelectorAll("video").forEach(o => { if (o !== v && !o.paused) o.pause(); });
     }, true);
@@ -448,7 +537,7 @@ window.WukongMedia = (() => {
   // Video editor: trim, speed, filters, and optional re-encode (scale up or down, bitrate, fps).
   async function editVideo(input, opts) {
     const d = editorDialog();
-    const blob = input instanceof Blob ? input : await blobFor(input.src);
+    const blob = input instanceof Blob ? input : await mediaBlob(input);
     const url = URL.createObjectURL(blob);
     const s = { start: +input.start || 0, end: +input.end || 0, rate: +input.rate || 1, b: 100, c: 100, sat: 100,
       height: 0, fps: 30, kbps: 4000, mute: false, caption: input.caption || "", reencode: input instanceof Blob && blob.size > 40 * 1048576 };
@@ -541,9 +630,11 @@ window.WukongMedia = (() => {
     async function keepOriginal() {
       const isNew = input instanceof Blob;
       const ext = (blob.type.split("/")[1] || "mp4").replace("quicktime", "mov").split(";")[0];
-      const src = isNew ? await storeFile(`${opts.path}.${ext}`, blob) : input.src;
+      const stored = isNew ? await storeVideo(opts.path, ext, blob) : { src: input.src, chunks: input.chunks, mime: input.mime, codecs: input.codecs };
+      const src = stored.src;
       const pSrc = await storeFile(`${opts.path}.poster.${canvasType.webp ? "webp" : "jpg"}`, await poster(s.start + 0.05));
       const item = { type: "video", src, poster: pSrc, w: v.videoWidth, h: v.videoHeight };
+      if (stored.chunks) Object.assign(item, { chunks: stored.chunks, mime: stored.mime }, stored.codecs ? { codecs: stored.codecs } : {});
       if (isNew) item.bytes = blob.size; else if (input.bytes) item.bytes = input.bytes;
       if (s.start) item.start = +s.start.toFixed(2);
       if (s.end) item.end = +s.end.toFixed(2);
@@ -590,9 +681,12 @@ window.WukongMedia = (() => {
       const recorded = await new Promise(r => { rec.onstop = () => r(new Blob(chunks, { type: vt.split(";")[0] })); rec.stop(); });
       if (ac) ac.close();
       v.controls = true;
-      const src = await storeFile(`${opts.path}.${extFor(vt)}`, recorded);
+      const stored = await storeVideo(opts.path, extFor(vt), recorded);
       const pSrc = await storeFile(`${opts.path}.poster.${canvasType.webp ? "webp" : "jpg"}`, await poster(s.start + 0.05));
-      return { type: "video", src, poster: pSrc, w: W, h: H, bytes: recorded.size };
+      const codecs = (/codecs=([\w.,]+)/.exec(vt) || [])[1];
+      // Recorded WebM streams cleanly through MediaSource, so split ones start playing after the first part.
+      if (stored.chunks && codecs) stored.codecs = codecs;
+      return { type: "video", ...stored, poster: pSrc, w: W, h: H, bytes: recorded.size };
     }
   }
 
@@ -608,9 +702,9 @@ window.WukongMedia = (() => {
       const c = Object.assign(document.createElement("canvas"), { width: Math.round(v.videoWidth * k), height: Math.round(v.videoHeight * k) });
       c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
       const ext = (file.type.split("/")[1] || "mp4").replace("quicktime", "mov").split(";")[0];
-      const src = await storeFile(`${path}.${ext}`, file);
+      const stored = await storeVideo(path, ext, file);
       const poster = await storeFile(`${path}.poster.${canvasType.webp ? "webp" : "jpg"}`, await toBlob(c, canvasType.webp ? "image/webp" : "image/jpeg", 0.7));
-      const item = { type: "video", src, poster, w: v.videoWidth, h: v.videoHeight, bytes: file.size };
+      const item = { type: "video", ...stored, poster, w: v.videoWidth, h: v.videoHeight, bytes: file.size };
       URL.revokeObjectURL(url);
       return item;
     }
@@ -624,5 +718,5 @@ window.WukongMedia = (() => {
     return { type: "image", src, w: c.width, h: c.height, bytes: b.size };
   }
 
-  return { gallery, wire, open, openLightbox, quickAdd, parseYouTube, setMode, canvasType, videoType, fmtBytes };
+  return { gallery, wire, open, openLightbox, quickAdd, parseYouTube, parseVideoLink, setMode, canvasType, videoType, fmtBytes };
 })();
