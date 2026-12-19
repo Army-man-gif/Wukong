@@ -503,6 +503,7 @@
     renderSidebar();
     const main = $("#main");
     if (state.view !== "admin") window.WukongCommunity.lock();   // leaving Admin signs you out
+    if (state.view === "guides") return window.WukongGuides.render(main);
     const community = { submit: renderSubmit, feedback: renderFeedback, admin: renderAdmin }[state.view];
     if (community) return community(main);
     if (!state.loadouts.length) {
@@ -979,7 +980,9 @@
     }).join("") || `<p class="hint">No items match. Use “+ Custom item” to add your own.</p>`;
   }
 
-  $("#picker-search").addEventListener("input", renderPicker);
+  // Debounced: re-rendering the whole picker on every keystroke is wasted work while typing.
+  let pickerTimer = null;
+  $("#picker-search").addEventListener("input", () => { clearTimeout(pickerTimer); pickerTimer = setTimeout(renderPicker, 90); });
   $("#picker-search").addEventListener("keydown", e => {
     // Enter picks the first match
     if (e.key === "Enter") { e.preventDefault(); const first = $("#picker-grid .pick"); if (first) first.click(); }
@@ -1127,6 +1130,13 @@
   async function boot() {
     const slotCounts = {};
     for (const s of SLOT_LIST) slotCounts[s.cat] = (slotCounts[s.cat] || 0) + 1;
+    // Guides (boss strats, locations, lore, builds, media) load in parallel with the loadouts.
+    window.WukongGuides.init({
+      loadouts: () => state.loadouts,
+      openLoadout: id => select(id, "detail"),
+      toast, setStatus,
+    });
+    window.WukongGuides.wire($("#main"));
     const result = await Store.init({
       slots: slotCounts,
       onStatus: msg => setStatus(msg),
@@ -1142,7 +1152,7 @@
     });
     // Always open on the Grid overview; the saved view isn't restored on load.
     const { selectedId, compare, wikiImages } = result.ui;
-    Object.assign(state, { view: "grid", selectedId, compare: compare || [null, null], wikiImages: wikiImages || {} });
+    Object.assign(state, { view: location.hash === "#guides" ? "guides" : "grid", selectedId, compare: compare || [null, null], wikiImages: wikiImages || {} });
     applyData(result.data);
     const [label, tip] = MODE_TEXT[result.mode];
     $("#mode").textContent = label;

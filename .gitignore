@@ -224,5 +224,7 @@ __marimo__/
 
 # local save server backup
 data/loadouts.backup.json
+data/guides.backup.json
+media/**/*.part
 *.tmp
 .merged-ids.json
