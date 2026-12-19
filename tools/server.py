@@ -130,6 +130,23 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         os.replace(tmp, dest)
         self.send_json(200, {"src": "media/" + rel, "bytes": length})
 
+    def do_DELETE(self):
+        url = urlparse(self.path)
+        if url.path != "/api/media":
+            return self.send_json(404, {"error": "not found"})
+        rel = parse_qs(url.query).get("path", [""])[0].strip("/")
+        dest = os.path.normpath(os.path.join(MEDIA, rel))
+        if not MEDIA_PATH.match(rel) or ".." in rel or not dest.startswith(MEDIA + os.sep):
+            return self.send_json(400, {"error": "bad media path"})
+        if os.path.isfile(dest):
+            os.remove(dest)
+            # Tidy up folders left empty (never media/ itself).
+            d = os.path.dirname(dest)
+            while d != MEDIA and not os.listdir(d):
+                os.rmdir(d)
+                d = os.path.dirname(d)
+        self.send_json(200, {"deleted": "media/" + rel})
+
     def do_PUT(self):
         path = {"/api/loadouts": DATA, "/api/guides": GUIDES}.get(urlparse(self.path).path)
         if not path:

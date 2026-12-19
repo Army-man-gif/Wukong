@@ -43,6 +43,9 @@ window.WukongMedia = (() => {
   };
   const idbPut = (key, blob) => idb("readwrite", s => s.put(blob, key));
   const idbGet = key => idb("readonly", s => s.get(key)).catch(() => null);
+  const idbDel = key => idb("readwrite", s => s.delete(key)).catch(() => null);
+  const GH = window.WukongGitHub;
+  if (GH) GH.hooks({ getFile: path => idbGet(path) });
   const urlCache = new Map();           // src -> object URL for blobs from IndexedDB
 
   // A picture or clip that isn't on the server yet (uploaded on GitHub Pages) falls back to IndexedDB.
@@ -84,7 +87,9 @@ window.WukongMedia = (() => {
     const src = `media/${path}`;
     await idbPut(src, blob);
     urlCache.delete(src);
-    // Also hand the file to the user so it can be dropped into the repo's media/ folder and pushed.
+    // Connected to GitHub: it's committed to the repo automatically with the next publish.
+    if (GH && GH.connected()) { GH.stage(src, "put"); return src; }
+    // Otherwise hand the file to the user so it can be dropped into the repo's media/ folder and pushed.
     const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: path.split("/").pop() });
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     return src;
@@ -149,6 +154,21 @@ window.WukongMedia = (() => {
       delete v.dataset.loading;
     }
   }
+
+  // Removes a file that nothing uses any more: from disk (start.bat), from this browser, and from
+  // the repo with the next publish when connected to GitHub.
+  async function deleteFile(src) {
+    if (!src || !src.startsWith("media/")) return;
+    if (mode === "file") {
+      await fetch(`api/media?path=${encodeURIComponent(src.slice(6))}`, { method: "DELETE" }).catch(() => {});
+      return;
+    }
+    await idbDel(src);
+    const u = urlCache.get(src); if (u) { URL.revokeObjectURL(u); urlCache.delete(src); }
+    if (GH && GH.connected()) GH.stage(src, "delete");
+  }
+  // Every file a media item owns.
+  const filesOf = m => !m ? [] : [m.src, m.poster, ...(m.chunks || [])].filter(s => typeof s === "string" && s.startsWith("media/"));
 
   // ---------- encoding support ----------
   const canvasType = (() => {
@@ -718,5 +738,5 @@ window.WukongMedia = (() => {
     return { type: "image", src, w: c.width, h: c.height, bytes: b.size };
   }
 
-  return { gallery, wire, open, openLightbox, quickAdd, parseYouTube, parseVideoLink, setMode, canvasType, videoType, fmtBytes };
+  return { gallery, wire, open, openLightbox, quickAdd, deleteFile, filesOf, parseYouTube, parseVideoLink, setMode, canvasType, videoType, fmtBytes };
 })();

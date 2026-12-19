@@ -4,7 +4,7 @@
  */
 window.WukongGuides = (() => {
   "use strict";
-  const G = window.WukongGuidesStore, M = window.WukongMedia;
+  const G = window.WukongGuidesStore, M = window.WukongMedia, GH = window.WukongGitHub;
   const $ = (sel, root = document) => root.querySelector(sel);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const slug = s => String(s || "").toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-").slice(0, 60) || "entry";
@@ -41,8 +41,70 @@ window.WukongGuides = (() => {
     ready = ready || G.init({
       onChange: () => { if (main && main.isConnected && !ui.editing) draw(); },
       onStatus: msg => ctx.setStatus(msg),
-    }).then(() => M.setMode(G.mode));
+    }).then(() => {
+      M.setMode(G.mode);
+      if (G.mode === "file" || !GH) return;
+      GH.hooks({ getText: () => ({ "data/guides.json": G.fileText() }) });
+      GH.onStatus((st, ev) => {
+        if (ev && ev.published) G.markPublished();
+        const el = document.getElementById("g-sync");
+        if (el) { el.textContent = syncText(st); el.dataset.state = st.state; }
+        if (ev && ev.published && main && main.isConnected && main.querySelector(".guides") && !ui.editing) draw();
+      });
+      if (GH.connected() && (GH.pending() || G.edited())) GH.schedule(1500);   // finish anything left from last time
+    });
     return ready;
+  }
+
+  const syncText = st => ({ off: "", idle: "● Publishing to GitHub", pending: `● ${st.text}`, busy: `⟳ ${st.text}`,
+    done: `✓ ${st.text}`, error: `⚠ ${st.text}` }[st.state] || st.text);
+
+  // Every media file still used by some entry, so removed or replaced files can be cleaned up.
+  function referenced() {
+    const set = new Set();
+    for (const t of TABS) if (t.list) for (const e of G.all(t.list)) for (const m of e.media || []) M.filesOf(m).forEach(f => set.add(f));
+    return set;
+  }
+  function cleanup(candidates) {
+    const used = referenced();
+    const gone = [...new Set(candidates)].filter(f => !used.has(f));
+    gone.forEach(f => M.deleteFile(f));
+    return gone.length;
+  }
+
+  function connectDialog() {
+    const d = document.createElement("dialog");
+    d.className = "modal small";
+    const [owner, name] = (GH.repo || "/").split("/");
+    d.innerHTML = `<form method="dialog" class="modal-inner">
+      <header class="modal-head"><h3>Publish from this site</h3><button type="button" class="icon" data-close aria-label="Close">✕</button></header>
+      <p>Connect once and every change you make in Guides (photos, videos, edits, deletions) is committed to
+        <strong>${esc(GH.repo || "your repository")}</strong> automatically and goes live in about a minute.</p>
+      <ol class="small">
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → new fine-grained token</a>.</li>
+        <li>Repository access: <em>Only select repositories</em> → <strong>${esc(name || "this repo")}</strong>${owner ? ` (owner ${esc(owner)})` : ""}.</li>
+        <li>Permissions → Repository → <strong>Contents: Read and write</strong>. Nothing else.</li>
+        <li>Generate, copy, paste it here.</li>
+      </ol>
+      <label class="field">Token<input class="gh-token" type="password" autocomplete="off" placeholder="github_pat_…" required></label>
+      <label class="check"><input type="checkbox" class="gh-remember" checked> Remember on this device</label>
+      <p class="muted small">The token is kept in this browser only and is sent only to api.github.com.</p>
+      <p class="gh-err" style="color:#f0a49b"></p>
+      <footer class="modal-foot"><button type="button" class="ghost" data-close>Cancel</button><button class="primary gh-go">Connect</button></footer>
+    </form>`;
+    document.body.appendChild(d);
+    d.addEventListener("click", e => { if (e.target.closest("[data-close]")) d.close(); });
+    d.addEventListener("close", () => d.remove());
+    $("form", d).addEventListener("submit", async e => {
+      e.preventDefault();
+      const btn = $(".gh-go", d); btn.disabled = true; btn.textContent = "Checking…";
+      try {
+        await GH.connect($(".gh-token", d).value, $(".gh-remember", d).checked);
+        d.close(); draw(); ctx.toast(`Connected. Changes now publish to ${GH.repo}.`);
+        if (G.edited()) GH.schedule(1000);
+      } catch (err) { $(".gh-err", d).textContent = err.message; btn.disabled = false; btn.textContent = "Connect"; }
+    });
+    d.showModal();
   }
 
   // ---------- search ----------
@@ -81,8 +143,12 @@ window.WukongGuides = (() => {
         <nav class="g-tabs" role="tablist">${TABS.map(t => `<button role="tab" data-g-tab="${t.id}" aria-selected="${ui.tab === t.id}">${t.label}
           ${t.list ? `<span class="count">${G.all(t.list).length}</span>` : ""}</button>`).join("")}</nav>
         <div class="g-actions">
-          ${G.mode === "file" ? `<span class="mode-badge file">● Saving to data/guides.json</span>`
-            : `<button class="ghost" data-g="download" title="Download your guide edits to commit them">Download guides.json</button>
+          ${G.mode === "file" ? `<span class="mode-badge file">● Saving to data/guides.json and media/</span>`
+            : GH && GH.connected() ? `<span id="g-sync" class="mode-badge sync" data-state="${GH.status.state}">${esc(syncText(GH.status))}</span>
+               <button class="ghost" data-g="publish" title="Publish now instead of waiting">Publish now</button>
+               <button class="ghost" data-g="disconnect" title="Stop publishing from this browser">Disconnect</button>`
+            : `${GH && GH.repo ? `<button class="primary" data-g="connect" title="Commit changes to the repo straight from this site">Connect GitHub to publish</button>` : ""}
+               <button class="ghost" data-g="download" title="Download your guide edits to commit them">Download guides.json</button>
                ${edited ? `<button class="ghost" data-g="reset" title="Drop this browser's guide edits">Reset guides</button>` : ""}`}
         </div>
       </div>
@@ -278,7 +344,9 @@ window.WukongGuides = (() => {
           <p><strong>Drop screenshots or clips here</strong>, paste with Ctrl+V, or <label class="btn-like">choose files<input type="file" class="mm-files" accept="image/*,video/*" multiple hidden></label></p>
           <label class="check"><input type="checkbox" class="mm-editor" ${localStorage.getItem("wukong-mm-editor") === "1" ? "checked" : ""}> Open the editor for each file (crop, filters, scale, trim)</label>
           <p class="muted small">Without the editor, photos are converted to ${M.canvasType.webp ? "WebP" : "JPEG"} and capped at 1920 px; videos are kept as they are, with a small poster frame so pages stay fast.
-          ${G.mode === "file" ? "Files are saved into the media/ folder." : "You're not running start.bat, so each file is kept in this browser and also downloaded: put it in the repo's media/ folder at the path shown to publish it."}</p>
+          ${G.mode === "file" ? "Files are saved into the media/ folder; removed or replaced ones are deleted from it when you save."
+            : GH && GH.connected() ? `Files are committed to ${esc(GH.repo)} automatically when you save; removed or replaced ones are deleted from the repo.`
+            : "Not connected to GitHub, so each file is kept in this browser and also downloaded. Click “Connect GitHub to publish” at the top to upload them automatically instead."}</p>
           <div class="mm-url"><input class="search mm-link" placeholder="…or paste a video link: YouTube, Vimeo, Streamable, Google Drive, Dropbox or a direct .mp4/.webm"><button type="button" data-g="add-link">Add link</button></div>
           <p class="mm-progress muted small"></p>
         </div>
@@ -322,7 +390,10 @@ window.WukongGuides = (() => {
       const title = draft.name || draft.title;
       if (!title) return ctx.toast("Give it a name first.");
       if (isNew) { let id = slug(title), n = 2; while (G.get(list, id)) id = `${slug(title)}-${n++}`; draft.id = id; }
+      const before = isNew ? [] : (G.get(list, draft.id) && G.get(list, draft.id).media || []).flatMap(M.filesOf);
+      const created = ui.editing.created || [];
       G.upsert(list, draft);
+      cleanup([...before, ...created]);       // photos/videos removed or replaced in this edit
       ui.editing = null; ui.open = { list, id: draft.id }; saveUi();
       draw(); ctx.toast(`Saved “${title}”.`);
     });
@@ -342,7 +413,7 @@ window.WukongGuides = (() => {
         const path = `${base}/${Date.now().toString(36)}${i}`;
         try {
           const item = useEditor ? await M.open(f, { path }) : await M.quickAdd(f, path);
-          if (item) draft.media.push(item);
+          if (item) { draft.media.push(item); (ui.editing.created = ui.editing.created || []).push(...M.filesOf(item)); }
         } catch (err) { ctx.toast(`${f.name}: ${err.message}`); }
       }
       prog.textContent = "";
@@ -366,7 +437,10 @@ window.WukongGuides = (() => {
         if (act === "edit") {
           const m = media[i];
           const path = m.src.replace(/^media\//, "").replace(/(\.poster)?\.\w+$/, "") + "-e" + Date.now().toString(36);
-          try { const out = await M.open(m, { path }); if (out) media[i] = { ...out, caption: out.caption || m.caption }; }
+          try {
+            const out = await M.open(m, { path });
+            if (out) { media[i] = { ...out, caption: out.caption || m.caption }; (ui.editing.created = ui.editing.created || []).push(...M.filesOf(out)); }
+          }
           catch (err) { return ctx.toast(err.message); }
         }
         return draw();
@@ -420,7 +494,10 @@ window.WukongGuides = (() => {
       const a = b.dataset.g;
       if (a === "back") { ui.open = null; saveUi(); return draw(); }
       if (a === "new") { ui.editing = { list: b.dataset.list, draft: blank(b.dataset.list), isNew: true }; return draw(); }
-      if (a === "cancel") { ui.editing = null; return draw(); }
+      if (a === "cancel") { if (ui.editing.created) cleanup(ui.editing.created); ui.editing = null; return draw(); }
+      if (a === "connect") return connectDialog();
+      if (a === "disconnect") { if (confirm("Stop publishing from this browser? Unpublished changes stay here until you connect again.")) { GH.disconnect(); draw(); } return; }
+      if (a === "publish") { GH.publish(); return; }
       if (a === "download") return G.download();
       if (a === "reset") { if (confirm("Drop the guide edits made in this browser and load the published guides?")) { G.reset(); draw(); } return; }
       if (a === "loadout") return ctx.openLoadout(b.dataset.id);
@@ -429,8 +506,9 @@ window.WukongGuides = (() => {
       if (a === "edit") { ui.editing = { list: ui.open.list, draft: structuredClone(cur), isNew: false }; return draw(); }
       if (a === "up" || a === "down") { G.move(ui.open.list, cur.id, a === "up" ? -1 : 1); return ctx.toast("Moved."); }
       if (a === "delete") {
-        if (!confirm(`Delete “${cur.name || cur.title}”? Its photos and videos stay in the media folder.`)) return;
-        G.remove(ui.open.list, cur.id); ui.open = null; saveUi(); draw(); ctx.toast("Deleted.");
+        if (!confirm(`Delete “${cur.name || cur.title}” and its photos and videos?`)) return;
+        G.remove(ui.open.list, cur.id);
+        cleanup((cur.media || []).flatMap(M.filesOf)); ui.open = null; saveUi(); draw(); ctx.toast("Deleted.");
       }
     });
     mainEl.addEventListener("keydown", e => {

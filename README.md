@@ -52,7 +52,9 @@ Everything is in **`data/guides.json`** (format in [data/GUIDES.md](data/GUIDES.
 
 **Photos and videos.** Galleries swipe on touch, trackpad, mouse drag or arrow keys, and open fullscreen with zoom. Photos can be cropped, rotated, flipped, colour-adjusted, sharpened, scaled down or up (10–400 %) and saved as WebP, AVIF, JPEG or PNG at the quality you pick, with the resulting size shown before you save. Videos can be trimmed, sped up or slowed, and colour-adjusted without re-encoding (the settings are applied on playback), or re-encoded to a new file at 360p to 4K, 24–60 fps and the bitrate you choose. Videos over 45 MB are stored as parts so GitHub accepts them, and play on the page as one video. Links from YouTube, Vimeo, Streamable, Google Drive, Dropbox or a direct video file play in an embedded player. Nothing heavy loads until you look at it: pictures load lazily, videos show a small poster until played, and YouTube stays a thumbnail until clicked.
 
-With `start.bat` running, guide edits save to `data/guides.json` and uploads to `media/`. On GitHub Pages, edits stay in your browser until you **Download guides.json**, and each upload is kept in the browser and downloaded so you can put it in `media/` and push.
+**Saving.** With `start.bat` running, guide edits save to `data/guides.json` and uploads to `media/`. On the live site, click **Connect GitHub to publish** once (it walks you through making a token limited to this repo with *Contents: Read and write*). After that, everything you do in Guides is committed to the repo automatically a few seconds after you stop editing, in one commit, and the site redeploys within about a minute: new photos and videos, edits, and deletions. The token stays in your browser and is only sent to GitHub. Without connecting, edits stay in your browser until you **Download guides.json**, and uploads are downloaded for you to put in `media/`.
+
+**Clean-up.** Photos and videos you remove, replace with an edited version, or that belonged to a deleted entry are deleted too: from `media/` on your PC, or from the repo with the next publish.
 
 ## Performance report
 

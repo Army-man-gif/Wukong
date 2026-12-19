@@ -150,3 +150,6 @@ img.missing, video.missing { opacity: .3; }
 .embed-btn .yt-play { position: static; }
 .embed-from { color: var(--muted); font-size: 13px; }
 .embed-open { position: absolute; top: 8px; right: 44px; background: rgba(0,0,0,.55); padding: 2px 8px; border-radius: 6px; color: var(--text); text-decoration: none; }
+.mode-badge.sync { color: #9fd49a; font-size: 12.5px; }
+.mode-badge.sync[data-state="busy"], .mode-badge.sync[data-state="pending"] { color: var(--gold2); }
+.mode-badge.sync[data-state="error"] { color: #f0a49b; }
