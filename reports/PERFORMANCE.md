@@ -1,13 +1,13 @@
 # Performance report
 
-Generated 2026-12-19 15:55 UTC at commit `e67f32b1` by `tools/perf_report.py`. Updated automatically by the **Performance report** workflow (weekly and after each push to main).
+Generated 2026-12-19 16:04 UTC at commit `fc9c3ca5` by `tools/perf_report.py`. Updated automatically by the **Performance report** workflow (weekly and after each push to main).
 
 ## Summary
 
 | | |
 |---|---|
 | Repository size (without .git) | 3.1 MB in 402 files |
-| First page load | 444.0 KB raw, **114.7 KB gzipped** (18 files) |
+| First page load | 444.5 KB raw, **114.9 KB gzipped** (18 files) |
 | Item images | 361 files, 2.5 MB (avg 7.2 KB) |
 | Your photos and videos | 0 files, 0 B |
 | Loadouts | 14 |
@@ -24,12 +24,12 @@ Generated 2026-12-19 15:55 UTC at commit `e67f32b1` by `tools/perf_report.py`. U
 
 | Metric | Value |
 |---|---|
-| DOMContentLoaded | 44 ms |
-| Load event | 44 ms |
-| First view rendered | 168 ms |
-| Open Guides tab | 52 ms |
-| Switch Guides sub-tab | 46 ms |
-| Search (after debounce) | 22 ms |
+| DOMContentLoaded | 40 ms |
+| Load event | 40 ms |
+| First view rendered | 134 ms |
+| Open Guides tab | 44 ms |
+| Switch Guides sub-tab | 30 ms |
+| Search (after debounce) | 18 ms |
 | Requests | 95 |
 | JS heap used | 9.5 MB |
 
@@ -61,7 +61,7 @@ Estimates: gzip size over the network's bandwidth plus about three round trips. 
 | Category | Size |
 |---|---|
 | Item images | 2.5 MB |
-| App code | 286.0 KB |
+| App code | 286.6 KB |
 | Data | 167.0 KB |
 | Tools & CI | 82.7 KB |
 | Docs & other | 30.7 KB |
@@ -113,6 +113,7 @@ n = entries in a list, w = words in the search, k = photos/videos in one gallery
 
 | Date | Commit | First load (gzip) | Media | DCL |
 |---|---|---|---|---|
+| 2026-12-19 16:04 | fc9c3ca5 | 114.9 KB | 0 B | 40 ms |
 | 2026-12-19 15:55 | e67f32b1 | 114.7 KB | 0 B | 44 ms |
 | 2026-12-19 15:47 | 2ec88bc2 | 107.3 KB | 0 B | 54 ms |
 | 2026-12-19 15:42 | 4da1a94 | 107.3 KB | 0 B | 42 ms |
