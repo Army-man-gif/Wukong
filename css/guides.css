@@ -145,3 +145,11 @@ img.missing, video.missing { opacity: .3; }
 .trim-label { font-size: 12px; color: var(--muted); flex: 1; text-align: center; }
 .g-form .picks { flex-direction: row; padding: 8px 10px; }
 .g-form .picks legend { padding: 0 4px; }
+.chunk-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,.7); font-size: 16px; padding: 10px 18px; }
+.embed-btn { display: grid; place-items: center; align-content: center; gap: 6px; background: radial-gradient(circle, #2a2016, #000); }
+.embed-btn .yt-play { position: static; }
+.embed-from { color: var(--muted); font-size: 13px; }
+.embed-open { position: absolute; top: 8px; right: 44px; background: rgba(0,0,0,.55); padding: 2px 8px; border-radius: 6px; color: var(--text); text-decoration: none; }
+.mode-badge.sync { color: #9fd49a; font-size: 12.5px; }
+.mode-badge.sync[data-state="busy"], .mode-badge.sync[data-state="pending"] { color: var(--gold2); }
+.mode-badge.sync[data-state="error"] { color: #f0a49b; }

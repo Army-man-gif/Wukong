@@ -90,6 +90,8 @@ window.WukongGuidesStore = (() => {
   async function flush() {
     saveTimer = null;
     const text = JSON.stringify(data, null, 2);
+    // Live site connected to GitHub: guides.json is committed along with any media, a few seconds later.
+    if (mode !== "file" && window.WukongGitHub && window.WukongGitHub.connected()) window.WukongGitHub.schedule();
     if (mode === "file") {
       try {
         const r = await fetch(API_URL, { method: "PUT", headers: { "Content-Type": "application/json" },
@@ -126,6 +128,13 @@ window.WukongGuidesStore = (() => {
     [arr[i], arr[j]] = [arr[j], arr[i]];
     save();
   }
+  // Called after a successful publish to GitHub: what's in this browser is now the published version.
+  function markPublished() {
+    publishedText = JSON.stringify(data, null, 2) + "\n";
+    localStorage.removeItem(LOCAL_KEY);
+  }
+  const fileText = () => JSON.stringify(data, null, 2) + "\n";
+
   function download() {
     const blob = new Blob([JSON.stringify(data, null, 2) + "\n"], { type: "application/json" });
     const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: "guides.json" });
@@ -139,6 +148,6 @@ window.WukongGuidesStore = (() => {
   }
   const edited = () => mode !== "file" && !!localStorage.getItem(LOCAL_KEY);
 
-  return { init, save, flush, get, all, upsert, remove, move, download, reset, edited,
+  return { init, save, flush, get, all, upsert, remove, move, download, reset, edited, markPublished, fileText,
     get data() { return data; }, get mode() { return mode; } };
 })();

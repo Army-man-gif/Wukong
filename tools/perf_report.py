@@ -289,6 +289,11 @@ def main():
         sugg.append(f"- {len(convertible)} photo(s) in media/ are PNG/JPEG/GIF ({human(sum(s for _, s in convertible))}). Open them in the Guides editor and save as WebP to shrink them.")
     if over50:
         sugg.append(f"- {len(over50)} file(s) are over 50 MB, which GitHub warns about (it refuses 100 MB): " + ", ".join(f"`{r}`" for r, _ in over50) + ". Re-encode smaller or use a YouTube link.")
+    if total > 800 * 1024 * 1024:
+        sugg.append(f"- The repository is {human(total)}. GitHub Pages sites are limited to 1 GB, so move long videos to YouTube (or another host) and paste the link; it still plays on the page.")
+    split = [r for r, _ in media_files if ".part0" in r]
+    if split:
+        sugg.append(f"- {len(split)} video part file(s): big uploads are split into 45 MB parts so GitHub accepts them; the player joins them back up.")
     if c.get("Videos without a poster"):
         sugg.append(f"- {c['Videos without a poster']} video(s) have no poster frame, so the browser may download part of the video to show a preview. Open and save them in the editor to add one.")
     md += sugg or ["- Nothing to fix: all photos are in modern formats and nothing is near GitHub's size limits.\n"]

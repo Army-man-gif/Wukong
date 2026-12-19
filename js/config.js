@@ -11,4 +11,7 @@ window.WUKONG_CONFIG = {
   SUPABASE_URL: "https://hscmmjdxenkdfsgbtshj.supabase.co",
   SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhzY21tamR4ZW5rZGZzZ2J0c2hqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1MDc3ODMsImV4cCI6MjExMjA4Mzc4M30.zjVjgI6Dpj79k9SOZGnStWqYbZSfZb1sXQ4qzAFkYcQ",
   ADMIN_PIN: "ADMIN",
+  // Where the Guides tab publishes when you connect GitHub on the live site.
+  GITHUB_REPO: "Army-man-gif/Wukong",
+  GITHUB_BRANCH: "main",
 };
