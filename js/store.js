@@ -32,6 +32,7 @@ window.WukongStore = (() => {
   let version = null;         // file version from the server (mtime), for change detection
   let fileSig = null;         // signature of the deployed loadouts.json (static mode)
   let publishedText = null;   // the deployed loadouts.json itself (static mode), for reset()
+  let fileNorm = null;        // file mode: loadouts.json as toFile() last wrote/read it, so no-op saves aren't sent
   let publishedNorm = null;   // the same, as toFile() writes it: edits equal to it aren't stored
   let slotCounts = {};        // { weapon: 1, curio: 4, ... } supplied by the app
   let saveTimer = null;
@@ -51,15 +52,19 @@ window.WukongStore = (() => {
   //   "slots": { "weapon": "Jingubang", "curio": ["Tiger Tendon Belt", null, "Jade Moon Rabbit"] }
   // In the app, slots are keyed by position: { "curio.0": { cat, name, cid } }.
 
+  const safeImg = v => typeof v === "string" && /^(data:image\/(png|jpe?g|gif|webp|avif);base64,|https:\/\/|images\/|media\/)/i.test(v.trim()) ? v.trim() : "";
+  const cleanId = v => String(v).replace(/[^\w.-]/g, "").slice(0, 80) || uid();
+
   function fromFile(json) {
     const d = json && typeof json === "object" ? json : {};
     const customItems = (Array.isArray(d.customItems) ? d.customItems : [])
       .filter(c => c && c.name && c.cat)
-      .map(c => ({ ...c, id: c.id || uid(), img: c.img || "" }));
+      .map(c => ({ ...c, id: c.id ? cleanId(c.id) : uid(), img: safeImg(c.img) }));
     // O(1) lookup instead of scanning customItems for every slot of every phase.
     const customByKey = new Map(customItems.map(c => [`${c.cat}|${c.name}`, c]));
     const findCustom = (cat, name) => customByKey.get(`${cat}|${name}`);
     const warnings = [];
+    const seenIds = new Set();
 
     // "Not relevant to this build" is a tag on a slot, separate from a slot that's simply
     // missing (not filled in yet). "none" = not relevant and empty; "relic": "none" tags every
@@ -86,7 +91,7 @@ window.WukongStore = (() => {
       return slots;
     };
     const lines = v => Array.isArray(v) ? v.map(String).filter(x => x.trim()) : v ? String(v).split("\n").filter(x => x.trim()) : [];
-    const text = v => Array.isArray(v) ? v.join("\n") : (v || "");
+    const text = v => Array.isArray(v) ? v.map(String).join("\n") : v == null ? "" : String(v);
 
     const loadouts = (Array.isArray(d.loadouts) ? d.loadouts : []).filter(l => l && typeof l === "object").map((l, i) => {
       const { slots: fileSlots, phases: filePhases, alternatives: fileAlts, ...rest } = l;
@@ -95,7 +100,7 @@ window.WukongStore = (() => {
         ? filePhases.map((p, j) => {
           const { name, slots, steps, notes, ...prest } = p || {};
           const na = [];
-          return { ...prest, id: uid(), name: name || `Phase ${j + 1}`, slots: parseSlots(slots, `${label} › ${name || j + 1}`, na), na, steps: lines(steps), notes: text(notes) };
+          return { ...prest, id: uid(), name: name ? String(name) : `Phase ${j + 1}`, slots: parseSlots(slots, `${label} › ${name || j + 1}`, na), na, steps: lines(steps), notes: text(notes) };
         })
         : (() => { const na = []; return [{ id: uid(), name: "Main", slots: parseSlots(fileSlots, label, na), na, steps: [], notes: "" }]; })();
       const alternatives = (Array.isArray(fileAlts) ? fileAlts : []).filter(a => a && a.item).map(a => {
@@ -104,12 +109,16 @@ window.WukongStore = (() => {
         const c = findCustom(slot, a.item);
         return { ...a, id: uid(), slot, item: String(a.item), note: a.note || "", group: a.group || "", cid: c ? c.id : undefined };
       });
+      let id = rest.id ? cleanId(rest.id) : uid();
+      if (seenIds.has(id)) { id = uid(); warnings.push(`${label}: duplicate id, gave it a new one`); }
+      seenIds.add(id);
       return {
         name: `Loadout ${i + 1}`, color: "#d6a84a", created: Date.now(), updated: Date.now(),
         ...rest,
         notes: text(rest.notes),
-        id: rest.id || uid(),
-        tags: Array.isArray(rest.tags) ? rest.tags : (rest.tags ? String(rest.tags).split(",").map(t => t.trim()) : []),
+        name: rest.name ? String(rest.name) : `Loadout ${i + 1}`,
+        id,
+        tags: (Array.isArray(rest.tags) ? rest.tags : (rest.tags ? String(rest.tags).split(",") : [])).map(t => String(t).trim()).filter(Boolean),
         // Relic talents ticked for this build: { "Envious Tongue": ["Spread the Word"] }.
         relicOptions: rest.relicOptions && typeof rest.relicOptions === "object" && !Array.isArray(rest.relicOptions)
           ? Object.fromEntries(Object.entries(rest.relicOptions).filter(([, v]) => Array.isArray(v)).map(([k, v]) => [k, v.map(String)]))
@@ -124,7 +133,8 @@ window.WukongStore = (() => {
       data: {
         loadouts,
         customItems,
-        imageOverrides: d.imageOverrides && typeof d.imageOverrides === "object" ? d.imageOverrides : {},
+        imageOverrides: d.imageOverrides && typeof d.imageOverrides === "object" && !Array.isArray(d.imageOverrides)
+          ? Object.fromEntries(Object.entries(d.imageOverrides).map(([k, v]) => [k, safeImg(v)]).filter(([, v]) => v)) : {},
         itemGates: d.itemGates && typeof d.itemGates === "object" ? d.itemGates : {},
         equippedId: eq ? eq.id : null,
       },
@@ -208,6 +218,7 @@ window.WukongStore = (() => {
         mode = "file";
         version = body.version;
         result = fromFile(body.data);
+        fileNorm = JSON.stringify(toFile(result.data));
         if (body.error) result.error = body.error;
         startPolling();
       } catch {
@@ -244,7 +255,13 @@ window.WukongStore = (() => {
     try {
       const raw = localStorage.getItem(LOCAL_KEY);
       if (!raw) return null;
-      const parsed = JSON.parse(raw);
+      let parsed;
+      try { parsed = JSON.parse(raw); } catch {
+        try { localStorage.setItem(`${LOCAL_KEY}-corrupt-backup`, raw); } catch { /* full */ }
+        const msg = "Saved loadouts in this browser couldn't be read, so a backup copy was kept. Use Data ▾ → Import on an exported file if anything is missing.";
+        if (statusHandler) statusHandler(msg); else console.warn(msg);
+        return null;
+      }
       // The first version of the app stored its whole state here with position-keyed slots.
       if (parsed && Array.isArray(parsed.loadouts) && !parsed.data) {
         const loadouts = parsed.loadouts.map(l => ({ ...l, phases: [{ name: "Main", slots: l.slots || {}, steps: [], notes: "" }] }));
@@ -271,6 +288,9 @@ window.WukongStore = (() => {
     saveUi(state);
     const data = toFile(state);
     if (mode !== "file") return writeLocal(data);
+    // Switching views or opening the app saves too: don't rewrite loadouts.json when nothing changed.
+    const norm = JSON.stringify(data);
+    if (norm === fileNorm) return;
     try {
       const body = JSON.stringify({ baseVersion: version, data });
       const res = await fetch(API_URL, {
@@ -282,7 +302,9 @@ window.WukongStore = (() => {
         // The file was edited on disk since we loaded it: the disk copy wins.
         const body = await res.json();
         version = body.version;
-        externalHandler(fromFile(body.data));
+        const fresh = fromFile(body.data);
+        fileNorm = JSON.stringify(toFile(fresh.data));
+        externalHandler(fresh);
         statusHandler("loadouts.json was edited outside the app, so I reloaded it. Your last change wasn't saved; redo it if you still want it.");
         return;
       }
@@ -293,6 +315,7 @@ window.WukongStore = (() => {
       }
       if (!res.ok) throw new Error(`${res.status}`);
       version = (await res.json()).version;
+      fileNorm = norm;
       statusHandler(null);
     } catch (e) {
       console.error(e);
@@ -338,7 +361,9 @@ window.WukongStore = (() => {
         if (body.version === version) return;
         version = body.version;
         if (body.error) return statusHandler(body.error);   // typo in a hand edit: wait for the fix
-        externalHandler(fromFile(body.data));
+        const fresh = fromFile(body.data);
+        fileNorm = JSON.stringify(toFile(fresh.data));
+        externalHandler(fresh);
         statusHandler(null);
       } catch { /* server stopped; the next save reports it */ }
     }, 2000);
@@ -355,6 +380,7 @@ window.WukongStore = (() => {
 
   // Write any pending edit straight away when the tab is hidden or closed (mobile browsers often skip beforeunload).
   window.addEventListener("beforeunload", () => { if (pending) flush(); });
+  window.addEventListener("pagehide", () => { if (pending) flush(); });
   document.addEventListener("visibilitychange", () => { if (document.hidden && pending) flush(); });
 
   return {

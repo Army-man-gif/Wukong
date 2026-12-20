@@ -24,6 +24,9 @@ window.WukongMedia = (() => {
   const fmtBytes = n => n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(0)} KB` : `${(n / 1048576).toFixed(1)} MB`;
   const fmtTime = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}${t % 1 ? "." + Math.round((t % 1) * 10) : ""}`;
 
+  const safeUrl = u => { const s = String(u || "").trim(); return /^(https?:|blob:|data:image\/|data:video\/)/i.test(s) || /^(media|images|data)\//.test(s) ? s : ""; };
+  const num = x => +x || 0;
+
   // ---------- IndexedDB: uploads kept in the browser when there is no save server ----------
   const DB_NAME = "wukong-media", STORE = "files";
   let dbp = null;
@@ -68,6 +71,7 @@ window.WukongMedia = (() => {
   async function blobFor(src) {
     const stored = await idbGet(src);
     if (stored) return stored;
+    if (!safeUrl(src)) throw new Error(`Couldn't load ${src}`);
     const r = await fetch(src);
     if (!r.ok) throw new Error(`Couldn't load ${src}`);
     return r.blob();
@@ -86,6 +90,7 @@ window.WukongMedia = (() => {
     }
     const src = `media/${path}`;
     await idbPut(src, blob);
+    const old = urlCache.get(src); if (old) URL.revokeObjectURL(old);
     urlCache.delete(src);
     // Connected to GitHub: it's committed to the repo automatically with the next publish.
     if (GH && GH.connected()) { GH.stage(src, "put"); return src; }
@@ -131,7 +136,8 @@ window.WukongMedia = (() => {
     try {
       if (type && window.MediaSource && MediaSource.isTypeSupported(type)) {
         const ms = new MediaSource();
-        v.src = URL.createObjectURL(ms);
+        if (v._objUrl) URL.revokeObjectURL(v._objUrl);
+        v.src = v._objUrl = URL.createObjectURL(ms);
         await new Promise(r => ms.addEventListener("sourceopen", r, { once: true }));
         const sb = ms.addSourceBuffer(type);
         sb.mode = "sequence";
@@ -146,7 +152,8 @@ window.WukongMedia = (() => {
       } else {
         const parts = [];
         for (let i = 0; i < chunks.length; i++) { say(`Loading part ${i + 1} of ${chunks.length}…`); parts.push(await blobFor(chunks[i])); }
-        v.src = URL.createObjectURL(new Blob(parts, { type: mime }));
+        if (v._objUrl) URL.revokeObjectURL(v._objUrl);
+        v.src = v._objUrl = URL.createObjectURL(new Blob(parts, { type: mime }));
         start();
       }
     } catch (err) {
@@ -184,7 +191,7 @@ window.WukongMedia = (() => {
 
   // ---------- rendering: gallery ----------
   const ytThumb = id => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
-  const frag = m => (m.start || m.end) ? `#t=${m.start || 0}${m.end ? "," + m.end : ""}` : "";
+  const frag = m => (num(m.start) || num(m.end)) ? `#t=${num(m.start)}${num(m.end) ? "," + num(m.end) : ""}` : "";
   function parseYouTube(url) {
     const m = /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([\w-]{11})/.exec(url || "");
     if (!m) return null;
@@ -211,27 +218,29 @@ window.WukongMedia = (() => {
 
   function slideHtml(m, i, big) {
     const cap = m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : "";
-    const dims = m.w && m.h ? ` width="${m.w}" height="${m.h}"` : "";
+    const dims = num(m.w) && num(m.h) ? ` width="${num(m.w)}" height="${num(m.h)}"` : "";
+    const src = safeUrl(m.src), poster = safeUrl(m.poster), rate = num(m.rate), st = num(m.start), en = num(m.end);
     let inner;
     if (m.type === "video" && m.chunks) {
       inner = `<video data-chunks="${esc(JSON.stringify(m.chunks))}" data-mime="${esc(m.mime || "")}" data-codecs="${esc(m.codecs || "")}"
-        ${m.poster ? `poster="${esc(m.poster)}"` : ""} preload="none" controls playsinline ${m.rate && m.rate !== 1 ? `data-rate="${m.rate}"` : ""}
-        ${m.end ? `data-end="${m.end}"` : ""} ${m.start ? `data-start="${m.start}"` : ""} style="${m.filter ? `filter:${esc(m.filter)}` : ""}"></video>
+        ${poster ? `poster="${esc(poster)}"` : ""} preload="none" controls playsinline ${rate && rate !== 1 ? `data-rate="${rate}"` : ""}
+        ${en ? `data-end="${en}"` : ""} ${st ? `data-start="${st}"` : ""} style="${m.filter ? `filter:${esc(m.filter)}` : ""}"></video>
         <button class="chunk-play" data-chunked aria-label="Play video">▶ Play${m.bytes ? ` (${fmtBytes(m.bytes)})` : ""}</button>`;
     } else if (m.type === "video") {
-      inner = `<video data-media="${esc(m.src)}" data-frag="${frag(m)}" src="${esc(m.src)}${frag(m)}" ${m.poster ? `poster="${esc(m.poster)}"` : ""}
-        preload="${big ? "metadata" : "none"}" controls playsinline ${m.rate && m.rate !== 1 ? `data-rate="${m.rate}"` : ""}
-        ${m.end ? `data-end="${m.end}"` : ""} ${m.start ? `data-start="${m.start}"` : ""} style="${m.filter ? `filter:${esc(m.filter)}` : ""}"></video>`;
+      inner = `<video data-media="${esc(src)}" data-frag="${frag(m)}" src="${esc(src)}${frag(m)}" ${poster ? `poster="${esc(poster)}"` : ""}
+        preload="${big ? "metadata" : "none"}" controls playsinline ${rate && rate !== 1 ? `data-rate="${rate}"` : ""}
+        ${en ? `data-end="${en}"` : ""} ${st ? `data-start="${st}"` : ""} style="${m.filter ? `filter:${esc(m.filter)}` : ""}"></video>`;
     } else if (m.type === "youtube") {
       inner = `<button class="yt" data-yt="${esc(m.id)}" data-start="${+m.start || 0}" aria-label="Play video">
         <img src="${ytThumb(m.id)}" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="yt-play">▶</span></button>`;
     } else if (m.type === "embed" || m.type === "link") {
-      const e = m.type === "link" ? parseVideoLink(m.src) || { url: m.src, provider: "" } : m;
-      inner = `<button class="yt embed-btn" data-embed="${esc(e.url || e.src)}" aria-label="Play video">
-        <span class="yt-play">▶</span><span class="embed-from">${esc(e.provider ? `Play from ${e.provider}` : "Play video")}</span></button>
-        <a class="embed-open" href="${esc(m.src || e.url)}" target="_blank" rel="noopener" title="Open in a new tab">↗</a>`;
+      const e = m.type === "link" ? parseVideoLink(m.src) || { url: safeUrl(m.src), provider: "" } : m;
+      const eu = safeUrl(e.url || e.src), ou = safeUrl(m.src || e.url);
+      inner = `${eu ? `<button class="yt embed-btn" data-embed="${esc(eu)}" aria-label="Play video">
+        <span class="yt-play">▶</span><span class="embed-from">${esc(e.provider ? `Play from ${e.provider}` : "Play video")}</span></button>` : ""}
+        ${ou ? `<a class="embed-open" href="${esc(ou)}" target="_blank" rel="noopener" title="Open in a new tab">↗</a>` : ""}`;
     } else {
-      inner = `<img data-media="${esc(m.src)}" src="${esc(m.src)}" alt="${esc(m.caption || "")}"${dims} loading="lazy" decoding="async"
+      inner = `<img data-media="${esc(src)}" src="${esc(src)}" alt="${esc(m.caption || "")}"${dims} loading="lazy" decoding="async"
         style="${m.filter ? `filter:${esc(m.filter)}` : ""}">`;
     }
     return `<figure class="slide" data-i="${i}">${inner}${cap}</figure>`;
@@ -255,7 +264,25 @@ window.WukongMedia = (() => {
   const galleries = new Map();     // key -> media list, for the lightbox
 
   // One set of listeners for every gallery on the page (event delegation, no per-gallery setup).
+  let drag = null;
+  window.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (Math.abs(dx) > 4) drag.moved = true;
+    drag.t.scrollLeft = drag.left - dx;
+  });
+  window.addEventListener("pointerup", () => {
+    if (!drag) return;
+    const { t, moved } = drag; drag = null;
+    t.classList.remove("dragging");
+    const w = t.clientWidth;
+    t.scrollTo({ left: Math.round(t.scrollLeft / w) * w, behavior: "smooth" });
+    if (moved) { const stop = ev => { ev.stopPropagation(); ev.preventDefault(); }; t.addEventListener("click", stop, { capture: true, once: true }); }
+  });
+  const wired = new WeakSet();
   function wire(root) {
+    if (wired.has(root)) return;
+    wired.add(root);
     root.addEventListener("click", e => {
       const nav = e.target.closest("[data-g-nav]");
       if (nav) return step(nav.closest(".gallery"), +nav.dataset.gNav);
@@ -264,8 +291,8 @@ window.WukongMedia = (() => {
       const yt = e.target.closest("[data-yt]");
       if (yt) return playYouTube(yt);
       const em = e.target.closest("[data-embed]");
-      if (em) return void (em.outerHTML = `<iframe class="yt-frame" src="${esc(em.dataset.embed)}" title="Embedded video"
-        allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`);
+      if (em) return /^https:\/\//i.test(em.dataset.embed) ? void (em.outerHTML = `<iframe class="yt-frame" src="${esc(em.dataset.embed)}" title="Embedded video"
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`) : undefined;
       const ch = e.target.closest("[data-chunked]");
       if (ch) return playChunked(ch.parentElement.querySelector("video"));
       const img = e.target.closest(".gallery .slide img");
@@ -285,26 +312,11 @@ window.WukongMedia = (() => {
       t._raf = requestAnimationFrame(() => { t._raf = 0; syncDots(t.closest(".gallery")); });
     }, true);
     // Mouse drag to swipe (touch and trackpads swipe natively through scroll-snap).
-    let drag = null;
     root.addEventListener("pointerdown", e => {
       const t = e.target.closest(".gallery .track");
       if (!t || e.pointerType !== "mouse" || e.target.closest("video,button,a")) return;
       drag = { t, x: e.clientX, left: t.scrollLeft, moved: false };
       t.classList.add("dragging");
-    });
-    window.addEventListener("pointermove", e => {
-      if (!drag) return;
-      const dx = e.clientX - drag.x;
-      if (Math.abs(dx) > 4) drag.moved = true;
-      drag.t.scrollLeft = drag.left - dx;
-    });
-    window.addEventListener("pointerup", () => {
-      if (!drag) return;
-      const { t, moved } = drag; drag = null;
-      t.classList.remove("dragging");
-      const w = t.clientWidth;
-      t.scrollTo({ left: Math.round(t.scrollLeft / w) * w, behavior: "smooth" });
-      if (moved) { const stop = ev => { ev.stopPropagation(); ev.preventDefault(); }; t.addEventListener("click", stop, { capture: true, once: true }); }
     });
     // Apply stored speed and trim end to videos when they play.
     root.addEventListener("play", e => {
@@ -535,7 +547,7 @@ window.WukongMedia = (() => {
         }
         preview();
       };
-      d.addEventListener("cancel", () => resolve(null), { once: true });
+      d.addEventListener("cancel", () => { bmp.close && bmp.close(); resolve(null); }, { once: true });
       d.showModal();
       preview();
     });
@@ -638,7 +650,7 @@ window.WukongMedia = (() => {
         }
         sync();
       };
-      d.addEventListener("cancel", () => resolve(null), { once: true });
+      d.addEventListener("cancel", () => { URL.revokeObjectURL(url); resolve(null); }, { once: true });
       d.showModal();
     });
 
@@ -710,11 +722,13 @@ window.WukongMedia = (() => {
       }, 250);
       v.addEventListener("ended", () => stop(), { once: true });
       rec.start(1000);
-      try { await v.play(); draw(); await finished; }
-      finally { clearInterval(watch); }
+      const cleanup = () => { if (rec.state === "recording") try { rec.stop(); } catch { /* already stopped */ } stream.getTracks().forEach(t => t.stop()); ac && ac.close(); };
+      let ok = false;
+      try { await v.play(); draw(); await finished; ok = true; }
+      finally { clearInterval(watch); if (!ok) cleanup(); }
       v.pause();
       const recorded = await new Promise(r => { rec.onstop = () => r(new Blob(chunks, { type: vt.split(";")[0] })); rec.stop(); });
-      if (ac) ac.close();
+      cleanup();
       v.controls = true;
       const stored = await storeVideo(opts.path, extFor(vt), recorded);
       const pSrc = await storeFile(`${opts.path}.poster.${canvasType.webp ? "webp" : "jpg"}`, await poster(s.start + 0.05));
@@ -729,6 +743,7 @@ window.WukongMedia = (() => {
   async function quickAdd(file, path) {
     if (file.type.startsWith("video")) {
       const url = URL.createObjectURL(file);
+      try {
       const v = Object.assign(document.createElement("video"), { src: url, muted: true, preload: "auto" });
       await new Promise((r, j) => { v.onloadeddata = r; v.onerror = () => j(new Error(`Can't read ${file.name}`)); });
       v.currentTime = Math.min(1, v.duration / 10);
@@ -740,8 +755,8 @@ window.WukongMedia = (() => {
       const stored = await storeVideo(path, ext, file);
       const poster = await storeFile(`${path}.poster.${canvasType.webp ? "webp" : "jpg"}`, await toBlob(c, canvasType.webp ? "image/webp" : "image/jpeg", 0.7));
       const item = { type: "video", ...stored, poster, w: v.videoWidth, h: v.videoHeight, bytes: file.size };
-      URL.revokeObjectURL(url);
       return item;
+      } finally { URL.revokeObjectURL(url); }
     }
     const bmp = await createImageBitmap(file);
     const k = Math.min(1, 1920 / Math.max(bmp.width, bmp.height));
@@ -753,5 +768,5 @@ window.WukongMedia = (() => {
     return { type: "image", src, w: c.width, h: c.height, bytes: b.size };
   }
 
-  return { gallery, wire, open, openLightbox, quickAdd, deleteFile, filesOf, parseYouTube, parseVideoLink, setMode, canvasType, videoType, fmtBytes };
+  return { gallery, wire, open, openLightbox, quickAdd, deleteFile, filesOf, parseYouTube, parseVideoLink, setMode, canvasType, videoType, fmtBytes, safeUrl };
 })();

@@ -163,6 +163,12 @@ begin
     return null;
   end if;
 
+  -- Hourly cap, counting rows from this same request too: one request with many rows, or a slow steady
+  -- flood, can no longer fill the table. Over the cap the row is dropped silently (like feedback_guard).
+  select count(*) into recent from public.pending_builds
+   where source = new.source and created_at > now() - interval '1 hour';
+  if recent >= 60 then return null; end if;
+
   -- Separate submissions (requests) from this sender in the last 10 seconds.
   select count(distinct created_at) into recent from public.pending_builds
    where source = new.source and created_at > now() - interval '10 seconds' and created_at <> now();

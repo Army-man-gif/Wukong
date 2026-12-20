@@ -81,11 +81,13 @@ function cleanRelicOptions(o) {
   return out;
 }
 
+const hash = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+
 function cleanBuild(b, row) {
   b = b && typeof b === "object" ? b : {};
   const l = {
     name: str(b.name || row.name, 80) || "Community build",
-    color: /^#[0-9a-f]{6}$/i.test(b.color || "") ? b.color : COLORS[Math.floor(Math.random() * COLORS.length)],
+    color: /^#[0-9a-f]{6}$/i.test(b.color || "") ? b.color : COLORS[hash(row.id) % COLORS.length],
     tags: (Array.isArray(b.tags) ? b.tags : row.tags || []).map(t => str(t, 24)).filter(Boolean).slice(0, 12),
     notes: lines(b.notes ?? row.notes, 40, 500),
   };
@@ -146,6 +148,7 @@ function apply(data, row, taken) {
   }
   if (kind === "edit") {
     const old = list[i];
+    if (old.community && old.community.lastEditSubmission === row.id) return "already applied";
     const b = cleanBuild(row.build, row);
     const next = { id: old.id, ...b, created: old.created || now, updated: now };
     next.community = { ...(old.community || {}), lastEditSubmission: row.id };

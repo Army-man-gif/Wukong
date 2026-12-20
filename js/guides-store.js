@@ -39,6 +39,11 @@ window.WukongGuidesStore = (() => {
     for (const k of LISTS) index[k] = new Map(data[k].map(x => [x.id, x]));
   }
 
+  // Keep a copy of unreadable saved text so it isn't silently overwritten by the next save.
+  function backupCorrupt(key, raw) {
+    try { localStorage.setItem(`${key}-corrupt-backup`, raw); } catch { /* full */ }
+  }
+
   async function fetchOk(url, opt) {
     const r = await fetch(url, { cache: "no-store", ...opt });
     if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
@@ -60,14 +65,25 @@ window.WukongGuidesStore = (() => {
         try {
           publishedText = await (await fetchOk(FILE_URL)).text();
           mode = "static";
-          const local = localStorage.getItem(LOCAL_KEY);
-          data = normalize(JSON.parse(local || publishedText));
+          let local = localStorage.getItem(LOCAL_KEY);
+          try { data = normalize(JSON.parse(local || publishedText)); } catch (e) {
+            if (!local) throw e;
+            backupCorrupt(LOCAL_KEY, local);
+            data = normalize(JSON.parse(publishedText));
+            onStatus("Saved guides in this browser couldn't be read, so a backup copy was kept.");
+            local = null;
+          }
           if (local) mergePublished(normalize(JSON.parse(publishedText)));
         } catch (e) { console.warn("Could not read", FILE_URL, e); }
       }
     }
     if (mode === "local") {
-      try { data = normalize(JSON.parse(localStorage.getItem(LOCAL_KEY) || "null")); } catch { data = EMPTY(); }
+      const raw = localStorage.getItem(LOCAL_KEY);
+      try { data = normalize(JSON.parse(raw || "null")); } catch {
+        backupCorrupt(LOCAL_KEY, raw);
+        data = EMPTY();
+        onStatus("Saved guides in this browser couldn't be read, so a backup copy was kept.");
+      }
     }
     reindex();
     return data;
@@ -75,7 +91,10 @@ window.WukongGuidesStore = (() => {
 
   // Local edits are kept, but entries added to the published guides.json since then (new bosses etc.)
   // are added in too, unless they were deleted in this browser.
-  function removedIds() { try { return new Set(JSON.parse(localStorage.getItem(REMOVED_KEY) || "[]")); } catch { return new Set(); } }
+  function removedIds() {
+    const raw = localStorage.getItem(REMOVED_KEY) || "[]";
+    try { return new Set(JSON.parse(raw)); } catch { backupCorrupt(REMOVED_KEY, raw); return new Set(); }
+  }
   function mergePublished(pub) {
     const gone = removedIds();
     let added = 0;
@@ -114,8 +133,9 @@ window.WukongGuidesStore = (() => {
     if (mode !== "file" && window.WukongGitHub && window.WukongGitHub.connected()) window.WukongGitHub.schedule();
     if (mode === "file") {
       try {
+        const text = JSON.stringify({ baseVersion: version, data });
         const r = await fetch(API_URL, { method: "PUT", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ baseVersion: version, data }) });
+          body: text, keepalive: text.length < 60000 });
         const body = await r.json();
         if (r.status === 409) { data = normalize(body.data); version = body.version; reindex(); onChange(data);
           return onStatus("guides.json changed on disk, so the file's version was loaded. Redo your last edit."); }
@@ -135,6 +155,7 @@ window.WukongGuidesStore = (() => {
   // Don't lose the last edit if the tab is closed or hidden inside the 400 ms coalescing window.
   const flushNow = () => { if (saveTimer) flush(); };
   window.addEventListener("beforeunload", flushNow);
+  window.addEventListener("pagehide", flushNow);
   document.addEventListener("visibilitychange", () => { if (document.hidden) flushNow(); });
 
   const get = (list, id) => (index[list] && index[list].get(id)) || null;

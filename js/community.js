@@ -219,7 +219,7 @@ window.WukongCommunity = (() => {
       ${publishedErr ? `<p class="status-inline">${esc(publishedErr)}</p>` : ""}
       ${changes.length ? `<div class="change-list">${changes.map(c => `<label class="change">
           <input type="checkbox" data-change="${esc(c.key)}" ${changeSel[c.key] ? "checked" : ""}>
-          <span class="kind kind-${c.kind}">${KIND_LABEL[c.kind]}</span>
+          <span class="kind kind-${esc(c.kind)}">${esc(KIND_LABEL[c.kind] || c.kind)}</span>
           <span class="change-body"><b>${esc(c.name)}</b>
             <span class="hint">${c.kind === "edit" ? diffLines(c.before, c.build).map(esc).join(" · ") : c.kind === "delete" ? "Remove this build from the site" : "Add this build to the site"}</span></span>
         </label>`).join("")}</div>
@@ -237,7 +237,7 @@ window.WukongCommunity = (() => {
     const { esc, state, SLOT_LIST, GROUPS, CATS } = ctx;
     if (!draft) draft = emptyDraft();
     const d = draft;
-    const opt = (v, label, cur) => `<option value="${v}" ${String(cur) === String(v) ? "selected" : ""}>${label}</option>`;
+    const opt = (v, label, cur) => `<option value="${esc(v)}" ${String(cur) === String(v) ? "selected" : ""}>${label}</option>`;
     main.innerHTML = `<div class="community">
       <header class="community-head">
         <h2>Submit for review</h2>
@@ -300,9 +300,10 @@ window.WukongCommunity = (() => {
     if (d.secret.trim()) gating.secret = d.secret.trim();
     const tags = d.tags.split(",").map(t => t.trim()).filter(Boolean).slice(0, 12).map(t => t.slice(0, 24));
     const notes = d.notes.trim();
-    const build = { name: d.name.trim(), tags, notes: notes ? notes.split("\n").map(x => x.trim()).filter(Boolean) : [], slots };
+    const name = d.name.trim().slice(0, 80);
+    const build = { name, tags, notes: notes ? notes.split("\n").map(x => x.trim()).filter(Boolean) : [], slots };
     if (Object.keys(gating).length) build.gating = gating;
-    return { kind: "create", name: build.name, tags, notes, submitter: d.submitter.trim(), build };
+    return { kind: "create", name, tags, notes: notes.slice(0, 4000), submitter: d.submitter.trim().slice(0, 60), build };
   }
 
   function changePayload(c) {
@@ -548,7 +549,7 @@ window.WukongCommunity = (() => {
       return `<li><button type="button" class="queue-item ${r.id === reviewId ? "on" : ""}" data-cact="review" data-rid="${esc(r.id)}" aria-pressed="${r.id === reviewId}">
         ${w ? ctx.thumb({ cat: "weapon", name: String(w) }, "sm") : '<span class="thumb sm" aria-hidden="true">?</span>'}
         <span class="queue-body">
-          <span class="queue-top"><span class="kind kind-${r.kind || "create"}">${KIND_LABEL[r.kind || "create"] || r.kind}</span>${r.flagged ? '<span class="kind kind-flag" title="Possible bot">⚠</span>' : ""}</span>
+          <span class="queue-top"><span class="kind kind-${esc(r.kind || "create")}">${esc(KIND_LABEL[r.kind || "create"] || r.kind)}</span>${r.flagged ? '<span class="kind kind-flag" title="Possible bot">⚠</span>' : ""}</span>
           <span class="queue-name">${esc(r.name)}</span>
           <span class="hint">${new Date(r.created_at).toLocaleDateString()}${r.submitter ? ` · ${esc(r.submitter)}` : ""}</span>
         </span>
@@ -574,7 +575,7 @@ window.WukongCommunity = (() => {
     }
     return `<div class="review-bar" data-rid="${esc(r.id)}">
         <div class="review-title">
-          <span class="kind kind-${kind}">${KIND_LABEL[kind] || kind}</span>
+          <span class="kind kind-${esc(kind)}">${esc(KIND_LABEL[kind] || kind)}</span>
           ${r.flagged ? `<span class="kind kind-flag" title="${esc(r.flag_reason || "")}">⚠ possible bot</span>` : ""}
           <span class="hint">Sent ${new Date(r.created_at).toLocaleString()}${r.submitter ? ` by ${esc(r.submitter)}` : ""}${r.source ? ` · sender #${esc(r.source.slice(0, 6))}` : ""}</span>
         </div>
@@ -684,7 +685,7 @@ window.WukongCommunity = (() => {
     }
     return `<article class="sub" data-rid="${esc(r.id)}">
       <div class="sub-head">
-        <span class="kind kind-${kind}">${KIND_LABEL[kind] || kind}</span>
+        <span class="kind kind-${esc(kind)}">${esc(KIND_LABEL[kind] || kind)}</span>
         <h4>${esc(r.name)}</h4>
         ${r.flagged ? `<span class="kind kind-flag" title="${esc(r.flag_reason || "")}">⚠ flagged: rapid submissions</span>` : ""}
         <span class="hint">${new Date(r.created_at).toLocaleString()}${r.submitter ? ` · by ${esc(r.submitter)}` : ""}${r.source ? ` · sender #${esc(r.source.slice(0, 6))}` : ""}${r.status === "rejected" && r.reviewed_at ? ` · rejected ${new Date(r.reviewed_at).toLocaleString()}` : ""}</span>
