@@ -158,3 +158,8 @@ img.missing, video.missing { opacity: .3; }
 /* Entries with no picture yet get a short banner instead of an empty 16:9 box: about 40% less scrolling on the boss list. */
 .g-cover:has(> .g-initials) { aspect-ratio: auto; height: 72px; }
 .g-cover:has(> .g-initials) .g-initials { font-size: 26px; }
+
+/* Boss portrait (stock picture from the wiki) at the top of a boss page */
+.g-portrait { margin: 0 0 14px; max-width: 480px; }
+.g-portrait img { width: 100%; height: auto; border-radius: 8px; display: block; background: #15110c; cursor: zoom-in; }
+.g-portrait figcaption { font-size: 11px; margin-top: 4px; }

@@ -125,7 +125,9 @@ window.WukongGuides = (() => {
   const matches = (e, words) => words.every(w => hay(e).includes(w));
   const chapterName = id => { const c = G.get("chapters", id); return c ? `Ch. ${c.num}: ${c.region || c.name}` : ""; };
   const loadoutName = id => { const l = ctx.loadouts().find(x => x.id === id); return l ? l.name : null; };
-  const cover = e => (e.media || []).find(m => m.type === "image" || (m.type === "video" && m.poster) || m.type === "youtube");
+  // Your own screenshots/videos come first; otherwise the entry's stock picture (boss portraits from the wiki, images/bosses/).
+  const cover = e => (e.media || []).find(m => m.type === "image" || (m.type === "video" && m.poster) || m.type === "youtube")
+    || (e.img && M.safeUrl(e.img) ? { type: "image", src: e.img } : null);
   const coverSrc = m => !m ? "" : m.type === "image" ? M.safeUrl(m.src) : m.type === "video" ? M.safeUrl(m.poster) : m.type === "youtube" ? `https://i.ytimg.com/vi/${encodeURIComponent(m.id)}/mqdefault.jpg` : "";
   const initials = n => String(n || "?").split(/[\s-]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
 
@@ -248,7 +250,9 @@ window.WukongGuides = (() => {
     let body = "";
     if (list === "bosses") {
       const lore = G.all("lore").filter(l => (l.related && l.related.bosses || []).includes(e.id));
-      body = section("How to find", paras(e.find) + (e.area ? `<p class="muted">Area: ${esc(e.area)}</p>` : ""), "Add where the arena is and how to get there, with a screenshot of the route.")
+      const portrait = e.img && M.safeUrl(e.img);
+      body = (portrait ? `<figure class="g-portrait"><img src="${esc(portrait)}" data-media="${esc(portrait)}" alt="${esc(title)}" loading="lazy" decoding="async"><figcaption class="muted">Picture: Black Myth: Wukong wiki</figcaption></figure>` : "")
+        + section("How to find", paras(e.find) + (e.area ? `<p class="muted">Area: ${esc(e.area)}</p>` : ""), "Add where the arena is and how to get there, with a screenshot of the route.")
         + section("Strategy", ol(e.strats), "Add the strats that work for you: openers, what to dodge, punish windows, spells and transformations to use.")
         + section("Phases", ol(e.phases), "")
         + section("Recommended builds", loadoutChips(e.buildIds), "Link one of your loadouts in the editor.")

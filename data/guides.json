@@ -78,6 +78,7 @@
     {
       "id": "bullguard",
       "name": "Bullguard",
+      "img": "images/bosses/bullguard.webp",
       "chapter": "ch1",
       "kind": "Yaoguai chief",
       "area": "Forest of Wolves (Front Hills)",
@@ -93,6 +94,7 @@
     {
       "id": "guangzhi",
       "name": "Guangzhi",
+      "img": "images/bosses/guangzhi.webp",
       "chapter": "ch1",
       "kind": "Yaoguai chief",
       "area": "Forest of Wolves (Outside the Forest)",
@@ -111,6 +113,7 @@
     {
       "id": "wandering-wight",
       "name": "Wandering Wight",
+      "img": "images/bosses/wandering-wight.webp",
       "chapter": "ch1",
       "kind": "Yaoguai chief",
       "area": "Forest of Wolves (Outside the Forest)",
@@ -126,6 +129,7 @@
     {
       "id": "lingxuzi",
       "name": "Lingxuzi",
+      "img": "images/bosses/lingxuzi.webp",
       "chapter": "ch1",
       "kind": "Yaoguai king",
       "area": "Forest of Wolves (Guanyin Temple)",
@@ -143,6 +147,7 @@
     {
       "id": "guangmou",
       "name": "Guangmou",
+      "img": "images/bosses/guangmou.webp",
       "chapter": "ch1",
       "kind": "Yaoguai chief",
       "area": "Bamboo Grove (Snake Trail)",
@@ -158,6 +163,7 @@
     {
       "id": "baw-li-guhh-lang",
       "name": "Baw-Li-Guhh-Lang",
+      "img": "images/bosses/baw-li-guhh-lang.webp",
       "chapter": "ch1",
       "kind": "Yaoguai chief",
       "area": "Bamboo Grove (Snake Trail)",
@@ -175,6 +181,7 @@
     {
       "id": "whiteclad-noble",
       "name": "Whiteclad Noble",
+      "img": "images/bosses/whiteclad-noble.webp",
       "chapter": "ch1",
       "kind": "Character",
       "area": "Bamboo Grove (Marsh of White Mist)",
@@ -192,6 +199,7 @@
     {
       "id": "red-loong",
       "name": "Red Loong",
+      "img": "images/bosses/red-loong.webp",
       "chapter": "ch1",
       "kind": "Yaoguai king",
       "area": "Bamboo Grove (Loong Claw Grove)",
@@ -210,6 +218,7 @@
     {
       "id": "black-wind-king",
       "name": "Black Wind King",
+      "img": "images/bosses/black-wind-king.webp",
       "chapter": "ch1",
       "kind": "Yaoguai king",
       "area": "Black Wind Cave",
@@ -225,6 +234,7 @@
     {
       "id": "elder-jinchi",
       "name": "Elder Jinchi",
+      "img": "images/bosses/elder-jinchi.webp",
       "chapter": "ch1",
       "kind": "Yaoguai king",
       "area": "Ancient Guanyin Temple",
@@ -243,6 +253,7 @@
     {
       "id": "black-bear-guai",
       "name": "Black Bear Guai",
+      "img": "images/bosses/black-bear-guai.webp",
       "chapter": "ch1",
       "kind": "Chapter boss",
       "area": "Bodhi Peak",
@@ -261,6 +272,7 @@
     {
       "id": "second-prince-of-flowing-sands",
       "name": "Second Prince of Flowing Sands",
+      "img": "images/bosses/second-prince-of-flowing-sands.webp",
       "chapter": "ch2",
       "kind": "Yaoguai chief",
       "area": "Sandgate Village (Village Entrance)",
@@ -276,6 +288,7 @@
     {
       "id": "earth-wolf",
       "name": "Earth Wolf",
+      "img": "images/bosses/earth-wolf.webp",
       "chapter": "ch2",
       "kind": "Yaoguai chief",
       "area": "Sandgate Village",
@@ -293,6 +306,7 @@
     {
       "id": "lang-li-guhh-baw",
       "name": "Lang-Li-Guhh-Baw",
+      "img": "images/bosses/lang-li-guhh-baw.webp",
       "chapter": "ch2",
       "kind": "Yaoguai chief",
       "area": "Sandgate Village",
@@ -310,6 +324,7 @@
     {
       "id": "mad-tiger",
       "name": "Mad Tiger",
+      "img": "images/bosses/mad-tiger.webp",
       "chapter": "ch2",
       "kind": "Yaoguai chief",
       "area": "Sandgate Village (Bottom of the Well)",
@@ -327,6 +342,7 @@
     {
       "id": "first-prince-of-flowing-sands",
       "name": "First Prince of Flowing Sands",
+      "img": "images/bosses/first-prince-of-flowing-sands.webp",
       "chapter": "ch2",
       "kind": "Yaoguai chief",
       "area": "Valley of Despair",
@@ -342,6 +358,7 @@
     {
       "id": "king-of-flowing-sands",
       "name": "King of Flowing Sands",
+      "img": "images/bosses/king-of-flowing-sands.webp",
       "chapter": "ch2",
       "kind": "Yaoguai chief",
       "area": "Sandgate Village",
@@ -352,13 +369,12 @@
       "rewards": [],
       "lore": [],
       "media": [],
-      "tags": [
-        "needs-check"
-      ]
+      "tags": []
     },
     {
       "id": "gore-eye-daoist",
       "name": "Gore-Eye Daoist",
+      "img": "images/bosses/gore-eye-daoist.webp",
       "chapter": "ch2",
       "kind": "Yaoguai chief",
       "area": "Wind Seal Gate",
@@ -374,6 +390,7 @@
     {
       "id": "tigers-acolyte",
       "name": "Tiger's Acolyte",
+      "img": "images/bosses/tigers-acolyte.webp",
       "chapter": "ch2",
       "kind": "Yaoguai chief",
       "area": "Windrest Hamlet",
@@ -391,6 +408,7 @@
     {
       "id": "tiger-vanguard",
       "name": "Tiger Vanguard",
+      "img": "images/bosses/tiger-vanguard.webp",
       "chapter": "ch2",
       "kind": "Yaoguai king",
       "area": "Crouching Tiger Temple",
@@ -408,6 +426,7 @@
     {
       "id": "mother-of-stones",
       "name": "Mother of Stones",
+      "img": "images/bosses/mother-of-stones.webp",
       "chapter": "ch2",
       "kind": "Yaoguai chief",
       "area": "Fright Cliff (Squall Hideout)",
@@ -425,6 +444,7 @@
     {
       "id": "man-in-stone",
       "name": "Man-in-Stone",
+      "img": "images/bosses/man-in-stone.webp",
       "chapter": "ch2",
       "kind": "Character",
       "area": "Fright Cliff (Squall Hideout)",
@@ -442,6 +462,7 @@
     {
       "id": "stone-vanguard",
       "name": "Stone Vanguard",
+      "img": "images/bosses/stone-vanguard.webp",
       "chapter": "ch2",
       "kind": "Yaoguai king",
       "area": "Fright Cliff (Rockrest Flat)",
@@ -457,6 +478,7 @@
     {
       "id": "shigandang",
       "name": "Shigandang",
+      "img": "images/bosses/shigandang.webp",
       "chapter": "ch2",
       "kind": "Yaoguai king",
       "area": "Fright Cliff (Rockrest Flat)",
@@ -474,6 +496,7 @@
     {
       "id": "yellow-robed-squire",
       "name": "Yellow-Robed Squire",
+      "img": "images/bosses/yellow-robed-squire.webp",
       "chapter": "ch2",
       "kind": "Character",
       "area": "Fright Cliff (Rockrest Flat)",
@@ -491,6 +514,7 @@
     {
       "id": "black-loong",
       "name": "Black Loong",
+      "img": "images/bosses/black-loong.webp",
       "chapter": "ch2",
       "kind": "Yaoguai king",
       "area": "Fright Cliff (Hidden Loong Cavern)",
@@ -508,6 +532,7 @@
     {
       "id": "fuban",
       "name": "Fuban",
+      "img": "images/bosses/fuban.webp",
       "chapter": "ch2",
       "kind": "Yaoguai king",
       "area": "Kingdom of Sahali",
@@ -526,6 +551,7 @@
     {
       "id": "yellow-wind-sage",
       "name": "Yellow Wind Sage",
+      "img": "images/bosses/yellow-wind-sage.webp",
       "chapter": "ch2",
       "kind": "Chapter boss",
       "area": "Wind Seal Gate",
@@ -544,6 +570,7 @@
     {
       "id": "kang-jin-loong",
       "name": "Kang-Jin Loong",
+      "img": "images/bosses/kang-jin-loong.webp",
       "chapter": "ch3",
       "kind": "Yaoguai king",
       "area": "Snowhill Path (Mirrormere)",
@@ -562,6 +589,7 @@
     {
       "id": "macaque-chief",
       "name": "Macaque Chief",
+      "img": "images/bosses/macaque-chief.webp",
       "chapter": "ch3",
       "kind": "Yaoguai chief",
       "area": "Snowhill Path",
@@ -579,8 +607,9 @@
     {
       "id": "yin-tiger",
       "name": "Yin Tiger",
+      "img": "images/bosses/yin-tiger.webp",
       "chapter": "ch3",
-      "kind": "Yaoguai chief",
+      "kind": "Character",
       "area": "Zodiac Village",
       "find": [],
       "strats": [],
@@ -590,13 +619,13 @@
       "lore": [],
       "media": [],
       "tags": [
-        "optional",
-        "needs-check"
+        "optional"
       ]
     },
     {
       "id": "captain-wise-voice",
       "name": "Captain Wise-Voice",
+      "img": "images/bosses/captain-wise-voice.webp",
       "chapter": "ch3",
       "kind": "Yaoguai king",
       "area": "Pagoda Realm (Mani Wheel)",
@@ -612,6 +641,7 @@
     {
       "id": "captain-lotus-vision",
       "name": "Captain Lotus-Vision",
+      "img": "images/bosses/captain-lotus-vision.webp",
       "chapter": "ch3",
       "kind": "Yaoguai chief",
       "area": "Pagoda Realm (Upper Pagoda)",
@@ -629,6 +659,7 @@
     {
       "id": "kang-jin-star",
       "name": "Kang-Jin Star",
+      "img": "images/bosses/kang-jin-star.webp",
       "chapter": "ch3",
       "kind": "Yaoguai king",
       "area": "Bitter Lake (Turtle Island)",
@@ -646,6 +677,7 @@
     {
       "id": "cyan-loong",
       "name": "Cyan Loong",
+      "img": "images/bosses/cyan-loong.webp",
       "chapter": "ch3",
       "kind": "Yaoguai king",
       "area": "Bitter Lake (Turtle Island)",
@@ -663,6 +695,7 @@
     {
       "id": "chen-loong",
       "name": "Chen Loong",
+      "img": "images/bosses/chen-loong.webp",
       "chapter": "ch3",
       "kind": "Character",
       "area": "Bitter Lake (North Shore)",
@@ -680,6 +713,7 @@
     {
       "id": "apramana-bat",
       "name": "Apramana Bat",
+      "img": "images/bosses/apramana-bat.webp",
       "chapter": "ch3",
       "kind": "Yaoguai chief",
       "area": "Bitter Lake (North Shore)",
@@ -697,6 +731,7 @@
     {
       "id": "captain-kalpa-wave",
       "name": "Captain Kalpa-Wave",
+      "img": "images/bosses/captain-kalpa-wave.webp",
       "chapter": "ch3",
       "kind": "Yaoguai chief",
       "area": "Valley of Ecstasy (Longevity Road)",
@@ -712,6 +747,7 @@
     {
       "id": "captain-void-illusion",
       "name": "Captain Void-Illusion",
+      "img": "images/bosses/captain-void-illusion.webp",
       "chapter": "ch3",
       "kind": "Yaoguai chief",
       "area": "Valley of Ecstasy (Longevity Road)",
@@ -723,15 +759,15 @@
       "lore": [],
       "media": [],
       "tags": [
-        "optional",
-        "needs-check"
+        "optional"
       ]
     },
     {
       "id": "green-capped-martialist",
       "name": "Green-Capped Martialist",
+      "img": "images/bosses/green-capped-martialist.webp",
       "chapter": "ch3",
-      "kind": "Character",
+      "kind": "Yaoguai chief",
       "area": "Valley of Ecstasy (Melon Field)",
       "find": [],
       "strats": [],
@@ -741,13 +777,13 @@
       "lore": [],
       "media": [],
       "tags": [
-        "optional",
-        "needs-check"
+        "optional"
       ]
     },
     {
       "id": "lang-li-guhh-lang",
       "name": "Lang-Li-Guhh-Lang",
+      "img": "images/bosses/lang-li-guhh-lang.webp",
       "chapter": "ch3",
       "kind": "Yaoguai chief",
       "area": "Valley of Ecstasy (Forest of Felicity)",
@@ -765,6 +801,7 @@
     {
       "id": "non-white",
       "name": "Non-White",
+      "img": "images/bosses/non-white.webp",
       "chapter": "ch3",
       "kind": "Yaoguai chief",
       "area": "Valley of Ecstasy (Mindfulness Cliff)",
@@ -782,6 +819,7 @@
     {
       "id": "non-able",
       "name": "Non-Able",
+      "img": "images/bosses/non-able.webp",
       "chapter": "ch3",
       "kind": "Yaoguai chief",
       "area": "Valley of Ecstasy",
@@ -792,13 +830,12 @@
       "rewards": [],
       "lore": [],
       "media": [],
-      "tags": [
-        "needs-check"
-      ]
+      "tags": []
     },
     {
       "id": "old-ginseng-guai",
       "name": "Old Ginseng Guai",
+      "img": "images/bosses/old-ginseng-guai.webp",
       "chapter": "ch3",
       "kind": "Yaoguai chief",
       "area": "Valley of Ecstasy (Towers of Karma)",
@@ -816,6 +853,7 @@
     {
       "id": "non-pure",
       "name": "Non-Pure",
+      "img": "images/bosses/non-pure.webp",
       "chapter": "ch3",
       "kind": "Yaoguai chief",
       "area": "New Thunderclap Temple",
@@ -833,6 +871,7 @@
     {
       "id": "non-void",
       "name": "Non-Void",
+      "img": "images/bosses/non-void.webp",
       "chapter": "ch3",
       "kind": "Yaoguai chief",
       "area": "New Thunderclap Temple",
@@ -843,13 +882,12 @@
       "rewards": [],
       "lore": [],
       "media": [],
-      "tags": [
-        "needs-check"
-      ]
+      "tags": []
     },
     {
       "id": "monk-from-the-sea",
       "name": "Monk from the Sea",
+      "img": "images/bosses/monk-from-the-sea.webp",
       "chapter": "ch3",
       "kind": "Yaoguai chief",
       "area": "New Thunderclap Temple",
@@ -867,6 +905,7 @@
     {
       "id": "yellowbrow",
       "name": "Yellowbrow",
+      "img": "images/bosses/yellowbrow.webp",
       "chapter": "ch3",
       "kind": "Chapter boss",
       "area": "New Thunderclap Temple",
@@ -884,6 +923,7 @@
     {
       "id": "second-sister",
       "name": "Second Sister",
+      "img": "images/bosses/second-sister.webp",
       "chapter": "ch4",
       "kind": "Yaoguai king",
       "area": "Village of Lanxi (Estate of the Zhu)",
@@ -902,6 +942,7 @@
     {
       "id": "zhu-bajie",
       "name": "Zhu Bajie",
+      "img": "images/bosses/zhu-bajie.webp",
       "chapter": "ch4",
       "kind": "Character",
       "area": "Webbed Hollow",
@@ -917,6 +958,7 @@
     {
       "id": "centipede-guai",
       "name": "Centipede Guai",
+      "img": "images/bosses/centipede-guai.webp",
       "chapter": "ch4",
       "kind": "Yaoguai chief",
       "area": "Webbed Hollow",
@@ -927,13 +969,12 @@
       "rewards": [],
       "lore": [],
       "media": [],
-      "tags": [
-        "needs-check"
-      ]
+      "tags": []
     },
     {
       "id": "baw-li-guhh-baw",
       "name": "Baw-Li-Guhh-Baw",
+      "img": "images/bosses/baw-li-guhh-baw.webp",
       "chapter": "ch4",
       "kind": "Yaoguai chief",
       "area": "Webbed Hollow",
@@ -944,13 +985,12 @@
       "rewards": [],
       "lore": [],
       "media": [],
-      "tags": [
-        "needs-check"
-      ]
+      "tags": []
     },
     {
       "id": "venom-daoist",
       "name": "Venom Daoist",
+      "img": "images/bosses/venom-daoist.webp",
       "chapter": "ch4",
       "kind": "Yaoguai chief",
       "area": "Webbed Hollow",
@@ -966,6 +1006,7 @@
     {
       "id": "elder-armourworm",
       "name": "Elder Armourworm",
+      "img": "images/bosses/elder-armourworm.webp",
       "chapter": "ch4",
       "kind": "Yaoguai chief",
       "area": "Webbed Hollow (Verdure Bridge)",
@@ -983,6 +1024,7 @@
     {
       "id": "buddhas-right-hand",
       "name": "Buddha's Right Hand",
+      "img": "images/bosses/buddhas-right-hand.webp",
       "chapter": "ch4",
       "kind": "Yaoguai chief",
       "area": "Webbed Hollow (Cliff of Oblivion)",
@@ -1000,6 +1042,7 @@
     {
       "id": "yellow-loong",
       "name": "Yellow Loong",
+      "img": "images/bosses/yellow-loong.webp",
       "chapter": "ch4",
       "kind": "Yaoguai king",
       "area": "Webbed Hollow (Relief of the Fallen Loong)",
@@ -1017,6 +1060,7 @@
     {
       "id": "violet-spider",
       "name": "Violet Spider",
+      "img": "images/bosses/violet-spider.webp",
       "chapter": "ch4",
       "kind": "Yaoguai king",
       "area": "Webbed Hollow (Gathering Cave)",
@@ -1032,6 +1076,7 @@
     {
       "id": "commander-beetle",
       "name": "Commander Beetle",
+      "img": "images/bosses/commander-beetle.webp",
       "chapter": "ch4",
       "kind": "Yaoguai chief",
       "area": "Temple of the Yellow Flowers",
@@ -1042,13 +1087,12 @@
       "rewards": [],
       "lore": [],
       "media": [],
-      "tags": [
-        "needs-check"
-      ]
+      "tags": []
     },
     {
       "id": "daoist-mi",
       "name": "Daoist Mi",
+      "img": "images/bosses/daoist-mi.webp",
       "chapter": "ch4",
       "kind": "Character",
       "area": "Purple Cloud Mountain (Petalfall Hamlet)",
@@ -1067,6 +1111,7 @@
     {
       "id": "the-duskveil",
       "name": "The Duskveil",
+      "img": "images/bosses/the-duskveil.webp",
       "chapter": "ch4",
       "kind": "Yaoguai king",
       "area": "Purple Cloud Mountain",
@@ -1085,6 +1130,7 @@
     {
       "id": "the-scorpionlord",
       "name": "The Scorpionlord",
+      "img": "images/bosses/the-scorpionlord.webp",
       "chapter": "ch4",
       "kind": "Yaoguai king",
       "area": "Purple Cloud Mountain",
@@ -1097,13 +1143,13 @@
       "media": [],
       "tags": [
         "optional",
-        "secret",
-        "needs-check"
+        "secret"
       ]
     },
     {
       "id": "hundred-eyed-daoist-master",
       "name": "Hundred-Eyed Daoist Master",
+      "img": "images/bosses/hundred-eyed-daoist-master.webp",
       "chapter": "ch4",
       "kind": "Chapter boss",
       "area": "Temple of the Yellow Flowers (Court of Illumination)",
@@ -1123,6 +1169,7 @@
     {
       "id": "keeper-of-flaming-mountains",
       "name": "Keeper of Flaming Mountains",
+      "img": "images/bosses/keeper-of-flaming-mountains.webp",
       "chapter": "ch5",
       "kind": "Character",
       "area": "Furnace Valley (Emerald Hall)",
@@ -1138,6 +1185,7 @@
     {
       "id": "yin-yang-fish",
       "name": "Yin-Yang Fish",
+      "img": "images/bosses/yin-yang-fish.webp",
       "chapter": "ch5",
       "kind": "Yaoguai king",
       "area": "Furnace Valley (Emerald Hall)",
@@ -1153,6 +1201,7 @@
     {
       "id": "cloudy-mist-misty-cloud",
       "name": "Cloudy Mist, Misty Cloud",
+      "img": "images/bosses/cloudy-mist-misty-cloud.webp",
       "chapter": "ch5",
       "kind": "Yaoguai chief",
       "area": "Furnace Valley (Valley Entrance)",
@@ -1170,6 +1219,7 @@
     {
       "id": "crimson-silver-cart",
       "name": "Crimson-Silver Cart",
+      "img": "images/bosses/crimson-silver-cart.webp",
       "chapter": "ch5",
       "kind": "Yaoguai chief",
       "area": "Furnace Valley",
@@ -1180,13 +1230,12 @@
       "rewards": [],
       "lore": [],
       "media": [],
-      "tags": [
-        "needs-check"
-      ]
+      "tags": []
     },
     {
       "id": "flint-chief",
       "name": "Flint Chief",
+      "img": "images/bosses/flint-chief.webp",
       "chapter": "ch5",
       "kind": "Yaoguai chief",
       "area": "Furnace Valley",
@@ -1197,13 +1246,12 @@
       "rewards": [],
       "lore": [],
       "media": [],
-      "tags": [
-        "needs-check"
-      ]
+      "tags": []
     },
     {
       "id": "gray-bronze-cart",
       "name": "Gray-Bronze Cart",
+      "img": "images/bosses/gray-bronze-cart.webp",
       "chapter": "ch5",
       "kind": "Yaoguai chief",
       "area": "Woods of Ember (Height of Ember)",
@@ -1221,6 +1269,7 @@
     {
       "id": "father-of-stones",
       "name": "Father of Stones",
+      "img": "images/bosses/father-of-stones.webp",
       "chapter": "ch5",
       "kind": "Yaoguai chief",
       "area": "Woods of Ember (Height of Ember)",
@@ -1238,6 +1287,7 @@
     {
       "id": "brown-iron-cart",
       "name": "Brown-Iron Cart",
+      "img": "images/bosses/brown-iron-cart.webp",
       "chapter": "ch5",
       "kind": "Yaoguai chief",
       "area": "Woods of Ember",
@@ -1248,13 +1298,12 @@
       "rewards": [],
       "lore": [],
       "media": [],
-      "tags": [
-        "needs-check"
-      ]
+      "tags": []
     },
     {
       "id": "quick-as-fire-fast-as-wind",
       "name": "Quick as Fire, Fast as Wind",
+      "img": "images/bosses/quick-as-fire-fast-as-wind.webp",
       "chapter": "ch5",
       "kind": "Yaoguai chief",
       "area": "Woods of Ember",
@@ -1265,16 +1314,15 @@
       "rewards": [],
       "lore": [],
       "media": [],
-      "tags": [
-        "needs-check"
-      ]
+      "tags": []
     },
     {
       "id": "rusty-gold-cart",
       "name": "Rusty-Gold Cart",
+      "img": "images/bosses/rusty-gold-cart.webp",
       "chapter": "ch5",
       "kind": "Yaoguai chief",
-      "area": "Ashen Pass III",
+      "area": "Cooling Slope",
       "find": [],
       "strats": [],
       "phases": [],
@@ -1289,6 +1337,7 @@
     {
       "id": "nine-capped-lingzhi-guai",
       "name": "Nine-Capped Lingzhi Guai",
+      "img": "images/bosses/nine-capped-lingzhi-guai.webp",
       "chapter": "ch5",
       "kind": "Yaoguai chief",
       "area": "Field of Fire (Ashen Pass III)",
@@ -1306,6 +1355,7 @@
     {
       "id": "flint-vanguard",
       "name": "Flint Vanguard",
+      "img": "images/bosses/flint-vanguard.webp",
       "chapter": "ch5",
       "kind": "Yaoguai chief",
       "area": "Field of Fire",
@@ -1316,13 +1366,12 @@
       "rewards": [],
       "lore": [],
       "media": [],
-      "tags": [
-        "needs-check"
-      ]
+      "tags": []
     },
     {
       "id": "mother-of-flamlings",
       "name": "Mother of Flamlings",
+      "img": "images/bosses/mother-of-flamlings.webp",
       "chapter": "ch5",
       "kind": "Yaoguai chief",
       "area": "Field of Fire",
@@ -1333,13 +1382,12 @@
       "rewards": [],
       "lore": [],
       "media": [],
-      "tags": [
-        "needs-check"
-      ]
+      "tags": []
     },
     {
       "id": "yaksha-king",
       "name": "Yaksha King",
+      "img": "images/bosses/yaksha-king.webp",
       "chapter": "ch5",
       "kind": "Yaoguai king",
       "area": "Field of Fire",
@@ -1350,13 +1398,12 @@
       "rewards": [],
       "lore": [],
       "media": [],
-      "tags": [
-        "needs-check"
-      ]
+      "tags": []
     },
     {
       "id": "baw-lang-lang",
       "name": "Baw-Lang-Lang",
+      "img": "images/bosses/baw-lang-lang.webp",
       "chapter": "ch5",
       "kind": "Yaoguai chief",
       "area": "Bishui Cave",
@@ -1368,13 +1415,13 @@
       "lore": [],
       "media": [],
       "tags": [
-        "optional",
-        "needs-check"
+        "optional"
       ]
     },
     {
       "id": "top-takes-bottom-bottom-takes-top",
       "name": "Top Takes Bottom, Bottom Takes Top",
+      "img": "images/bosses/top-takes-bottom-bottom-takes-top.webp",
       "chapter": "ch5",
       "kind": "Yaoguai chief",
       "area": "Bishui Cave",
@@ -1386,13 +1433,13 @@
       "lore": [],
       "media": [],
       "tags": [
-        "optional",
-        "needs-check"
+        "optional"
       ]
     },
     {
       "id": "bishui-golden-eyed-beast",
       "name": "Bishui Golden-Eyed Beast",
+      "img": "images/bosses/bishui-golden-eyed-beast.webp",
       "chapter": "ch5",
       "kind": "Yaoguai king",
       "area": "Bishui Cave",
@@ -1404,13 +1451,13 @@
       "lore": [],
       "media": [],
       "tags": [
-        "optional",
-        "needs-check"
+        "optional"
       ]
     },
     {
       "id": "red-boy",
       "name": "Red Boy",
+      "img": "images/bosses/red-boy.webp",
       "chapter": "ch5",
       "kind": "Chapter boss",
       "area": "Field of Fire (Fallen Furnace Crater)",
@@ -1431,6 +1478,7 @@
     {
       "id": "supreme-inspector",
       "name": "Supreme Inspector",
+      "img": "images/bosses/supreme-inspector.webp",
       "chapter": "ch6",
       "kind": "Character",
       "area": "Foothills (Verdant Path)",
@@ -1446,6 +1494,7 @@
     {
       "id": "lang-baw-baw",
       "name": "Lang-Baw-Baw",
+      "img": "images/bosses/lang-baw-baw.webp",
       "chapter": "ch6",
       "kind": "Yaoguai chief",
       "area": "Foothills (Verdant Path)",
@@ -1463,6 +1512,7 @@
     {
       "id": "giant-shigandang",
       "name": "Giant Shigandang",
+      "img": "images/bosses/giant-shigandang.webp",
       "chapter": "ch6",
       "kind": "Yaoguai king",
       "area": "Foothills (Verdant Path)",
@@ -1480,6 +1530,7 @@
     {
       "id": "gold-armored-rhino",
       "name": "Gold Armored Rhino",
+      "img": "images/bosses/gold-armored-rhino.webp",
       "chapter": "ch6",
       "kind": "Yaoguai chief",
       "area": "Foothills (Rhino Watch Slope)",
@@ -1495,6 +1546,7 @@
     {
       "id": "emerald-armed-mantis",
       "name": "Emerald-Armed Mantis",
+      "img": "images/bosses/emerald-armed-mantis.webp",
       "chapter": "ch6",
       "kind": "Yaoguai chief",
       "area": "Foothills (Mantis-Catching Swamp)",
@@ -1510,6 +1562,7 @@
     {
       "id": "cloudtreading-deer",
       "name": "Cloudtreading Deer",
+      "img": "images/bosses/cloudtreading-deer.webp",
       "chapter": "ch6",
       "kind": "Yaoguai chief",
       "area": "Foothills (Deer Sight Forest)",
@@ -1527,6 +1580,7 @@
     {
       "id": "feng-tail-general",
       "name": "Feng-Tail General",
+      "img": "images/bosses/feng-tail-general.webp",
       "chapter": "ch6",
       "kind": "Yaoguai chief",
       "area": "Foothills",
@@ -1537,13 +1591,12 @@
       "rewards": [],
       "lore": [],
       "media": [],
-      "tags": [
-        "needs-check"
-      ]
+      "tags": []
     },
     {
       "id": "jiao-loong-of-waves",
       "name": "Jiao-Loong of Waves",
+      "img": "images/bosses/jiao-loong-of-waves.webp",
       "chapter": "ch6",
       "kind": "Yaoguai chief",
       "area": "Foothills",
@@ -1554,13 +1607,12 @@
       "rewards": [],
       "lore": [],
       "media": [],
-      "tags": [
-        "needs-check"
-      ]
+      "tags": []
     },
     {
       "id": "son-of-stones",
       "name": "Son of Stones",
+      "img": "images/bosses/son-of-stones.webp",
       "chapter": "ch6",
       "kind": "Yaoguai chief",
       "area": "Foothills",
@@ -1571,13 +1623,12 @@
       "rewards": [],
       "lore": [],
       "media": [],
-      "tags": [
-        "needs-check"
-      ]
+      "tags": []
     },
     {
       "id": "water-wood-beast",
       "name": "Water-Wood Beast",
+      "img": "images/bosses/water-wood-beast.webp",
       "chapter": "ch6",
       "kind": "Yaoguai chief",
       "area": "Foothills",
@@ -1588,13 +1639,12 @@
       "rewards": [],
       "lore": [],
       "media": [],
-      "tags": [
-        "needs-check"
-      ]
+      "tags": []
     },
     {
       "id": "stone-monkey",
       "name": "Stone Monkey",
+      "img": "images/bosses/stone-monkey.webp",
       "chapter": "ch6",
       "kind": "Character",
       "area": "Birthstone (Heart of Birthstone)",
@@ -1610,6 +1660,7 @@
     {
       "id": "great-sage-broken-shell",
       "name": "Great Sage's Broken Shell",
+      "img": "images/bosses/great-sage-broken-shell.webp",
       "chapter": "ch6",
       "kind": "Final boss",
       "area": "Birthstone",
@@ -1628,6 +1679,7 @@
     {
       "id": "erlang",
       "name": "Erlang, the Sacred Divinity",
+      "img": "images/bosses/erlang.webp",
       "chapter": "ch6",
       "kind": "Secret boss",
       "area": "",
@@ -1646,9 +1698,10 @@
     {
       "id": "the-four-heavenly-kings",
       "name": "The Four Heavenly Kings",
+      "img": "images/bosses/the-four-heavenly-kings.webp",
       "chapter": "ch6",
       "kind": "Secret boss",
-      "area": "",
+      "area": "Mount Mei",
       "find": [],
       "strats": [],
       "phases": [],

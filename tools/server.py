@@ -116,6 +116,15 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         url = urlparse(self.path)
         if url.path.startswith("/api/") and not self.guard(False):
             return
+        if url.path == "/js/runtime.js":
+            # The repo's static js/runtime.js says "no server" (GitHub Pages); here the server is running.
+            body = b"window.WUKONG_SERVER = true;\n"
+            self.send_response(200)
+            self.send_header("Content-Type", "text/javascript; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
         path = {"/api/loadouts": DATA, "/api/guides": GUIDES}.get(url.path)
         if not path:
             # Nothing outside the app itself (git history, CI config) is served.

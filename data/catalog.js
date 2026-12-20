@@ -337,7 +337,7 @@ window.WUKONG_CATALOG = {
   },
   {
    "name": "Venomous Sting Insect Armor",
-   "img": "images/items/arms/venomous-sting-insect-armor.webp",
+   "img": "images/items/chest/venomous-sting-insect-armor.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Venomous_Sting_Insect_Armor"
   },
   {
@@ -511,7 +511,7 @@ window.WUKONG_CATALOG = {
   },
   {
    "name": "Insect Spike Gaiters",
-   "img": "images/items/arms/insect-spike-gaiters.webp",
+   "img": "images/items/legs/insect-spike-gaiters.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Insect_Spike_Gaiters"
   },
   {
