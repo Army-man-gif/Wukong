@@ -1,13 +1,13 @@
 # Performance report
 
-Generated 2026-12-20 15:36 UTC at commit `7f358609` by `tools/perf_report.py`. Updated automatically by the **Performance report** workflow (weekly and after each push to main).
+Generated 2026-12-20 15:51 UTC at commit `6fb528a8` by `tools/perf_report.py`. Updated automatically by the **Performance report** workflow (weekly and after each push to main).
 
 ## Summary
 
 | | |
 |---|---|
-| Repository size (without .git) | 3.2 MB in 408 files |
-| First page load | 544.8 KB raw, **140.6 KB gzipped** (24 files) |
+| Repository size (without .git) | 4.4 MB in 504 files |
+| First page load | 550.7 KB raw, **141.8 KB gzipped** (25 files) |
 | Item images | 361 files, 2.5 MB (avg 7.2 KB) |
 | Your photos and videos | 0 files, 0 B |
 | Loadouts | 14 |
@@ -24,13 +24,13 @@ Generated 2026-12-20 15:36 UTC at commit `7f358609` by `tools/perf_report.py`. U
 
 | Metric | Value |
 |---|---|
-| DOMContentLoaded | 49 ms |
-| Load event | 49 ms |
-| First view rendered | 169 ms |
-| Open Guides tab | 47 ms |
-| Switch Guides sub-tab | 45 ms |
-| Search (after debounce) | 17 ms |
-| Requests | 101 |
+| DOMContentLoaded | 47 ms |
+| Load event | 48 ms |
+| First view rendered | 128 ms |
+| Open Guides tab | 56 ms |
+| Switch Guides sub-tab | 57 ms |
+| Search (after debounce) | 15 ms |
+| Requests | 95 |
 | JS heap used | 9.5 MB |
 
 ![Measured times](charts/time-trend.svg)
@@ -41,8 +41,8 @@ Estimates: gzip size over the network's bandwidth plus about three round trips. 
 
 | Network | Estimated first load |
 |---|---|
-| Slow 3G | 4.08 s |
-| Fast 3G | 1.17 s |
+| Slow 3G | 4.10 s |
+| Fast 3G | 1.18 s |
 | 4G | 0.31 s |
 | Broadband | 0.08 s |
 
@@ -61,27 +61,27 @@ Estimates: gzip size over the network's bandwidth plus about three round trips. 
 | Category | Size |
 |---|---|
 | Item images | 2.5 MB |
-| App code | 340.2 KB |
-| Data | 213.7 KB |
-| Tools & CI | 86.9 KB |
+| Your item images | 1.2 MB |
+| App code | 342.0 KB |
+| Data | 217.8 KB |
+| Tools & CI | 87.3 KB |
 | Docs & other | 31.9 KB |
 | Other | 1.4 KB |
-| Your item images | 504 B |
 
 ### Largest images and media
 
 | File | Size |
 |---|---|
 | `images/items/sources.json` | 67.8 KB |
-| `images/items/spell/a-pluck-of-many.webp` | 20.6 KB |
-| `images/items/consumable/celestial-jade-lotus-pill.webp` | 18.7 KB |
-| `images/items/headgear/golden-feng-tail-crown-original.webp` | 18.5 KB |
-| `images/items/consumable/celestial-nonary-pill.webp` | 17.7 KB |
-| `images/items/spell/immobilize.webp` | 17.5 KB |
-| `images/items/headgear/golden-feng-tail-crown.webp` | 17.3 KB |
-| `images/items/chest/gold-suozi-armor.webp` | 13.7 KB |
-| `images/items/headgear/lion-head-of-opulence.webp` | 13.4 KB |
-| `images/items/relic/envious-tongue.webp` | 12.8 KB |
+| `images/bosses/venom-daoist.webp` | 32.8 KB |
+| `images/bosses/hundred-eyed-daoist-master.webp` | 30.4 KB |
+| `images/bosses/non-able.webp` | 28.5 KB |
+| `images/bosses/cyan-loong.webp` | 25.2 KB |
+| `images/bosses/earth-wolf.webp` | 25.2 KB |
+| `images/bosses/shigandang.webp` | 22.9 KB |
+| `images/bosses/daoist-mi.webp` | 22.2 KB |
+| `images/bosses/yellow-robed-squire.webp` | 21.8 KB |
+| `images/bosses/erlang.webp` | 21.4 KB |
 
 ### Suggestions
 
@@ -118,6 +118,7 @@ n = entries in a list, w = words in the search, k = photos/videos in one gallery
 
 | Date | Commit | First load (gzip) | Media | DCL |
 |---|---|---|---|---|
+| 2026-12-20 15:51 | 6fb528a8 | 141.8 KB | 0 B | 47 ms |
 | 2026-12-20 15:36 | 7f358609 | 140.6 KB | 0 B | 49 ms |
 | 2026-12-20 15:31 | 29a24ca0 | 138.4 KB | 0 B | 65 ms |
 | 2026-12-20 13:41 | e3a7a874 | 124.8 KB | 0 B | 55 ms |
