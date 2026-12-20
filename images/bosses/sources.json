@@ -1,0 +1,378 @@
+{
+ "bullguard": {
+  "name": "Bullguard",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/1/1b/Bullguard.jpg"
+ },
+ "guangzhi": {
+  "name": "Guangzhi",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/1/19/Guangzhi.jpg"
+ },
+ "wandering-wight": {
+  "name": "Wandering Wight",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/0/01/Wandering_Wight.jpg"
+ },
+ "lingxuzi": {
+  "name": "Lingxuzi",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/1/17/Lingxuzi.jpg"
+ },
+ "guangmou": {
+  "name": "Guangmou",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/4/42/Guangmou.jpg"
+ },
+ "baw-li-guhh-lang": {
+  "name": "Baw-Li-Guhh-Lang",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/d/df/Baw-Li-Guhh-Lang.jpg"
+ },
+ "whiteclad-noble": {
+  "name": "Whiteclad Noble",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/4/46/Whiteclad_Noble.jpg"
+ },
+ "red-loong": {
+  "name": "Red Loong",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/7/75/Red_Loong.jpg"
+ },
+ "black-wind-king": {
+  "name": "Black Wind King",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/b/b0/Black_Wind_King.jpg"
+ },
+ "elder-jinchi": {
+  "name": "Elder Jinchi",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/2/23/Elder_Jinchi.jpg"
+ },
+ "black-bear-guai": {
+  "name": "Black Bear Guai",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/0/01/Black_Bear_Guai.jpg"
+ },
+ "second-prince-of-flowing-sands": {
+  "name": "Second Prince of Flowing Sands",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/c/c8/Second_Prince_of_Flowing_Sands.jpg"
+ },
+ "earth-wolf": {
+  "name": "Earth Wolf",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/4/47/Earth_Wolf.jpg"
+ },
+ "lang-li-guhh-baw": {
+  "name": "Lang-Li-Guhh-Baw",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/3/31/Lang-Li-Guhh-Baw.jpg"
+ },
+ "mad-tiger": {
+  "name": "Mad Tiger",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/7/77/Mad_Tiger.jpg"
+ },
+ "first-prince-of-flowing-sands": {
+  "name": "First Prince of Flowing Sands",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/c/cf/First_Prince_of_the_Flowing_Sands.jpg"
+ },
+ "king-of-flowing-sands": {
+  "name": "King of Flowing Sands",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/3/36/King_of_Flowing_Sands.jpg"
+ },
+ "gore-eye-daoist": {
+  "name": "Gore-Eye Daoist",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/c/c4/Gore-Eye_Daoist.jpg"
+ },
+ "tigers-acolyte": {
+  "name": "Tiger's Acolyte",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/2/26/Tiger%27s_Acolyte.jpg"
+ },
+ "tiger-vanguard": {
+  "name": "Tiger Vanguard",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/0/00/Tiger_Vanguard.jpg"
+ },
+ "mother-of-stones": {
+  "name": "Mother of Stones",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/d/db/Mother_of_Stones.jpg"
+ },
+ "man-in-stone": {
+  "name": "Man-in-Stone",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/5/5e/Man-in-Stone.jpg"
+ },
+ "stone-vanguard": {
+  "name": "Stone Vanguard",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/f/f3/Stone_Vanguard.jpg"
+ },
+ "shigandang": {
+  "name": "Shigandang",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/6/6c/Shigandang.jpg"
+ },
+ "yellow-robed-squire": {
+  "name": "Yellow-Robed Squire",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/f/fe/Yellow-Robed_Squire.jpg"
+ },
+ "black-loong": {
+  "name": "Black Loong",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/2/2d/Black_Loong.jpg"
+ },
+ "fuban": {
+  "name": "Fuban",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/2/23/Fuban.jpg"
+ },
+ "yellow-wind-sage": {
+  "name": "Yellow Wind Sage",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/4/40/Yellow_Wind_Sage.jpg"
+ },
+ "kang-jin-loong": {
+  "name": "Kang-Jin Loong",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/c/c3/Kang-Jin_Loong.jpg"
+ },
+ "macaque-chief": {
+  "name": "Macaque Chief",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/0/0a/Macaque_Chief.jpg"
+ },
+ "yin-tiger": {
+  "name": "Yin Tiger",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/f/fe/Yin_Tiger.jpg"
+ },
+ "captain-wise-voice": {
+  "name": "Captain Wise-Voice",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/4/45/Captain_Wise-Voice.jpg"
+ },
+ "captain-lotus-vision": {
+  "name": "Captain Lotus-Vision",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/b/bf/Captain_Lotus-Vision.jpg"
+ },
+ "kang-jin-star": {
+  "name": "Kang-Jin Star",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/e/e4/Kang-Jin_Star.jpg"
+ },
+ "cyan-loong": {
+  "name": "Cyan Loong",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/8/83/Cyan_Loong.jpg"
+ },
+ "chen-loong": {
+  "name": "Chen Loong",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/c/c3/Chen_Loong2.jpg"
+ },
+ "apramana-bat": {
+  "name": "Apramana Bat",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/a/ab/Apramana_Bat.jpg"
+ },
+ "captain-kalpa-wave": {
+  "name": "Captain Kalpa-Wave",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/6/61/Captain_Kalpa-Wave.jpg"
+ },
+ "captain-void-illusion": {
+  "name": "Captain Void-Illusion",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/7/77/Captain_Void-Illusion.jpg"
+ },
+ "green-capped-martialist": {
+  "name": "Green-Capped Martialist",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/5/54/Green-Capped_Martialist.jpg"
+ },
+ "lang-li-guhh-lang": {
+  "name": "Lang-Li-Guhh-Lang",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/3/3f/Lang-Li-Guhh-Lang.jpg"
+ },
+ "non-white": {
+  "name": "Non-White",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/9/97/Non-White.jpg"
+ },
+ "non-able": {
+  "name": "Non-Able",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/6/66/Non-Able.jpg"
+ },
+ "old-ginseng-guai": {
+  "name": "Old Ginseng Guai",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/0/00/Old_Ginseng_Guai.jpg"
+ },
+ "non-pure": {
+  "name": "Non-Pure",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/1/17/Non-Pure.jpg"
+ },
+ "non-void": {
+  "name": "Non-Void",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/e/e0/Non-Void.jpg"
+ },
+ "monk-from-the-sea": {
+  "name": "Monk from the Sea",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/d/d2/Monk_from_the_Sea.jpg"
+ },
+ "yellowbrow": {
+  "name": "Yellowbrow",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/9/9d/Yellowbrow.jpg"
+ },
+ "second-sister": {
+  "name": "Second Sister",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/a/a6/The_Second_Sister.jpg"
+ },
+ "zhu-bajie": {
+  "name": "Zhu Bajie",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/6/6a/Zhu_Bajie.jpg"
+ },
+ "centipede-guai": {
+  "name": "Centipede Guai",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/6/6c/Centipede_Guai.jpg"
+ },
+ "baw-li-guhh-baw": {
+  "name": "Baw-Li-Guhh-Baw",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/0/0a/Baw-Li-Guhh-Baw.jpg"
+ },
+ "venom-daoist": {
+  "name": "Venom Daoist",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/c/c7/Venom_Daoist_Bold_Filter.jpg"
+ },
+ "elder-armourworm": {
+  "name": "Elder Armourworm",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/d/d9/Elder_Amourworm.jpg"
+ },
+ "buddhas-right-hand": {
+  "name": "Buddha's Right Hand",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/b/b4/Bodhisattva%27s_Right_Hand.jpg"
+ },
+ "yellow-loong": {
+  "name": "Yellow Loong",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/d/d4/Yellow_Loong.jpg"
+ },
+ "violet-spider": {
+  "name": "Violet Spider",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/f/f9/Violet_Spider.jpg"
+ },
+ "commander-beetle": {
+  "name": "Commander Beetle",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/1/18/Commander_Beetle.jpg"
+ },
+ "daoist-mi": {
+  "name": "Daoist Mi",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/1/18/Daoist_Mi.jpg"
+ },
+ "the-duskveil": {
+  "name": "The Duskveil",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/c/ce/The_Duskveil.jpg"
+ },
+ "the-scorpionlord": {
+  "name": "The Scorpionlord",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/4/40/The_Scorpionlord.jpg"
+ },
+ "hundred-eyed-daoist-master": {
+  "name": "Hundred-Eyed Daoist Master",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/b/bd/Hundred-Eyed_Daoist_Master.jpg"
+ },
+ "keeper-of-flaming-mountains": {
+  "name": "Keeper of Flaming Mountains",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/8/87/Keeper_of_the_Flaming_Mountains.jpg"
+ },
+ "yin-yang-fish": {
+  "name": "Yin-Yang Fish",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/f/f3/Yin-Yang_Fish.jpg"
+ },
+ "cloudy-mist-misty-cloud": {
+  "name": "Cloudy Mist, Misty Cloud",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/a/a0/Cloudy_Mist.jpg"
+ },
+ "crimson-silver-cart": {
+  "name": "Crimson-Silver Cart",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/3/38/Crimson-Silver_Cart.jpg"
+ },
+ "flint-chief": {
+  "name": "Flint Chief",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/a/a6/Flint_Chief.jpg"
+ },
+ "gray-bronze-cart": {
+  "name": "Gray-Bronze Cart",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/1/14/Gray-Bronze_Cart.jpg"
+ },
+ "father-of-stones": {
+  "name": "Father of Stones",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/7/7f/Father_of_Stones.jpg"
+ },
+ "brown-iron-cart": {
+  "name": "Brown-Iron Cart",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/8/8f/Brown-Iron_Cart.jpg"
+ },
+ "quick-as-fire-fast-as-wind": {
+  "name": "Quick as Fire, Fast as Wind",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/a/a4/Quick_as_Fire.jpg"
+ },
+ "rusty-gold-cart": {
+  "name": "Rusty-Gold Cart",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/2/24/Rusty-Gold_Cart.jpg"
+ },
+ "nine-capped-lingzhi-guai": {
+  "name": "Nine-Capped Lingzhi Guai",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/4/41/Nine-Capped_Lingzhi_Guai.jpg"
+ },
+ "flint-vanguard": {
+  "name": "Flint Vanguard",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/f/ff/Flint_Vanguard.jpg"
+ },
+ "mother-of-flamlings": {
+  "name": "Mother of Flamlings",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/5/56/Mother_of_Flamlings.jpg"
+ },
+ "yaksha-king": {
+  "name": "Yaksha King",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/b/b0/Yaksha_King.jpg"
+ },
+ "baw-lang-lang": {
+  "name": "Baw-Lang-Lang",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/1/18/Baw-Lang-lang.jpg"
+ },
+ "top-takes-bottom-bottom-takes-top": {
+  "name": "Top Takes Bottom, Bottom Takes Top",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/a/a6/Top_Takes_Bottom.jpg"
+ },
+ "bishui-golden-eyed-beast": {
+  "name": "Bishui Golden-Eyed Beast",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/9/9b/Bishui_Golden-Eyed_Beast.jpg"
+ },
+ "red-boy": {
+  "name": "Red Boy",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/c/c0/Red_Boy.jpg"
+ },
+ "supreme-inspector": {
+  "name": "Supreme Inspector",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/f/f2/Supreme_Celestial_Inspector.jpg"
+ },
+ "lang-baw-baw": {
+  "name": "Lang-Baw-Baw",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/9/9b/Lang-Baw-Baw.jpg"
+ },
+ "giant-shigandang": {
+  "name": "Giant Shigandang",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/6/61/Giant_Shigandang.jpg"
+ },
+ "gold-armored-rhino": {
+  "name": "Gold Armored Rhino",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/8/89/Gold_Armored_Rhino.jpg"
+ },
+ "emerald-armed-mantis": {
+  "name": "Emerald-Armed Mantis",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/1/18/Emerald-Armed_Mantis.jpg"
+ },
+ "cloudtreading-deer": {
+  "name": "Cloudtreading Deer",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/2/2d/Cloudtreading_Deer.jpg"
+ },
+ "feng-tail-general": {
+  "name": "Feng-Tail General",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/f/f9/Feng-Tail_General.jpg"
+ },
+ "jiao-loong-of-waves": {
+  "name": "Jiao-Loong of Waves",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/7/7f/Jiao-Loong_of_Waves.jpg"
+ },
+ "son-of-stones": {
+  "name": "Son of Stones",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/3/3b/Son_of_Stones.jpg"
+ },
+ "water-wood-beast": {
+  "name": "Water-Wood Beast",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/a/a6/Water-Wood_Beast.jpg"
+ },
+ "stone-monkey": {
+  "name": "Stone Monkey",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/4/4e/Stone_Monkey.jpg"
+ },
+ "great-sage-broken-shell": {
+  "name": "Great Sage's Broken Shell",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/e/e3/The_Great_Sage%27s_Broken_Shell.jpg"
+ },
+ "erlang": {
+  "name": "Erlang, the Sacred Divinity",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/d/de/Erlang%2C_the_Sacred_Divinity.jpg"
+ },
+ "the-four-heavenly-kings": {
+  "name": "The Four Heavenly Kings",
+  "source": "https://static.wikia.nocookie.net/blackmythwukong/images/b/b1/The_Four_Heavenly_Kings.jpg"
+ }
+}

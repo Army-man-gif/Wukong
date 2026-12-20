@@ -102,6 +102,9 @@ window.WukongGuidesStore = (() => {
     for (const k of LISTS) {
       const have = new Set(data[k].map(x => x.id));
       for (const x of pub[k]) if (!have.has(x.id) && !gone.has(`${k}:${x.id}`)) { data[k].push(x); added++; }
+      // Stock pictures added to the published file later (e.g. boss portraits) also reach entries edited in this browser.
+      const pubById = new Map(pub[k].map(x => [x.id, x]));
+      for (const x of data[k]) { const p = pubById.get(x.id); if (p && p.img && !x.img) x.img = p.img; }
     }
     return added;
   }
