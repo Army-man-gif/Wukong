@@ -1,13 +1,13 @@
 # Performance report
 
-Generated 2026-12-20 11:42 UTC at commit `932e8bff` by `tools/perf_report.py`. Updated automatically by the **Performance report** workflow (weekly and after each push to main).
+Generated 2026-12-20 12:13 UTC at commit `1907ba14` by `tools/perf_report.py`. Updated automatically by the **Performance report** workflow (weekly and after each push to main).
 
 ## Summary
 
 | | |
 |---|---|
 | Repository size (without .git) | 3.1 MB in 404 files |
-| First page load | 484.7 KB raw, **121.6 KB gzipped** (20 files) |
+| First page load | 490.4 KB raw, **123.6 KB gzipped** (20 files) |
 | Item images | 361 files, 2.5 MB (avg 7.2 KB) |
 | Your photos and videos | 0 files, 0 B |
 | Loadouts | 14 |
@@ -24,12 +24,12 @@ Generated 2026-12-20 11:42 UTC at commit `932e8bff` by `tools/perf_report.py`. U
 
 | Metric | Value |
 |---|---|
-| DOMContentLoaded | 44 ms |
-| Load event | 44 ms |
-| First view rendered | 158 ms |
+| DOMContentLoaded | 39 ms |
+| Load event | 41 ms |
+| First view rendered | 179 ms |
 | Open Guides tab | 59 ms |
-| Switch Guides sub-tab | 37 ms |
-| Search (after debounce) | 17 ms |
+| Switch Guides sub-tab | 36 ms |
+| Search (after debounce) | 24 ms |
 | Requests | 97 |
 | JS heap used | 9.5 MB |
 
@@ -41,8 +41,8 @@ Estimates: gzip size over the network's bandwidth plus about three round trips. 
 
 | Network | Estimated first load |
 |---|---|
-| Slow 3G | 3.69 s |
-| Fast 3G | 1.07 s |
+| Slow 3G | 3.73 s |
+| Fast 3G | 1.08 s |
 | 4G | 0.29 s |
 | Broadband | 0.08 s |
 
@@ -61,10 +61,10 @@ Estimates: gzip size over the network's bandwidth plus about three round trips. 
 | Category | Size |
 |---|---|
 | Item images | 2.5 MB |
-| App code | 298.6 KB |
+| App code | 304.2 KB |
 | Data | 195.2 KB |
-| Tools & CI | 82.7 KB |
-| Docs & other | 30.7 KB |
+| Tools & CI | 84.7 KB |
+| Docs & other | 30.8 KB |
 | Other | 1.4 KB |
 | Your item images | 504 B |
 
@@ -106,6 +106,11 @@ Estimates: gzip size over the network's bandwidth plus about three round trips. 
 | Video trim / speed / colour | O(1) | O(1) | Stored as settings and applied on playback; no re-encode |
 | Video re-encode | O(duration ÷ speed), real time | streamed chunks | `MediaRecorder` on a canvas at the chosen resolution and bitrate |
 | Loadout picker search | O(n) per search | O(n) | Debounced 90 ms |
+| Item image / wiki link lookup | O(1) per thumbnail | O(items) index | `Map` by name per slot type and by id / name for custom items in `js/app.js` (was a linear scan per thumbnail) |
+| Load loadouts.json | O(slots) | O(slots) | Custom items looked up through a `Map` while parsing (was O(slots × custom items)) |
+| Save loadouts (typing) | O(n) serialise, at most once per 250 ms pause | O(n) | View settings and build data written together in one coalesced flush; flushed on tab hide/close |
+| Save guides (browser) | O(n) | O(n), stored compact | The published copy is normalised once, not re-parsed on every save |
+| Local server save | O(n) write, atomic | O(n) | Version check and write under one lock; static files revalidate (304) instead of re-downloading |
 
 n = entries in a list, w = words in the search, k = photos/videos in one gallery.
 
@@ -113,6 +118,7 @@ n = entries in a list, w = words in the search, k = photos/videos in one gallery
 
 | Date | Commit | First load (gzip) | Media | DCL |
 |---|---|---|---|---|
+| 2026-12-20 12:13 | 1907ba14 | 123.6 KB | 0 B | 39 ms |
 | 2026-12-20 11:42 | 932e8bff | 121.6 KB | 0 B | 44 ms |
 | 2026-12-19 16:14 | b1bdd910 | 118.2 KB | 0 B | 53 ms |
 | 2026-12-19 16:04 | fc9c3ca5 | 114.9 KB | 0 B | 40 ms |
