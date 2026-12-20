@@ -33,6 +33,8 @@ See **[DEPLOY.md](DEPLOY.md)**. In short: Settings → Pages → Source = **GitH
 - **Views**: **Editor** (all slots), **Grid** (cards), **List** (table), **Compare** (any number of loadouts or variants side by side: gear stat totals per phase with the best in green and worst in red, plus the slots that differ).
 - **Images**: every item has its picture stored in `images/items/`, taken from the wiki. Hover an item in the picker and click 🖼 to use your own picture, ↺ to go back to the stored one.
 - **Custom items**: “+ Custom item” in the picker adds anything the wiki doesn't list, with an optional image.
+- **Copy & paste phases**: in the Editor, **⧉ Copy phase** copies the phase you're on (gear, steps, notes, relic talents). **✂ Copy some slots** lets you pick just the slots you want (click slots, or a group title like *Curios* for the whole group). **📋 Paste** puts a clip into the current phase (overwrite those slots, or only fill empty ones), adds it as a new phase, or makes a new build from it. Clips are kept in this browser; **Copy as text** / **Paste from text** moves them to another browser or person.
+- **Synergy suggestions**: the **Synergies** panel beside each phase shows sets and combos you've partly equipped with one-click **+** to add what's missing, items your own builds often pair with what's equipped, and, for an empty phase, cores to start a new build from. The known synergies live in `data/synergies.js` (armor sets, items whose in-game text names another item, and combos from your build notes); add your own there.
 - **Backup**: the **Data** menu in the top bar downloads everything as `loadouts.json`, imports it back (replace or merge), and on the live site resets to the published builds.
 
 Data is saved in your browser's local storage. Uploaded images are shrunk to 256 px to keep that small.
@@ -74,6 +76,8 @@ Everything is in **`data/guides.json`** (format in [data/GUIDES.md](data/GUIDES.
 | `data/stats.js` | Item stats (attack, defense, crit, resistances...) for the Compare view, generated |
 | `tools/fetch_stats.py` | Rebuilds the stats from the wiki: `python tools/fetch_stats.py` |
 | `js/compare.js`, `css/compare.css` | The Compare view |
+| `js/clips.js`, `js/synergy.js`, `css/clips.css` | Copy/paste of phases and slots, and the Synergies panel |
+| `data/synergies.js` | Known synergies the Synergies panel suggests from |
 | `data/guides.json` | **Guides**: bosses, locations, lore, builds, chapters. Format in `data/GUIDES.md` |
 | `media/` | Your screenshots and clips for the guides |
 | `js/guides.js`, `js/guides-store.js`, `js/media.js`, `css/guides.css` | The Guides tab, its data layer, and the galleries and media editor |

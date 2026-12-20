@@ -8,6 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐒</text></svg>">
   <link rel="stylesheet" href="css/styles.css?v=20261206y">
   <link rel="stylesheet" href="css/compare.css?v=20261206y">
+  <link rel="stylesheet" href="css/clips.css?v=20261220a">
   <link rel="stylesheet" href="css/guides.css?v=20261219a">
   <link rel="stylesheet" href="css/responsive.css?v=20261220a">
 </head>
@@ -99,12 +100,40 @@
     </form>
   </dialog>
 
+  <!-- Clips: copied phases and slots to paste anywhere -->
+  <dialog id="clips" class="modal">
+    <div class="modal-inner">
+      <header class="modal-head">
+        <h3>Paste a clip</h3>
+        <button type="button" class="icon" data-close aria-label="Close">✕</button>
+      </header>
+      <p id="clips-target" class="hint"></p>
+      <div class="clips-opts">
+        <label>When pasting into a phase
+          <select id="clips-mode">
+            <option value="over">Overwrite those slots (a whole-phase clip replaces the phase)</option>
+            <option value="fill">Only fill empty slots</option>
+          </select>
+        </label>
+        <label class="cut-text"><input type="checkbox" id="clips-with-text" checked> Bring steps &amp; notes</label>
+      </div>
+      <ul id="clips-list" class="clips-list"></ul>
+      <details class="clips-import">
+        <summary>Paste from text</summary>
+        <p class="hint">Paste text from “Copy as text” (from this or another browser) to add it to your clips.</p>
+        <textarea id="clips-text" rows="4" placeholder='{"wukongClip": 1, ...}'></textarea>
+        <button type="button" id="clips-import" class="small">Add to clips</button>
+      </details>
+    </div>
+  </dialog>
+
   <input id="file-image" type="file" accept="image/*" hidden>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="data/catalog.js?v=20261206y"></script>
   <script src="data/stats.js?v=20261206y"></script>
   <script src="data/relics.js?v=20261206y"></script>
+  <script src="data/synergies.js?v=20261220a"></script>
   <script src="js/config.js?v=20261206y"></script>
   <script src="js/store.js?v=20261206y"></script>
   <script src="js/compare.js?v=20261206y"></script>
@@ -113,7 +142,9 @@
   <script src="js/guides-store.js?v=20261219a"></script>
   <script src="js/media.js?v=20261219a"></script>
   <script src="js/guides.js?v=20261219a"></script>
-  <script src="js/app.js?v=20261206y"></script>
+  <script src="js/clips.js?v=20261220a"></script>
+  <script src="js/synergy.js?v=20261220a"></script>
+  <script src="js/app.js?v=20261220c"></script>
   <script src="js/responsive.js?v=20261220a"></script>
 </body>
 </html>
