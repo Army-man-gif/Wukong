@@ -17,7 +17,7 @@ No install, build step or account needed. Item images load from the wiki, so the
 
 That file is the single source of truth. You can edit it in a text editor, have Claude add builds to it, or change things in the app; it's all the same data. With `start.bat` running, app changes save straight to the file and file edits appear in the app within 2 seconds. The format is in **[data/LOADOUTS.md](data/LOADOUTS.md)**.
 
-On GitHub Pages the site reads the file but can't write to it: changes made on the site stay in that browser until you **Download loadouts.json**, replace the file and push.
+On GitHub Pages the site reads the file but can't write to it: changes made on the site stay in that browser until you use **Data → Download loadouts.json**, replace the file and push.
 
 The badge at the top right tells you which it is: “● Saving to data/loadouts.json” or “Saved in this browser”.
 
@@ -33,7 +33,7 @@ See **[DEPLOY.md](DEPLOY.md)**. In short: Settings → Pages → Source = **GitH
 - **Views**: **Editor** (all slots), **Grid** (cards), **List** (table), **Compare** (any number of loadouts or variants side by side: gear stat totals per phase with the best in green and worst in red, plus the slots that differ).
 - **Images**: every item has its picture stored in `images/items/`, taken from the wiki. Hover an item in the picker and click 🖼 to use your own picture, ↺ to go back to the stored one.
 - **Custom items**: “+ Custom item” in the picker adds anything the wiki doesn't list, with an optional image.
-- **Backup**: **Export** downloads everything as JSON; **Import** loads it back (replace or merge).
+- **Backup**: the **Data** menu in the top bar downloads everything as `loadouts.json`, imports it back (replace or merge), and on the live site resets to the published builds.
 
 Data is saved in your browser's local storage. Uploaded images are shrunk to 256 px to keep that small.
 

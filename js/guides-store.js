@@ -23,6 +23,7 @@ window.WukongGuidesStore = (() => {
   let data = EMPTY();
   let version = null;
   let publishedText = null;
+  let publishedNorm = null;       // JSON.stringify(normalize(published)), computed once, not on every save
   let index = {};                 // list -> Map(id -> entry)
   let saveTimer = null;
   let onChange = () => {};
@@ -102,9 +103,13 @@ window.WukongGuidesStore = (() => {
     clearTimeout(saveTimer);
     saveTimer = setTimeout(flush, 400);   // coalesce bursts of edits into one write
   }
+  const pubNorm = () => {
+    if (publishedNorm === null && publishedText) { try { publishedNorm = JSON.stringify(normalize(JSON.parse(publishedText))); } catch { publishedNorm = ""; } }
+    return publishedNorm;
+  };
   async function flush() {
+    clearTimeout(saveTimer);
     saveTimer = null;
-    const text = JSON.stringify(data, null, 2);
     // Live site connected to GitHub: guides.json is committed along with any media, a few seconds later.
     if (mode !== "file" && window.WukongGitHub && window.WukongGitHub.connected()) window.WukongGitHub.schedule();
     if (mode === "file") {
@@ -120,10 +125,17 @@ window.WukongGuidesStore = (() => {
       return;
     }
     try {
-      if (publishedText && JSON.stringify(normalize(JSON.parse(publishedText))) === JSON.stringify(data)) localStorage.removeItem(LOCAL_KEY);
+      // Stored compact (no indentation): about a third smaller in the 5 MB localStorage quota.
+      const text = JSON.stringify(data);
+      if (publishedText && pubNorm() === text) localStorage.removeItem(LOCAL_KEY);
       else localStorage.setItem(LOCAL_KEY, text);
     } catch { onStatus("This browser's storage is full. Download guides.json to keep your edits."); }
   }
+
+  // Don't lose the last edit if the tab is closed or hidden inside the 400 ms coalescing window.
+  const flushNow = () => { if (saveTimer) flush(); };
+  window.addEventListener("beforeunload", flushNow);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) flushNow(); });
 
   const get = (list, id) => (index[list] && index[list].get(id)) || null;
   const all = list => data[list] || [];
@@ -147,6 +159,7 @@ window.WukongGuidesStore = (() => {
   // Called after a successful publish to GitHub: what's in this browser is now the published version.
   function markPublished() {
     publishedText = JSON.stringify(data, null, 2) + "\n";
+    publishedNorm = null;
     localStorage.removeItem(LOCAL_KEY); localStorage.removeItem(REMOVED_KEY);
   }
   const fileText = () => JSON.stringify(data, null, 2) + "\n";

@@ -154,3 +154,7 @@ img.missing, video.missing { opacity: .3; }
 .mode-badge.sync { color: #9fd49a; font-size: 12.5px; }
 .mode-badge.sync[data-state="busy"], .mode-badge.sync[data-state="pending"] { color: var(--gold2); }
 .mode-badge.sync[data-state="error"] { color: #f0a49b; }
+
+/* Entries with no picture yet get a short banner instead of an empty 16:9 box: about 40% less scrolling on the boss list. */
+.g-cover:has(> .g-initials) { aspect-ratio: auto; height: 72px; }
+.g-cover:has(> .g-initials) .g-initials { font-size: 26px; }

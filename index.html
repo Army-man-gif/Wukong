@@ -33,9 +33,15 @@
     </nav>
     <div class="top-actions">
       <span id="mode" class="mode-badge">Loading…</span>
-      <button id="btn-reset" class="ghost" hidden title="Remove the edits you made in this browser and load the published builds">Reset builds</button>
-      <button id="btn-export" class="ghost" title="Download everything as loadouts.json">Download loadouts.json</button>
-      <label class="ghost btn-like" title="Load loadouts from a JSON file">Import<input id="file-import" type="file" accept=".json,application/json" hidden></label>
+      <!-- Backup actions live in one menu so the header fits on a single row -->
+      <details class="data-menu" id="data-menu">
+        <summary class="btn-like ghost" title="Download, import or reset your loadouts">Data ▾</summary>
+        <div class="menu-pop">
+          <button id="btn-export" class="ghost" title="Download everything as loadouts.json">Download loadouts.json</button>
+          <label class="ghost btn-like" title="Load loadouts from a JSON file">Import<input id="file-import" type="file" accept=".json,application/json" hidden></label>
+          <button id="btn-reset" class="ghost" hidden title="Remove the edits you made in this browser and load the published builds">Reset builds</button>
+        </div>
+      </details>
     </div>
   </header>
   <div id="status" class="status-bar" role="alert" hidden></div>
