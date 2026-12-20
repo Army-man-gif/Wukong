@@ -1,13 +1,13 @@
 # Performance report
 
-Generated 2026-12-20 15:51 UTC at commit `6fb528a8` by `tools/perf_report.py`. Updated automatically by the **Performance report** workflow (weekly and after each push to main).
+Generated 2026-12-20 15:57 UTC at commit `06a374f8` by `tools/perf_report.py`. Updated automatically by the **Performance report** workflow (weekly and after each push to main).
 
 ## Summary
 
 | | |
 |---|---|
 | Repository size (without .git) | 4.4 MB in 504 files |
-| First page load | 550.7 KB raw, **141.8 KB gzipped** (25 files) |
+| First page load | 551.3 KB raw, **142.0 KB gzipped** (25 files) |
 | Item images | 361 files, 2.5 MB (avg 7.2 KB) |
 | Your photos and videos | 0 files, 0 B |
 | Loadouts | 14 |
@@ -24,13 +24,13 @@ Generated 2026-12-20 15:51 UTC at commit `6fb528a8` by `tools/perf_report.py`. U
 
 | Metric | Value |
 |---|---|
-| DOMContentLoaded | 47 ms |
-| Load event | 48 ms |
-| First view rendered | 128 ms |
-| Open Guides tab | 56 ms |
-| Switch Guides sub-tab | 57 ms |
-| Search (after debounce) | 15 ms |
-| Requests | 95 |
+| DOMContentLoaded | 52 ms |
+| Load event | 52 ms |
+| First view rendered | 165 ms |
+| Open Guides tab | 71 ms |
+| Switch Guides sub-tab | 46 ms |
+| Search (after debounce) | 17 ms |
+| Requests | 102 |
 | JS heap used | 9.5 MB |
 
 ![Measured times](charts/time-trend.svg)
@@ -41,7 +41,7 @@ Estimates: gzip size over the network's bandwidth plus about three round trips. 
 
 | Network | Estimated first load |
 |---|---|
-| Slow 3G | 4.10 s |
+| Slow 3G | 4.11 s |
 | Fast 3G | 1.18 s |
 | 4G | 0.31 s |
 | Broadband | 0.08 s |
@@ -63,7 +63,7 @@ Estimates: gzip size over the network's bandwidth plus about three round trips. 
 | Item images | 2.5 MB |
 | Your item images | 1.2 MB |
 | App code | 342.0 KB |
-| Data | 217.8 KB |
+| Data | 218.3 KB |
 | Tools & CI | 87.3 KB |
 | Docs & other | 31.9 KB |
 | Other | 1.4 KB |
@@ -118,6 +118,7 @@ n = entries in a list, w = words in the search, k = photos/videos in one gallery
 
 | Date | Commit | First load (gzip) | Media | DCL |
 |---|---|---|---|---|
+| 2026-12-20 15:57 | 06a374f8 | 142.0 KB | 0 B | 52 ms |
 | 2026-12-20 15:51 | 6fb528a8 | 141.8 KB | 0 B | 47 ms |
 | 2026-12-20 15:36 | 7f358609 | 140.6 KB | 0 B | 49 ms |
 | 2026-12-20 15:31 | 29a24ca0 | 138.4 KB | 0 B | 65 ms |
