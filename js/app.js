@@ -742,7 +742,7 @@
 
   function renderList(main) {
     const cell = ref => ref ? `<span class="cell-item">${thumb(ref, "sm")}${esc(ref.name)}</span>` : '<span style="color:var(--muted)">—</span>';
-    main.innerHTML = `<table class="list"><thead><tr>
+    main.innerHTML = `<div class="table-scroll"><table class="list"><thead><tr>
         <th>#</th><th>Name</th><th>Staff</th><th>Spirit</th><th>Transformation</th><th>Curios</th><th>Relic talents</th><th>Phases</th><th>Tags</th><th>Updated</th><th></th>
       </tr></thead><tbody>
       ${state.loadouts.map((l, i) => `<tr data-id="${l.id}">
@@ -766,7 +766,7 @@
           <button class="danger" data-act="delete" title="Delete" aria-label="Delete">🗑</button>
         </div></td>
       </tr>`).join("")}
-      </tbody></table>`;
+      </tbody></table></div>`;
   }
 
   // Community submissions and the admin review panel live in js/community.js.

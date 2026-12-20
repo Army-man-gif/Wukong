@@ -1,0 +1,155 @@
+/* Responsive layer: loaded last so it can adjust every view for phones, tablets and very wide screens. */
+
+/* Grids never ask for more width than the screen has. */
+.groups     { grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); }
+.cards      { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
+.alt-list   { grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); }
+.relic-rows { grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); }
+.community-grid { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); }
+.g-grid     { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); }
+.g-form     { grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
+.mm-list    { grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); }
+.editor-head .title-block { min-width: min(260px, 100%); }
+.gate-row .gate-secret { min-width: min(260px, 100%); }
+.status-bar span { min-width: min(200px, 100%); }
+.compare-pick select { min-width: min(220px, 100%); max-width: 100%; }
+.main, .layout > * { min-width: 0; }
+img, video, canvas { max-width: 100%; }
+
+/* Display tabs: one row that scrolls sideways instead of pushing the page wider. */
+.views {
+  max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+  -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity;
+}
+.views::-webkit-scrollbar { display: none; }
+.views button { flex: none; white-space: nowrap; scroll-snap-align: start; }
+.g-tabs { max-width: 100%; }
+
+/* Wide tables scroll inside their own box. */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius); }
+
+/* The sidebar toggle only exists on small screens. */
+.side-toggle { display: none; }
+
+/* ---------- Very wide screens ---------- */
+@media (min-width: 1700px) {
+  body { font-size: 15px; }
+  .layout { grid-template-columns: 330px 1fr; }
+  .main { padding: 24px 36px 60px; }
+}
+
+/* ---------- Small laptops and tablets ---------- */
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: 240px 1fr; }
+  .topbar { gap: 10px 14px; padding: 8px 14px; }
+  .top-actions { margin-left: 0; }
+  .views { order: 3; flex: 1 1 100%; }
+  .main { padding: 16px 16px 60px; }
+  .hint { display: none; }
+}
+
+/* ---------- Phones and portrait tablets ---------- */
+@media (max-width: 760px) {
+  /* Let the page scroll as a whole instead of boxes scrolling inside a fixed-height screen. */
+  html, body { height: auto; min-height: 100%; }
+  body { overflow-x: hidden; }
+  .layout { display: block; }
+  .main { overflow: visible; padding: 12px 12px calc(60px + env(safe-area-inset-bottom)); }
+
+  .topbar { position: static; padding: 8px 12px; padding-top: calc(8px + env(safe-area-inset-top)); gap: 8px; }
+  .brand-mark { width: 32px; height: 32px; font-size: 18px; }
+  .brand h1 { font-size: 15px; }
+  .brand .sub { font-size: 10px; }
+  .views { order: 3; padding: 3px; }
+  .views button { padding: 8px 12px; }
+  .top-actions { order: 2; margin-left: auto; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+  .top-actions::-webkit-scrollbar { display: none; }
+  .top-actions > * { flex: none; white-space: nowrap; font-size: 12px; padding: 5px 9px; }
+  .mode-badge { display: none; }
+
+  /* Loadouts list folds away behind a toggle. */
+  .sidebar { border-right: none; border-bottom: 1px solid var(--line); max-height: none; padding: 10px 12px; gap: 8px; position: sticky; top: 0; z-index: 6; background: rgba(18,15,12,.97); backdrop-filter: blur(6px); }
+  .side-head { gap: 8px; }
+  .side-head h2 { display: none; }
+  .side-toggle { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; text-align: left; padding: 8px 10px; background: var(--panel); }
+  .side-toggle .st-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+  .side-toggle .st-count { color: var(--muted); font-size: 12px; flex: none; }
+  .side-toggle .st-caret { color: var(--gold); transition: transform .15s; flex: none; }
+  .sidebar.open .side-toggle .st-caret { transform: rotate(180deg); }
+  .sidebar:not(.open) .search, .sidebar:not(.open) .loadout-list { display: none; }
+  .sidebar.open .loadout-list { max-height: 55vh; }
+
+  /* Text sizes of 16px stop iPhones zooming in when a field is tapped. */
+  input, select, textarea, .search { font-size: 16px; }
+  .name-input { font-size: 20px; }
+
+  /* Bigger touch targets. */
+  .loadout-item { padding: 10px 8px 10px 0; }
+  .loadout-item .li-btns button { padding: 4px 10px; font-size: 13px; }
+
+  /* Editor */
+  .editor-head .title-block { min-width: 100%; }
+  .tag-input { max-width: none; }
+  .editor-actions button { flex: 1 1 auto; }
+  .groups { gap: 10px; }
+  .group { padding: 10px; }
+  .slots { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+  .slot { min-height: 118px; padding: 8px 4px; }
+  .thumb { width: 56px; height: 56px; }
+  .phase-bar { padding: 8px; }
+  .phase-add { margin-left: 0; }
+  .phase-name { max-width: 100%; flex: 1; }
+  .alt { grid-template-columns: auto 1fr auto; }
+  .alt > :nth-child(3) { grid-column: 1 / -1; }
+
+  /* Grid cards */
+  .card { padding: 12px; }
+  .card .hero .thumb { width: 60px; height: 60px; }
+
+  /* Picker and dialogs fill the screen. */
+  .modal { width: 100vw; max-width: 100vw; max-height: 100dvh; height: 100dvh; margin: 0; border-radius: 0; border: none; }
+  .modal.small { width: 100vw; height: auto; max-height: 100dvh; margin: auto 0 0; border-radius: 14px 14px 0 0; }
+  .modal-inner { max-height: 100dvh; padding: 12px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+  .modal:not(.small) .modal-inner { height: 100%; }
+  .picker-tools { flex-wrap: wrap; }
+  .picker-tools .search { flex: 1 1 100%; }
+  .picker-tools button { flex: 1 1 auto; }
+  .picker-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+  .pick .thumb { width: 60px; height: 60px; }
+
+  /* Compare */
+  .cmp-corner, .cmp-label { width: 96px; }
+  .cmp-table { width: max(100%, calc(96px + var(--n, 2) * 200px)); }
+  .cmp-table th, .cmp-table td { padding: 7px 8px; }
+  .compare td.slotname { width: 90px; }
+  .cmp-bar { gap: 8px 12px; }
+  .cmp-bar label { flex-wrap: wrap; }
+  .table-scroll table.list td:nth-child(2) { min-width: 140px; }
+
+  /* Community / feedback / admin */
+  .community.narrow { margin: 16px auto; }
+  .community-foot { flex-wrap: wrap; }
+  .review-split { grid-template-columns: 1fr; }
+  .review-queue { position: static; max-height: 240px; }
+
+  /* Guides */
+  .g-actions { margin-left: 0; flex-wrap: wrap; }
+  .g-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .g-tabs::-webkit-scrollbar { display: none; }
+  .g-tabs button { flex: none; white-space: nowrap; }
+  .g-media-col { position: static; }
+  .g-filters .search { max-width: none; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; }
+  .mm-url { flex-wrap: wrap; }
+
+  .toast { bottom: calc(16px + env(safe-area-inset-bottom)); max-width: calc(100vw - 24px); }
+}
+
+/* Touch screens have no hover, so show the controls that normally appear on hover. */
+@media (hover: none) {
+  .slot.filled .slot-x { display: block; }
+  .pick .pick-tools { display: flex; }
+  .card:hover { transform: none; box-shadow: none; }
+}
