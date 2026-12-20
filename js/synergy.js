@@ -96,7 +96,8 @@ window.WukongSynergy = (() => {
     const { esc, thumb, CATS } = ctx;
     const chip = (ref, addable, extra = "") => `<span class="syn-item ${addable ? "missing" : "have"}" title="${esc((CATS[ref.cat] || {}).label || ref.cat)}: ${esc(ref.name)}${esc(extra)}">
         ${thumb(ref, "xs")}<span>${esc(ref.name)}</span>${addable ? `<button class="syn-add" data-act="syn-add" data-items="${enc([ref])}" title="Add ${esc(ref.name)}" aria-label="Add ${esc(ref.name)}">+</button>` : ""}</span>`;
-    const label = s => s.kind === "set" ? "Set" : s.source === "game" ? "Item text" : "Your builds";
+    const label = s => s.kind === "set" ? "Set" : s.source === "game" ? "Item text" : s.source === "wiki" ? "Wiki meta" : "Your builds";
+    const bonus = s => s.bonus ? `<p class="syn-bonus">${esc(s.bonus)}</p>` : "";
     const wiki = s => {
       if (s.kind !== "set") return "";
       const first = s.items.find(i => ctx.wikiLink(i));
@@ -110,7 +111,7 @@ window.WukongSynergy = (() => {
     if (partial.length) parts.push(`<h4>Could complete</h4>${partial.slice(0, 6).map(({ s, got, missing }) => `<div class="syn">
         <div class="syn-head"><b>${esc(s.name)}</b><span class="syn-kind">${label(s)}</span><span class="syn-count">${got.length}/${s.items.length}</span>
           <button class="ghost small" data-act="syn-add" data-items="${enc(missing)}">Add ${missing.length > 1 ? `all ${missing.length}` : "it"}</button></div>
-        <p class="syn-why">${esc(s.why)}${wiki(s)}</p>
+        <p class="syn-why">${esc(s.why)}${wiki(s)}</p>${bonus(s)}
         <div class="syn-items">${missing.map(r => chip(r, true)).join("")}${got.map(r => chip(r, false)).join("")}</div>
       </div>`).join("")}${partial.length > 6 ? `<p class="hint">${partial.length - 6} more partial matches.</p>` : ""}`);
 
@@ -118,7 +119,7 @@ window.WukongSynergy = (() => {
       chip(e.ref, true, ` · with what's equipped in ${e.builds.size} of your builds`)).join("")}</div>`);
 
     if (complete.length) parts.push(`<h4>Active</h4><ul class="syn-active">${complete.map(({ s }) =>
-      `<li title="${esc(s.why)}">✓ <b>${esc(s.name)}</b> <span class="syn-kind">${label(s)}</span></li>`).join("")}</ul>`);
+      `<li title="${esc(s.bonus ? s.why + " " + s.bonus : s.why)}">✓ <b>${esc(s.name)}</b> <span class="syn-kind">${label(s)}</span></li>`).join("")}</ul>`);
 
     if (empty) {
       const cores = LIST.filter(s => s.core);
