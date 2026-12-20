@@ -1,13 +1,13 @@
 # Performance report
 
-Generated 2026-12-19 16:14 UTC at commit `b1bdd910` by `tools/perf_report.py`. Updated automatically by the **Performance report** workflow (weekly and after each push to main).
+Generated 2026-12-20 11:42 UTC at commit `932e8bff` by `tools/perf_report.py`. Updated automatically by the **Performance report** workflow (weekly and after each push to main).
 
 ## Summary
 
 | | |
 |---|---|
-| Repository size (without .git) | 3.1 MB in 402 files |
-| First page load | 474.5 KB raw, **118.2 KB gzipped** (18 files) |
+| Repository size (without .git) | 3.1 MB in 404 files |
+| First page load | 484.7 KB raw, **121.6 KB gzipped** (20 files) |
 | Item images | 361 files, 2.5 MB (avg 7.2 KB) |
 | Your photos and videos | 0 files, 0 B |
 | Loadouts | 14 |
@@ -24,13 +24,13 @@ Generated 2026-12-19 16:14 UTC at commit `b1bdd910` by `tools/perf_report.py`. U
 
 | Metric | Value |
 |---|---|
-| DOMContentLoaded | 53 ms |
-| Load event | 53 ms |
-| First view rendered | 180 ms |
-| Open Guides tab | 53 ms |
-| Switch Guides sub-tab | 50 ms |
-| Search (after debounce) | 26 ms |
-| Requests | 95 |
+| DOMContentLoaded | 44 ms |
+| Load event | 44 ms |
+| First view rendered | 158 ms |
+| Open Guides tab | 59 ms |
+| Switch Guides sub-tab | 37 ms |
+| Search (after debounce) | 17 ms |
+| Requests | 97 |
 | JS heap used | 9.5 MB |
 
 ![Measured times](charts/time-trend.svg)
@@ -41,8 +41,8 @@ Estimates: gzip size over the network's bandwidth plus about three round trips. 
 
 | Network | Estimated first load |
 |---|---|
-| Slow 3G | 3.62 s |
-| Fast 3G | 1.06 s |
+| Slow 3G | 3.69 s |
+| Fast 3G | 1.07 s |
 | 4G | 0.29 s |
 | Broadband | 0.08 s |
 
@@ -61,7 +61,7 @@ Estimates: gzip size over the network's bandwidth plus about three round trips. 
 | Category | Size |
 |---|---|
 | Item images | 2.5 MB |
-| App code | 288.4 KB |
+| App code | 298.6 KB |
 | Data | 195.2 KB |
 | Tools & CI | 82.7 KB |
 | Docs & other | 30.7 KB |
@@ -113,6 +113,7 @@ n = entries in a list, w = words in the search, k = photos/videos in one gallery
 
 | Date | Commit | First load (gzip) | Media | DCL |
 |---|---|---|---|---|
+| 2026-12-20 11:42 | 932e8bff | 121.6 KB | 0 B | 44 ms |
 | 2026-12-19 16:14 | b1bdd910 | 118.2 KB | 0 B | 53 ms |
 | 2026-12-19 16:04 | fc9c3ca5 | 114.9 KB | 0 B | 40 ms |
 | 2026-12-19 15:55 | e67f32b1 | 114.7 KB | 0 B | 44 ms |
