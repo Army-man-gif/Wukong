@@ -204,7 +204,9 @@ window.WukongMedia = (() => {
     if ((m = /drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/.exec(url))) return { type: "embed", provider: "Google Drive", url: `https://drive.google.com/file/d/${m[1]}/preview` };
     if (/dropbox\.com\//.test(url)) return { type: "video", src: url.replace("www.dropbox.com", "dl.dropboxusercontent.com").replace(/[?&]dl=0/, "") };
     if (/\.(mp4|webm|mov|m4v|ogv)(\?|#|$)/i.test(url)) return { type: "video", src: url };
-    return { type: "embed", provider: new URL(url).hostname.replace(/^www\./, ""), url };
+    let host = "";
+    try { host = new URL(url).hostname.replace(/^www\./, ""); } catch { return null; }
+    return { type: "embed", provider: host, url };
   }
 
   function slideHtml(m, i, big) {
@@ -381,8 +383,10 @@ window.WukongMedia = (() => {
   // ---------- the editor ----------
   // open(file | {src, type}, { path }) -> Promise<media item | null>
   let ed = null;
+  // A fresh dialog for every open: the editors attach input listeners to it, and reusing one element
+  // stacked a new set on each open (old editors kept re-rendering their detached previews on every slider move).
   function editorDialog() {
-    if (ed) return ed;
+    if (ed) ed.remove();
     ed = document.createElement("dialog");
     ed.className = "modal media-editor";
     document.body.appendChild(ed);
@@ -462,6 +466,7 @@ window.WukongMedia = (() => {
       sizeTimer = setTimeout(async () => {
         const out = document.createElement("canvas"); render(out, w, h);
         const b = await toBlob(out, s.fmt, s.q / 100);
+        if (!b) { info.textContent = `${extFor(s.fmt).toUpperCase()} isn't supported by this browser; pick another format.`; return; }
         info.textContent = `Original ${bmp.width}×${bmp.height}, ${fmtBytes(blob.size)} → ${w}×${h}, ${fmtBytes(b.size)} ${extFor(s.fmt).toUpperCase()}` +
           (b.size < blob.size ? ` (${Math.round(100 - b.size / blob.size * 100)}% smaller)` : "");
       }, 350);
@@ -639,7 +644,8 @@ window.WukongMedia = (() => {
 
     async function poster(at) {
       v.currentTime = at;
-      await new Promise(r => v.addEventListener("seeked", r, { once: true }));
+      // Don't hang if the browser skips "seeked" (e.g. it is already at that time).
+      await new Promise(r => { v.addEventListener("seeked", r, { once: true }); setTimeout(r, 1500); });
       const k = Math.min(1, 640 / Math.max(v.videoWidth, v.videoHeight));
       const c = document.createElement("canvas");
       c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k);
@@ -683,7 +689,8 @@ window.WukongMedia = (() => {
       rec.ondataavailable = e => e.data.size && chunks.push(e.data);
       const end = s.end || dur();
       v.controls = false; v.muted = false; v.currentTime = s.start; v.playbackRate = s.rate;
-      await new Promise(r => v.addEventListener("seeked", r, { once: true }));
+      // Don't hang if the browser skips "seeked" (e.g. it is already at that time).
+      await new Promise(r => { v.addEventListener("seeked", r, { once: true }); setTimeout(r, 1500); });
       const f = filter() || "none";
       let stop;
       const finished = new Promise(r => { stop = r; });
@@ -703,10 +710,8 @@ window.WukongMedia = (() => {
       }, 250);
       v.addEventListener("ended", () => stop(), { once: true });
       rec.start(1000);
-      await v.play();
-      draw();
-      await finished;
-      clearInterval(watch);
+      try { await v.play(); draw(); await finished; }
+      finally { clearInterval(watch); }
       v.pause();
       const recorded = await new Promise(r => { rec.onstop = () => r(new Blob(chunks, { type: vt.split(";")[0] })); rec.stop(); });
       if (ac) ac.close();

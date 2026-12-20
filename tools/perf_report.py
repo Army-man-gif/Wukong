@@ -190,6 +190,11 @@ COMPLEXITY = """| Operation | Time | Space | How |
 | Video trim / speed / colour | O(1) | O(1) | Stored as settings and applied on playback; no re-encode |
 | Video re-encode | O(duration ÷ speed), real time | streamed chunks | `MediaRecorder` on a canvas at the chosen resolution and bitrate |
 | Loadout picker search | O(n) per search | O(n) | Debounced 90 ms |
+| Item image / wiki link lookup | O(1) per thumbnail | O(items) index | `Map` by name per slot type and by id / name for custom items in `js/app.js` (was a linear scan per thumbnail) |
+| Load loadouts.json | O(slots) | O(slots) | Custom items looked up through a `Map` while parsing (was O(slots × custom items)) |
+| Save loadouts (typing) | O(n) serialise, at most once per 250 ms pause | O(n) | View settings and build data written together in one coalesced flush; flushed on tab hide/close |
+| Save guides (browser) | O(n) | O(n), stored compact | The published copy is normalised once, not re-parsed on every save |
+| Local server save | O(n) write, atomic | O(n) | Version check and write under one lock; static files revalidate (304) instead of re-downloading |
 """
 
 

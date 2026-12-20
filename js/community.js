@@ -507,7 +507,7 @@ window.WukongCommunity = (() => {
     if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 200)}`);
     const rows = await res.json();
     if (!rows.length) throw new Error("Not allowed. Is the admin token right?");
-    Object.assign(fbRows.find(r => r.id === id), rows[0]);
+    { const row = fbRows.find(r => r.id === id); if (row) Object.assign(row, rows[0]); }
   }
 
   // ---------- admin review panel ----------
@@ -764,7 +764,7 @@ window.WukongCommunity = (() => {
     if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 200)}`);
     const rows = await res.json();
     if (!rows.length) throw new Error("Not allowed. Is the admin token right?");
-    Object.assign(adminRows.find(r => r.id === id), rows[0]);
+    { const row = adminRows.find(r => r.id === id); if (row) Object.assign(row, rows[0]); }
   }
 
   // Copy a submission into this browser's loadouts to look at it in the editor.

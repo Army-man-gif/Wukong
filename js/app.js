@@ -264,8 +264,20 @@
 
   // ---------- items & images ----------
   const catalogIndex = {};
+  const catalogByName = {};   // cat -> Map(name -> item): O(1) image / wiki lookups for every thumbnail
   for (const [cat, def] of Object.entries(CATS)) {
     catalogIndex[cat] = (CATALOG[def.src] || []).filter(it => !def.filter || def.filter(it.name));
+    catalogByName[cat] = new Map(catalogIndex[cat].map(it => [it.name, it]));
+  }
+  // Custom items indexed by id and by "cat|name". Rebuilt only when the list is replaced or grows/shrinks
+  // (items are added with push and removed with filter; an image change edits the same object).
+  let customIdx = { arr: null, len: -1, byId: new Map(), byKey: new Map() };
+  function customIndex() {
+    const arr = state.customItems;
+    if (customIdx.arr !== arr || customIdx.len !== arr.length) {
+      customIdx = { arr, len: arr.length, byId: new Map(arr.map(c => [c.id, c])), byKey: new Map(arr.map(c => [`${c.cat}|${c.name}`, c])) };
+    }
+    return customIdx;
   }
 
   function itemsFor(cat) {
@@ -277,14 +289,15 @@
     if (!ref) return "";
     const ov = state.imageOverrides[`${ref.cat}|${ref.name}`];
     if (ov) return ov;
-    const c = state.customItems.find(x => x.id === ref.cid) || state.customItems.find(x => x.cat === ref.cat && x.name === ref.name);
+    const ci = customIndex();
+    const c = (ref.cid && ci.byId.get(ref.cid)) || ci.byKey.get(`${ref.cat}|${ref.name}`);
     if (c && c.img) return c.img;
-    const hit = (catalogIndex[ref.cat] || []).find(i => i.name === ref.name);
+    const hit = catalogByName[ref.cat] && catalogByName[ref.cat].get(ref.name);
     return (hit && hit.img) || state.wikiImages[ref.name] || "";
   }
 
   function wikiLink(ref) {
-    const hit = ref && (catalogIndex[ref.cat] || []).find(i => i.name === ref.name);
+    const hit = ref && catalogByName[ref.cat] && catalogByName[ref.cat].get(ref.name);
     return hit ? hit.wiki : "";
   }
 
@@ -420,16 +433,16 @@
   function renderSidebar() {
     const q = $("#side-search").value.trim().toLowerCase();
     const list = $("#loadout-list");
-    const items = state.loadouts.filter(l => !q || l.name.toLowerCase().includes(q) || l.tags.some(t => t.toLowerCase().includes(q)));
-    list.innerHTML = items.map(l => {
+    const items = state.loadouts.map((l, pos) => ({ l, pos }))
+      .filter(({ l }) => !q || l.name.toLowerCase().includes(q) || l.tags.some(t => t.toLowerCase().includes(q)));
+    list.innerHTML = items.map(({ l, pos }) => {
       const n = Object.values(F(l)).filter(Boolean).length;
       const na = naEmpty(l.phases[l.phases.length - 1]);
-      const pos = state.loadouts.indexOf(l);
       return `<li class="loadout-item ${l.id === state.selectedId ? "selected" : ""}" draggable="${q ? "false" : "true"}" data-id="${l.id}" tabindex="0">
         <span class="swatch" style="background:${esc(l.color)}"></span>
         <div class="li-body">
           <div class="li-name">${pos < 9 ? `<span style="color:var(--muted)">${pos + 1}.</span> ` : ""}${esc(l.name)}${isFav(l.id) ? '<span class="fav-mark" title="Favorite">♥</span>' : ""}${l.id === state.equippedId ? '<span class="equipped-badge" title="Equipped">★ equipped</span>' : ""}</div>
-          <div class="li-meta">${n}/${SLOT_LIST.length - naEmpty(l.phases[l.phases.length - 1])} slots${l.tags.length ? " · " + esc(l.tags.join(", ")) : ""}</div>
+          <div class="li-meta">${n}/${SLOT_LIST.length - na} slots${l.tags.length ? " · " + esc(l.tags.join(", ")) : ""}</div>
         </div>
         <div class="li-btns">
           <button data-act="up" title="Move up" aria-label="Move ${esc(l.name)} up">▲</button>
@@ -464,6 +477,7 @@
 
   // Drag-and-drop reordering
   let dragId = null;
+  let dropMark = null;
   const list = $("#loadout-list");
   list.addEventListener("dragstart", e => {
     const li = e.target.closest(".loadout-item");
@@ -477,13 +491,17 @@
     const li = e.target.closest(".loadout-item");
     if (!li || !dragId) return;
     e.preventDefault();
-    list.querySelectorAll(".drop-before,.drop-after").forEach(x => x.classList.remove("drop-before", "drop-after"));
+    // dragover fires many times a second: only touch the DOM when the drop marker actually moves.
     const r = li.getBoundingClientRect();
-    li.classList.add(e.clientY > r.top + r.height / 2 ? "drop-after" : "drop-before");
+    const cls = e.clientY > r.top + r.height / 2 ? "drop-after" : "drop-before";
+    if (dropMark && dropMark.li === li && dropMark.cls === cls) return;
+    if (dropMark) dropMark.li.classList.remove(dropMark.cls);
+    li.classList.add(cls);
+    dropMark = { li, cls };
   });
   list.addEventListener("dragleave", e => {
     const li = e.target.closest(".loadout-item");
-    if (li) li.classList.remove("drop-before", "drop-after");
+    if (li && !li.contains(e.relatedTarget)) { li.classList.remove("drop-before", "drop-after"); if (dropMark && dropMark.li === li) dropMark = null; }
   });
   list.addEventListener("drop", e => {
     const li = e.target.closest(".loadout-item");
@@ -493,7 +511,7 @@
     dragId = null;
   });
   list.addEventListener("dragend", () => {
-    dragId = null;
+    dragId = null; dropMark = null;
     list.querySelectorAll(".dragging,.drop-before,.drop-after").forEach(x => x.classList.remove("dragging", "drop-before", "drop-after"));
   });
 
@@ -530,7 +548,8 @@
     const prev = pi > 0 ? l.phases[pi - 1] : null;
     const multi = l.phases.length > 1;
     return `
-      ${!review && Store.mode === "static" ? `<div class="edit-warning" role="note">
+      ${!review && Store.mode === "static" && !localStorage.getItem("wukong-edit-note-hidden") ? `<div class="edit-warning" role="note">
+        <button class="icon" data-act="hide-edit-note" title="Got it, hide this note" aria-label="Hide this note">✕</button>
         <b>Your edits are saved in this browser only.</b> They stay after a refresh, but nobody else sees them until you send them from
         <a href="#" data-act="go-submit">Submit for review</a> and an admin approves them.
         <a href="#" data-act="reset-builds">Reset builds</a> to go back to the published ones.
@@ -794,6 +813,7 @@
       const rowId = (act.closest("[data-id]") || {}).dataset?.id;
       if (a === "wiki") return;
       e.preventDefault();
+      if (a === "hide-edit-note") { try { localStorage.setItem("wukong-edit-note-hidden", "1"); } catch { /* full */ } return render(); }
       if (a === "hide-gauntlet-note") { localStorage.setItem("wukong-gauntlet-note-hidden", "1"); return render(); }
       if (a === "new") return createLoadout();
       if (a === "fav") return toggleFav(rowId || l.id);
@@ -806,8 +826,8 @@
       if (a === "open") return select(rowId, "detail");
       if (a === "compare") { state.compare = [{ id: l.id }]; state.view = "compare"; save(); return render(); }
       if (a === "go-submit") { state.view = "submit"; save(); return render(); }
-        if (a === "share") { window.WukongCommunity.startFrom(l, communityCtx()); state.view = "submit"; save(); return render(); }
-        if (a === "swap") { state.compare.reverse(); save(); return render(); }
+      if (a === "share") { window.WukongCommunity.startFrom(l, communityCtx()); state.view = "submit"; save(); return render(); }
+      if (a === "swap") { state.compare.reverse(); save(); return render(); }
       if (a === "phase") { state.phaseSel[l.id] = +act.dataset.i; return render(); }
       if (a === "phase-add") {
         const cur = phaseOf(l);
@@ -1077,6 +1097,14 @@
   }));
   $("#btn-new").addEventListener("click", createLoadout);
   $("#side-search").addEventListener("input", renderSidebar);
+
+  // Data menu: close after an action, on Escape, or when clicking elsewhere.
+  const dataMenu = $("#data-menu");
+  const closeDataMenu = () => { dataMenu.open = false; };
+  dataMenu.querySelector(".menu-pop").addEventListener("click", e => { if (e.target.closest("button")) setTimeout(closeDataMenu, 0); });
+  document.addEventListener("click", e => { if (dataMenu.open && !dataMenu.contains(e.target)) closeDataMenu(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && dataMenu.open) closeDataMenu(); });
+  $("#file-import").addEventListener("change", closeDataMenu);
 
   $("#btn-export").addEventListener("click", () => Store.download(state));
   $("#btn-reset").addEventListener("click", resetBuilds);

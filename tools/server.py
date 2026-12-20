@@ -21,6 +21,7 @@ import os
 import shutil
 import sys
 import tempfile
+import threading
 from urllib.parse import urlparse, parse_qs
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -34,6 +35,18 @@ MEDIA_EXT = {".webp", ".jpg", ".jpeg", ".png", ".gif", ".avif", ".webm", ".mp4",
 MEDIA_PATH = re.compile(r"^[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*/?[A-Za-z0-9_.-]+$")
 EMPTY_GUIDES = {"schema": 1, "chapters": [], "bosses": [], "locations": [], "builds": [], "lore": []}
 EMPTY = {"schema": 1, "equipped": None, "loadouts": [], "customItems": [], "imageOverrides": {}}
+
+
+# One writer at a time: ThreadingHTTPServer handles requests in parallel, and the version check and the
+# write must happen together or two quick saves could both pass the check and the later one would win silently.
+WRITE_LOCK = threading.Lock()
+
+
+def content_length(headers):
+    try:
+        return int(headers.get("Content-Length") or 0)
+    except ValueError:
+        return -1
 
 
 def version(path=DATA):
@@ -70,7 +83,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         super().__init__(*a, directory=ROOT, **kw)
 
     def end_headers(self):
-        self.send_header("Cache-Control", "no-store")
+        # The API and the data files must never be cached. Code and pictures may be, as long as the browser
+        # checks first: a reload then gets a tiny 304 per file instead of downloading 2.5 MB of images again.
+        p = urlparse(self.path or "").path
+        fresh = p.startswith("/api/") or p.endswith(".json")
+        self.send_header("Cache-Control", "no-store" if fresh else "no-cache")
         super().end_headers()
 
     def log_message(self, fmt, *args):
@@ -89,6 +106,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         url = urlparse(self.path)
         path = {"/api/loadouts": DATA, "/api/guides": GUIDES}.get(url.path)
         if not path:
+            # Nothing outside the app itself (git history, CI config) is served.
+            if url.path.startswith(("/.git", "/.github")):
+                return self.send_json(404, {"error": "not found"})
             return super().do_GET()
         v = version(path)
         since = parse_qs(url.query).get("since", [None])[0]
@@ -107,7 +127,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         ext = os.path.splitext(rel)[1].lower()
         if not MEDIA_PATH.match(rel) or ".." in rel or ext not in MEDIA_EXT:
             return self.send_json(400, {"error": "bad media path"})
-        length = int(self.headers.get("Content-Length") or 0)
+        length = content_length(self.headers)
         if length <= 0 or length > MAX_MEDIA:
             return self.send_json(413, {"error": "file missing or larger than 200 MB"})
         dest = os.path.normpath(os.path.join(MEDIA, rel))
@@ -115,19 +135,23 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return self.send_json(400, {"error": "bad media path"})
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         fd, tmp = tempfile.mkstemp(dir=os.path.dirname(dest), suffix=".part")
-        with os.fdopen(fd, "wb") as f:
-            left = length
-            while left:
-                chunk = self.rfile.read(min(left, 1 << 20))
-                if not chunk:
-                    break
-                f.write(chunk)
-                left -= len(chunk)
+        left = length
+        try:
+            with os.fdopen(fd, "wb") as f:
+                while left:
+                    chunk = self.rfile.read(min(left, 1 << 20))
+                    if not chunk:
+                        break
+                    f.write(chunk)
+                    left -= len(chunk)
+            if not left:
+                os.chmod(tmp, 0o644)
+                os.replace(tmp, dest)
+        finally:
+            if os.path.exists(tmp):
+                os.remove(tmp)   # never leave a half-written .part file behind
         if left:
-            os.remove(tmp)
             return self.send_json(400, {"error": "upload cut off"})
-        os.chmod(tmp, 0o644)
-        os.replace(tmp, dest)
         self.send_json(200, {"src": "media/" + rel, "bytes": length})
 
     def do_DELETE(self):
@@ -151,26 +175,30 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         path = {"/api/loadouts": DATA, "/api/guides": GUIDES}.get(urlparse(self.path).path)
         if not path:
             return self.send_json(404, {"error": "not found"})
-        length = int(self.headers.get("Content-Length") or 0)
+        length = content_length(self.headers)
         if length <= 0 or length > MAX_BODY:
             return self.send_json(413, {"error": "body missing or too large"})
         try:
             body = json.loads(self.rfile.read(length).decode("utf-8"))
+            if not isinstance(body, dict):
+                raise ValueError("body must be a JSON object")
             data = body["data"]
             key = "loadouts" if path == DATA else "bosses"
             if not isinstance(data, dict) or not isinstance(data.get(key), list):
                 raise ValueError(f"data.{key} must be a list")
         except (ValueError, KeyError, UnicodeDecodeError) as e:
             return self.send_json(400, {"error": f"bad request: {e}"})
-        current = version(path)
-        disk, err = read_data(path)
-        if err:
-            # Never overwrite a file someone is halfway through editing.
-            return self.send_json(423, {"version": current, "error": err})
-        if body.get("baseVersion") not in (current, None) and current != "missing":
-            return self.send_json(409, {"version": current, "data": disk})
-        write_data(data, path)
-        self.send_json(200, {"version": version(path)})
+        with WRITE_LOCK:
+            current = version(path)
+            disk, err = read_data(path)
+            if err:
+                # Never overwrite a file someone is halfway through editing.
+                return self.send_json(423, {"version": current, "error": err})
+            if body.get("baseVersion") not in (current, None) and current != "missing":
+                return self.send_json(409, {"version": current, "data": disk})
+            write_data(data, path)
+            new = version(path)
+        self.send_json(200, {"version": new})
 
 
 def main():

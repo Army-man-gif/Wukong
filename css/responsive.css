@@ -153,3 +153,10 @@ img, video, canvas { max-width: 100%; }
   .pick .pick-tools { display: flex; }
   .card:hover { transform: none; box-shadow: none; }
 }
+
+/* The top bar now holds a single Data menu: let its dropdown show instead of being clipped by the scroller. */
+@media (max-width: 760px) {
+  .top-actions { overflow: visible; }
+  .top-actions > .data-menu { padding: 0; }
+  .data-menu > summary { font-size: 12px; padding: 5px 9px; }
+}

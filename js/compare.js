@@ -218,7 +218,8 @@
       if (act === "alt") {
         const col = cols[i];
         const l = state.loadouts.find(x => x.id === col.id);
-        const alt = (l.alternatives || []).find(a => altKey(a) === t.value);
+        const alt = l && (l.alternatives || []).find(a => altKey(a) === t.value);
+        if (!alt) return ctx.rerender();
         if (t.checked) {
           // Only one swap per single-slot category (two staffs can't both be equipped).
           const single = ctx.SLOT_LIST.filter(s => s.cat === alt.slot).length === 1;

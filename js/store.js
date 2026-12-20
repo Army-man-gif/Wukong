@@ -56,7 +56,9 @@ window.WukongStore = (() => {
     const customItems = (Array.isArray(d.customItems) ? d.customItems : [])
       .filter(c => c && c.name && c.cat)
       .map(c => ({ ...c, id: c.id || uid(), img: c.img || "" }));
-    const findCustom = (cat, name) => customItems.find(c => c.cat === cat && c.name === name);
+    // O(1) lookup instead of scanning customItems for every slot of every phase.
+    const customByKey = new Map(customItems.map(c => [`${c.cat}|${c.name}`, c]));
+    const findCustom = (cat, name) => customByKey.get(`${cat}|${name}`);
     const warnings = [];
 
     // "Not relevant to this build" is a tag on a slot, separate from a slot that's simply
@@ -253,23 +255,28 @@ window.WukongStore = (() => {
   }
 
   // ---------- saving ----------
+  // Typing in a name or notes box calls save() on every keystroke. Serialising the whole state and
+  // writing localStorage each time is wasted work, so writes are coalesced: one per pause in typing.
   function save(state) {
-    saveUi(state);
     pending = state;
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(flush, mode === "file" ? 350 : 50);
+    saveTimer = setTimeout(flush, mode === "file" ? 350 : 250);
   }
 
   async function flush() {
+    clearTimeout(saveTimer);
     if (!pending) return;
     const state = pending;
     pending = null;
+    saveUi(state);
     const data = toFile(state);
     if (mode !== "file") return writeLocal(data);
     try {
+      const body = JSON.stringify({ baseVersion: version, data });
       const res = await fetch(API_URL, {
-        method: "PUT", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ baseVersion: version, data }),
+        method: "PUT", headers: { "Content-Type": "application/json" }, body,
+        // keepalive lets the last save finish while the tab closes (browsers cap it at 64 KB).
+        keepalive: body.length < 60000,
       });
       if (res.status === 409) {
         // The file was edited on disk since we loaded it: the disk copy wins.
@@ -346,7 +353,9 @@ window.WukongStore = (() => {
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
+  // Write any pending edit straight away when the tab is hidden or closed (mobile browsers often skip beforeunload).
   window.addEventListener("beforeunload", () => { if (pending) flush(); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden && pending) flush(); });
 
   return {
     init, save, flush, download, useFile, reset, fromFile, toFile,
