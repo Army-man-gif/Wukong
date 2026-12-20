@@ -55,6 +55,7 @@ window.WukongGuidesStore = (() => {
     onStatus = handlers.onStatus || onStatus;
     if (location.protocol !== "file:") {
       try {
+        if (!window.WUKONG_SERVER) throw new Error("static hosting");   // see js/runtime.js
         const body = await (await fetchOk(API_URL)).json();
         if (!body || !("data" in body)) throw new Error("not the save server");
         mode = "file"; version = body.version;

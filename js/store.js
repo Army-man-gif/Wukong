@@ -212,7 +212,9 @@ window.WukongStore = (() => {
 
     if (location.protocol !== "file:") {
       try {
-        // 1) Local save server (start.bat)?
+        // 1) Local save server (start.bat)? Only asked when js/runtime.js says it's running,
+        //    so the live site never requests api/loadouts (it doesn't exist there).
+        if (!window.WUKONG_SERVER) throw new Error("static hosting");
         const body = await (await fetchOk(API_URL)).json();
         if (!body || !("data" in body)) throw new Error("not the save server");
         mode = "file";
