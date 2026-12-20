@@ -49,6 +49,9 @@ MANUAL = {
                  "wiki": "https://blackmythwukong.wiki.fextralife.com/Key_Items"}],
 }
 
+# items the Fandom wiki files under the wrong equipment category: { name: correct slot }
+RECAT = {"Venomous Sting Insect Armor": "chest", "Insect Spike Gaiters": "legs"}
+
 SKIP_WORDS = ("Category", "List of", "Template")
 
 
@@ -105,6 +108,12 @@ def main():
         catalog[slot] += [m for m in MANUAL.get(slot, []) if m["name"] not in names]
         catalog[slot].sort(key=lambda i: i["name"])
         print(f"{slot}: {len(names)} items, {len(imgs)} images")
+    for name, slot in RECAT.items():
+        for src, items in catalog.items():
+            hit = [i for i in items if i["name"] == name]
+            if hit and src != slot:
+                items.remove(hit[0])
+                catalog[slot] = sorted(catalog[slot] + hit, key=lambda i: i["name"])
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     path = os.path.join(root, "data", "catalog.js")
     os.makedirs(os.path.dirname(path), exist_ok=True)

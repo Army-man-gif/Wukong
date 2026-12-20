@@ -336,6 +336,11 @@ window.WUKONG_CATALOG = {
    "wiki": "https://blackmythwukong.fandom.com/wiki/Tiger_Hide_Loincloth"
   },
   {
+   "name": "Venomous Sting Insect Armor",
+   "img": "images/items/arms/venomous-sting-insect-armor.webp",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Venomous_Sting_Insect_Armor"
+  },
+  {
    "name": "Yin-Yang Daoist Robe",
    "img": "images/items/chest/yin-yang-daoist-robe.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Yin-Yang_Daoist_Robe"
@@ -408,11 +413,6 @@ window.WUKONG_CATALOG = {
    "wiki": "https://blackmythwukong.fandom.com/wiki/Insect_Spike_Bracers"
   },
   {
-   "name": "Insect Spike Gaiters",
-   "img": "images/items/arms/insect-spike-gaiters.webp",
-   "wiki": "https://blackmythwukong.fandom.com/wiki/Insect_Spike_Gaiters"
-  },
-  {
    "name": "Iron-Tough Gauntlets",
    "img": "images/items/arms/iron-tough-gauntlets.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Iron-Tough_Gauntlets"
@@ -456,11 +456,6 @@ window.WUKONG_CATALOG = {
    "name": "Venomous Armguard",
    "img": "images/items/arms/venomous-armguard.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Venomous_Armguard"
-  },
-  {
-   "name": "Venomous Sting Insect Armor",
-   "img": "images/items/arms/venomous-sting-insect-armor.webp",
-   "wiki": "https://blackmythwukong.fandom.com/wiki/Venomous_Sting_Insect_Armor"
   },
   {
    "name": "Yaksha Bracers of Outrage",
@@ -513,6 +508,11 @@ window.WUKONG_CATALOG = {
    "name": "Golden Greaves",
    "img": "images/items/legs/golden-greaves.webp",
    "wiki": "https://blackmythwukong.fandom.com/wiki/Golden_Greaves"
+  },
+  {
+   "name": "Insect Spike Gaiters",
+   "img": "images/items/arms/insect-spike-gaiters.webp",
+   "wiki": "https://blackmythwukong.fandom.com/wiki/Insect_Spike_Gaiters"
   },
   {
    "name": "Iron-Tough Greaves",
