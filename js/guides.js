@@ -126,7 +126,7 @@ window.WukongGuides = (() => {
   const chapterName = id => { const c = G.get("chapters", id); return c ? `Ch. ${c.num}: ${c.region || c.name}` : ""; };
   const loadoutName = id => { const l = ctx.loadouts().find(x => x.id === id); return l ? l.name : null; };
   const cover = e => (e.media || []).find(m => m.type === "image" || (m.type === "video" && m.poster) || m.type === "youtube");
-  const coverSrc = m => !m ? "" : m.type === "image" ? m.src : m.type === "video" ? m.poster || "" : m.type === "youtube" ? `https://i.ytimg.com/vi/${m.id}/mqdefault.jpg` : "";
+  const coverSrc = m => !m ? "" : m.type === "image" ? M.safeUrl(m.src) : m.type === "video" ? M.safeUrl(m.poster) : m.type === "youtube" ? `https://i.ytimg.com/vi/${encodeURIComponent(m.id)}/mqdefault.jpg` : "";
   const initials = n => String(n || "?").split(/[\s-]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
 
   // ---------- render ----------
@@ -166,7 +166,7 @@ window.WukongGuides = (() => {
     return `<div class="g-filters">
       <input class="search g-search" type="search" placeholder="${esc(placeholder)}" value="${esc(ui.q)}">
       ${chapters.length && ui.tab !== "chapters" ? `<div class="chips"><button class="chip ${ui.chapter ? "" : "on"}" data-g-ch="">All chapters</button>
-        ${chapters.map(c => `<button class="chip ${ui.chapter === c.id ? "on" : ""}" data-g-ch="${esc(c.id)}">Ch. ${c.num}</button>`).join("")}</div>` : ""}
+        ${chapters.map(c => `<button class="chip ${ui.chapter === c.id ? "on" : ""}" data-g-ch="${esc(c.id)}">Ch. ${esc(c.num)}</button>`).join("")}</div>` : ""}
       ${kinds ? `<div class="chips"><button class="chip ${ui.kind ? "" : "on"}" data-g-kind="">All</button>
         ${Object.entries(kinds).map(([k, l]) => `<button class="chip ${ui.kind === k ? "on" : ""}" data-g-kind="${esc(k)}">${esc(l)}</button>`).join("")}</div>` : ""}
     </div>`;
@@ -211,7 +211,7 @@ window.WukongGuides = (() => {
     const blurb = list === "lore" ? (e.body || [])[0] : list === "chapters" ? e.summary : list === "bosses" ? (e.strats || [])[0] || [].concat(e.lore || [])[0] || (e.area ? `Found in ${e.area}.` : "") : e.summary || e.find || e.notes;
     const counts = mediaCounts(e.media);
     return `<article class="g-card" data-g-open="${list}" data-id="${esc(e.id)}" tabindex="0">
-      <div class="g-cover">${c ? `<img src="${esc(coverSrc(c))}" data-media="${esc(coverSrc(c))}" alt="" loading="lazy" decoding="async" ${c.w ? `width="${c.w}" height="${c.h}"` : ""}>`
+      <div class="g-cover">${c ? `<img src="${esc(coverSrc(c))}" data-media="${esc(coverSrc(c))}" alt="" loading="lazy" decoding="async" ${+c.w && +c.h ? `width="${+c.w}" height="${+c.h}"` : ""}>`
         : `<span class="g-initials">${list === "chapters" ? esc(e.num) : esc(initials(title))}</span>`}
         ${counts ? `<span class="g-mcount">${counts}</span>` : ""}</div>
       <div class="g-card-body"><h3>${esc(title)}</h3><p class="g-sub">${sub.filter(Boolean).map(esc).join(" · ")}</p>
@@ -231,7 +231,7 @@ window.WukongGuides = (() => {
     const chapters = (r.chapters || []).map(id => G.get("chapters", id)).filter(Boolean);
     if (!bosses.length && !chapters.length) return "";
     return `<section><h3>Related</h3><div class="chips">${bosses.map(b => `<button class="chip" data-g-open="bosses" data-id="${esc(b.id)}">${esc(b.name)}</button>`).join("")}
-      ${chapters.map(c => `<button class="chip" data-g-open="chapters" data-id="${esc(c.id)}">Ch. ${c.num}: ${esc(c.name)}</button>`).join("")}</div></section>`;
+      ${chapters.map(c => `<button class="chip" data-g-open="chapters" data-id="${esc(c.id)}">Ch. ${esc(c.num)}: ${esc(c.name)}</button>`).join("")}</div></section>`;
   }
   const loadoutChips = ids => (ids || []).length ? `<div class="chips">${ids.map(id => {
     const n = loadoutName(id);
@@ -333,7 +333,7 @@ window.WukongGuides = (() => {
       const name = `name="${esc(k)}"`;
       if (type === "text" || type === "number") return `<label class="field">${label}<input ${name} type="${type}" value="${esc(v ?? "")}" ${k === "name" || k === "title" ? "required" : ""}></label>`;
       if (type === "select") return `<label class="field">${label}<select ${name}>${opts(choices).map(([val, l]) => `<option value="${esc(val)}" ${val === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label>`;
-      if (type === "chapter") return `<label class="field">${label}<select ${name}><option value="">—</option>${G.all("chapters").map(c => `<option value="${esc(c.id)}" ${c.id === v ? "selected" : ""}>Ch. ${c.num}: ${esc(c.name)}</option>`).join("")}</select></label>`;
+      if (type === "chapter") return `<label class="field">${label}<select ${name}><option value="">—</option>${G.all("chapters").map(c => `<option value="${esc(c.id)}" ${c.id === v ? "selected" : ""}>Ch. ${esc(c.num)}: ${esc(c.name)}</option>`).join("")}</select></label>`;
       if (type === "paras" || type === "lines") return `<label class="field wide">${label}<textarea ${name} rows="${type === "lines" ? 6 : 4}">${esc((Array.isArray(v) ? v : v ? [v] : []).join("\n"))}</textarea></label>`;
       if (type === "tags") return `<label class="field">${label}<input ${name} value="${esc((v || []).join(", "))}"></label>`;
       const pool = type === "loadouts" ? ctx.loadouts().map(l => [l.id, l.name]) : type === "bosses" ? G.all("bosses").map(b => [b.id, b.name]) : G.all("chapters").map(c => [c.id, `Ch. ${c.num}: ${c.name}`]);
@@ -364,7 +364,7 @@ window.WukongGuides = (() => {
     return `<div class="mm-item" data-mi="${i}">
       <div class="mm-thumb">${src ? `<img src="${esc(src)}" data-media="${esc(src)}" alt="" loading="lazy" decoding="async">` : "🔗"}${m.type !== "image" ? `<span class="lib-play">▶</span>` : ""}</div>
       <input class="mm-cap" data-mi-cap="${i}" placeholder="Caption" value="${esc(m.caption || "")}">
-      <span class="muted small">${esc(m.type)}${m.w ? ` ${m.w}×${m.h}` : ""}${m.bytes ? ` · ${M.fmtBytes(m.bytes)}` : ""}${m.start || m.end ? ` · ${m.start || 0}s–${m.end || "end"}` : ""}${m.chunks ? ` · ${m.chunks.length} parts` : ""}${m.provider ? ` · ${esc(m.provider)}` : ""}</span>
+      <span class="muted small">${esc(m.type)}${+m.w ? ` ${+m.w}×${+m.h || 0}` : ""}${m.bytes ? ` · ${M.fmtBytes(m.bytes)}` : ""}${+m.start || +m.end ? ` · ${+m.start || 0}s–${+m.end || "end"}` : ""}${m.chunks ? ` · ${m.chunks.length} parts` : ""}${m.provider ? ` · ${esc(m.provider)}` : ""}</span>
       <div class="mm-btns">${m.type === "image" || m.type === "video" ? `<button type="button" data-mm="edit" title="Edit">✎</button>` : ""}
         <button type="button" data-mm="left" title="Move earlier">◀</button><button type="button" data-mm="right" title="Move later">▶</button>
         <button type="button" class="danger" data-mm="del" title="Remove">✕</button></div></div>`;

@@ -102,12 +102,26 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def guard(self, strict):
+        """Blocks other websites from using this server (CSRF, DNS rebinding): Host (and Origin) must be this PC."""
+        port = self.server.server_address[1]
+        hosts = (f"127.0.0.1:{port}", f"localhost:{port}")
+        origin = self.headers.get("Origin")
+        if self.headers.get("Host") not in hosts or (strict and origin is not None and origin not in tuple("http://" + h for h in hosts)):
+            self.send_json(403, {"error": "forbidden"})
+            return False
+        return True
+
     def do_GET(self):
         url = urlparse(self.path)
+        if url.path.startswith("/api/") and not self.guard(False):
+            return
         path = {"/api/loadouts": DATA, "/api/guides": GUIDES}.get(url.path)
         if not path:
             # Nothing outside the app itself (git history, CI config) is served.
-            if url.path.startswith(("/.git", "/.github")):
+            segs = url.path.split("/")
+            if (url.path.startswith(("/.git", "/.github", "/tools/")) or url.path.endswith(".backup.json")
+                    or any(x.startswith(".") for x in segs)):
                 return self.send_json(404, {"error": "not found"})
             return super().do_GET()
         v = version(path)
@@ -120,6 +134,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         self.send_json(200, {"version": v, "data": data, "error": err})
 
     def do_POST(self):
+        if not self.guard(True):
+            return
         url = urlparse(self.path)
         if url.path != "/api/media":
             return self.send_json(404, {"error": "not found"})
@@ -131,7 +147,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if length <= 0 or length > MAX_MEDIA:
             return self.send_json(413, {"error": "file missing or larger than 200 MB"})
         dest = os.path.normpath(os.path.join(MEDIA, rel))
-        if not dest.startswith(MEDIA + os.sep):
+        if not dest.startswith(MEDIA + os.sep) or not os.path.realpath(dest).startswith(os.path.realpath(MEDIA) + os.sep):
             return self.send_json(400, {"error": "bad media path"})
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         fd, tmp = tempfile.mkstemp(dir=os.path.dirname(dest), suffix=".part")
@@ -155,12 +171,16 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         self.send_json(200, {"src": "media/" + rel, "bytes": length})
 
     def do_DELETE(self):
+        if not self.guard(True):
+            return
         url = urlparse(self.path)
         if url.path != "/api/media":
             return self.send_json(404, {"error": "not found"})
         rel = parse_qs(url.query).get("path", [""])[0].strip("/")
         dest = os.path.normpath(os.path.join(MEDIA, rel))
         if not MEDIA_PATH.match(rel) or ".." in rel or not dest.startswith(MEDIA + os.sep):
+            return self.send_json(400, {"error": "bad media path"})
+        if not os.path.realpath(dest).startswith(os.path.realpath(MEDIA) + os.sep):
             return self.send_json(400, {"error": "bad media path"})
         if os.path.isfile(dest):
             os.remove(dest)
@@ -172,6 +192,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         self.send_json(200, {"deleted": "media/" + rel})
 
     def do_PUT(self):
+        if not self.guard(True):
+            return
         path = {"/api/loadouts": DATA, "/api/guides": GUIDES}.get(urlparse(self.path).path)
         if not path:
             return self.send_json(404, {"error": "not found"})
@@ -194,7 +216,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             if err:
                 # Never overwrite a file someone is halfway through editing.
                 return self.send_json(423, {"version": current, "error": err})
-            if body.get("baseVersion") not in (current, None) and current != "missing":
+            if current != "missing" and ("baseVersion" not in body or body["baseVersion"] not in (current, None)):
                 return self.send_json(409, {"version": current, "data": disk})
             write_data(data, path)
             new = version(path)

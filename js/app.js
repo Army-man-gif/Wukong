@@ -155,7 +155,7 @@
     const ng = g.ng === undefined || g.ng === null || g.ng === "" ? null : +g.ng;
     const need = talentsNg(l);
     const warn = ng !== null && need > ng
-      ? `<p class="hint relic-warn">Some relics have ${need + 1} talents ticked, which needs ${NG_LABELS[Math.min(need, 2)]}${need >= 2 ? " or later" : ""}, but this build is set to ${NG_LABELS[ng]}.</p>` : "";
+      ? `<p class="hint relic-warn">Some relics have ${need + 1} talents ticked, which needs ${(NG_LABELS[Math.min(need, 2)] || "")}${need >= 2 ? " or later" : ""}, but this build is set to ${NG_LABELS[ng] || ""}.</p>` : "";
     return `<section class="group relic-talents-editor">
       <h3>Relic talents</h3>
       <p class="hint">Tick the talents you've unlocked for each relic. NG: 1 per relic · NG+1: 2 · NG+2 and later: all 3.</p>
@@ -438,7 +438,7 @@
     list.innerHTML = items.map(({ l, pos }) => {
       const n = Object.values(F(l)).filter(Boolean).length;
       const na = naEmpty(l.phases[l.phases.length - 1]);
-      return `<li class="loadout-item ${l.id === state.selectedId ? "selected" : ""}" draggable="${q ? "false" : "true"}" data-id="${l.id}" tabindex="0">
+      return `<li class="loadout-item ${l.id === state.selectedId ? "selected" : ""}" draggable="${q ? "false" : "true"}" data-id="${esc(l.id)}" tabindex="0">
         <span class="swatch" style="background:${esc(l.color)}"></span>
         <div class="li-body">
           <div class="li-name">${pos < 9 ? `<span style="color:var(--muted)">${pos + 1}.</span> ` : ""}${esc(l.name)}${isFav(l.id) ? '<span class="fav-mark" title="Favorite">♥</span>' : ""}${l.id === state.equippedId ? '<span class="equipped-badge" title="Equipped">★ equipped</span>' : ""}</div>
@@ -626,7 +626,7 @@
     const items = itemGateSummary(l);
     const hints = [];
     if (items.chapter && items.chapter > (+g.chapter || 0)) hints.push(`items need Chapter ${items.chapter}+`);
-    if (items.ng >= 0 && items.ng > (g.ng === undefined || g.ng === "" || g.ng === null ? -1 : +g.ng)) hints.push(`items need ${NG_LABELS[items.ng]}`);
+    if (items.ng >= 0 && items.ng > (g.ng === undefined || g.ng === "" || g.ng === null ? -1 : +g.ng)) hints.push(`items need ${NG_LABELS[items.ng] || ""}`);
     return `<div class="meta-row gate-row">
       <span class="gate-label">Available from</span>
       <select data-gate="chapter" aria-label="Chapter the build becomes available">${chapterOpts(g.chapter)}</select>
@@ -675,7 +675,7 @@
         <h4>${esc(g)}</h4>
         <div class="alt-list">${alts.filter(a => (a.group || "Alternatives") === g).map(a => {
           const ref = { cat: a.slot, name: a.item, cid: a.cid };
-          return `<div class="alt" data-aid="${a.id}">
+          return `<div class="alt" data-aid="${esc(a.id)}">
             <button class="alt-thumb" data-act="alt-pick" title="Change item">${thumb(ref, "sm")}</button>
             <div class="alt-body">
               <div class="alt-title"><span class="alt-slot">${esc((CATS[a.slot] || {}).label || a.slot)}</span> ${esc(a.item)}</div>
@@ -718,7 +718,7 @@
   };
   function tagChips(tags) {
     return `<span class="tags">${tags.map(t => {
-      const c = TAG_COLORS[t.toLowerCase()];
+      const k = t.toLowerCase(), c = Object.hasOwn(TAG_COLORS, k) ? TAG_COLORS[k] : "";
       return `<span class="tag" ${c ? `style="--tag:${c}"` : ""}>${esc(t)}</span>`;
     }).join("")}</span>`;
   }
@@ -746,7 +746,7 @@
       const w = F(l)["weapon.0"];
       const n = Object.values(F(l)).filter(Boolean).length;
       const na = naEmpty(l.phases[l.phases.length - 1]);
-      return `<article class="card" style="--accent:${esc(l.color)}" data-id="${l.id}" tabindex="0">
+      return `<article class="card" style="--accent:${esc(l.color)}" data-id="${esc(l.id)}" tabindex="0">
         <h3><span>${esc(l.name)}</span><span class="card-badges">${l.id === state.equippedId ? '<span class="equipped-badge" title="Equipped">★</span>' : ""}${favBtn(l.id)}</span></h3>
         <div class="hero">${thumb(w)}<div><div>${w ? esc(w.name) : '<span style="color:var(--muted)">No staff</span>'}</div>
           <div class="stats">${n}/${SLOT_LIST.length - na} slots filled${na ? ` · ${na} not relevant` : ""}${l.phases.length > 1 ? ` · <span class="phase-pill">${l.phases.map(p => esc(p.name)).join(" → ")}</span>` : ""}</div></div></div>
@@ -764,7 +764,7 @@
     main.innerHTML = `<div class="table-scroll"><table class="list"><thead><tr>
         <th>#</th><th>Name</th><th>Staff</th><th>Spirit</th><th>Transformation</th><th>Curios</th><th>Relic talents</th><th>Phases</th><th>Tags</th><th>Updated</th><th></th>
       </tr></thead><tbody>
-      ${state.loadouts.map((l, i) => `<tr data-id="${l.id}">
+      ${state.loadouts.map((l, i) => `<tr data-id="${esc(l.id)}">
         <td>${i + 1}</td>
         <td><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${esc(l.color)};margin-right:6px"></span>
           <a href="#" data-act="open" style="color:inherit">${esc(l.name)}</a>${l.id === state.equippedId ? '<span class="equipped-badge">★</span>' : ""}</td>
@@ -814,7 +814,7 @@
       if (a === "wiki") return;
       e.preventDefault();
       if (a === "hide-edit-note") { try { localStorage.setItem("wukong-edit-note-hidden", "1"); } catch { /* full */ } return render(); }
-      if (a === "hide-gauntlet-note") { localStorage.setItem("wukong-gauntlet-note-hidden", "1"); return render(); }
+      if (a === "hide-gauntlet-note") { try { localStorage.setItem("wukong-gauntlet-note-hidden", "1"); } catch {} return render(); }
       if (a === "new") return createLoadout();
       if (a === "fav") return toggleFav(rowId || l.id);
       if (a === "reset-builds") return resetBuilds();
@@ -985,7 +985,7 @@
     const items = itemsFor(pickerSlot.cat).filter(it => !q || it.name.toLowerCase().includes(q));
     $("#picker-grid").innerHTML = items.map(it => {
       const ref = { cat: pickerSlot.cat, name: it.name, cid: it.cid };
-      return `<button type="button" class="pick ${cur && cur.name === it.name ? "current" : ""}" data-name="${esc(it.name)}" ${it.cid ? `data-cid="${it.cid}"` : ""}>
+      return `<button type="button" class="pick ${cur && cur.name === it.name ? "current" : ""}" data-name="${esc(it.name)}" ${it.cid ? `data-cid="${esc(it.cid)}"` : ""}>
         <span class="pick-tools">
           <span data-tool="img" title="Upload your own image for this item" role="button">🖼</span>
           ${state.imageOverrides[`${pickerSlot.cat}|${it.name}`] ? '<span data-tool="reset" title="Use wiki image again" role="button">↺</span>' : ""}
@@ -1137,7 +1137,7 @@
 
   // Keyboard: 1–9 select loadout, N new, Shift+1–9 equip
   document.addEventListener("keydown", e => {
-    if (e.target.closest("input, textarea, select, dialog") || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.repeat || e.target.isContentEditable || e.target.closest("input, textarea, select, dialog") || e.ctrlKey || e.metaKey || e.altKey) return;
     const m = /^Digit([1-9])$/.exec(e.code);
     if (m) {
       const l = state.loadouts[+m[1] - 1];
