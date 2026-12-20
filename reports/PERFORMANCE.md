@@ -1,13 +1,13 @@
 # Performance report
 
-Generated 2026-12-20 13:41 UTC at commit `e3a7a874` by `tools/perf_report.py`. Updated automatically by the **Performance report** workflow (weekly and after each push to main).
+Generated 2026-12-20 15:31 UTC at commit `29a24ca0` by `tools/perf_report.py`. Updated automatically by the **Performance report** workflow (weekly and after each push to main).
 
 ## Summary
 
 | | |
 |---|---|
-| Repository size (without .git) | 3.1 MB in 404 files |
-| First page load | 494.2 KB raw, **124.8 KB gzipped** (20 files) |
+| Repository size (without .git) | 3.2 MB in 408 files |
+| First page load | 536.3 KB raw, **138.4 KB gzipped** (24 files) |
 | Item images | 361 files, 2.5 MB (avg 7.2 KB) |
 | Your photos and videos | 0 files, 0 B |
 | Loadouts | 14 |
@@ -24,13 +24,13 @@ Generated 2026-12-20 13:41 UTC at commit `e3a7a874` by `tools/perf_report.py`. U
 
 | Metric | Value |
 |---|---|
-| DOMContentLoaded | 55 ms |
-| Load event | 55 ms |
-| First view rendered | 206 ms |
-| Open Guides tab | 56 ms |
+| DOMContentLoaded | 65 ms |
+| Load event | 65 ms |
+| First view rendered | 223 ms |
+| Open Guides tab | 57 ms |
 | Switch Guides sub-tab | 50 ms |
 | Search (after debounce) | 24 ms |
-| Requests | 97 |
+| Requests | 101 |
 | JS heap used | 9.5 MB |
 
 ![Measured times](charts/time-trend.svg)
@@ -41,9 +41,9 @@ Estimates: gzip size over the network's bandwidth plus about three round trips. 
 
 | Network | Estimated first load |
 |---|---|
-| Slow 3G | 3.76 s |
-| Fast 3G | 1.09 s |
-| 4G | 0.29 s |
+| Slow 3G | 4.03 s |
+| Fast 3G | 1.16 s |
+| 4G | 0.31 s |
 | Broadband | 0.08 s |
 
 ![Estimated load time](charts/load-time-estimate.svg)
@@ -61,10 +61,10 @@ Estimates: gzip size over the network's bandwidth plus about three round trips. 
 | Category | Size |
 |---|---|
 | Item images | 2.5 MB |
-| App code | 308.1 KB |
-| Data | 195.2 KB |
+| App code | 339.9 KB |
+| Data | 205.4 KB |
 | Tools & CI | 86.4 KB |
-| Docs & other | 30.8 KB |
+| Docs & other | 31.9 KB |
 | Other | 1.4 KB |
 | Your item images | 504 B |
 
@@ -118,6 +118,7 @@ n = entries in a list, w = words in the search, k = photos/videos in one gallery
 
 | Date | Commit | First load (gzip) | Media | DCL |
 |---|---|---|---|---|
+| 2026-12-20 15:31 | 29a24ca0 | 138.4 KB | 0 B | 65 ms |
 | 2026-12-20 13:41 | e3a7a874 | 124.8 KB | 0 B | 55 ms |
 | 2026-12-20 12:13 | 1907ba14 | 123.6 KB | 0 B | 39 ms |
 | 2026-12-20 11:42 | 932e8bff | 121.6 KB | 0 B | 44 ms |
