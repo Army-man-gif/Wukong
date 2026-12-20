@@ -477,6 +477,49 @@ window.WukongGuides = (() => {
     return { ...base, num: G.all("chapters").length + 1, name: "", region: "", summary: [], lore: [] };
   }
 
+  // ---------- list scroll position ----------
+  // Opening a card from a list remembers where that card sat on screen, so "← Bosses" lands back on it
+  // instead of at the top. #main scrolls on desktop; on phones the whole page scrolls (css/responsive.css).
+  let listPos = null;      // { tab, list, id, top }
+  const pageScrolls = () => getComputedStyle(main).overflowY === "visible";
+  function rememberListPos(card) {
+    listPos = { tab: ui.tab, list: card.dataset.gOpen, id: card.dataset.id, top: card.getBoundingClientRect().top };
+  }
+  function restoreListPos() {
+    const p = listPos;
+    listPos = null;
+    if (!p || p.tab !== ui.tab || ui.open || ui.editing) return;
+    const card = [...main.querySelectorAll(".g-card[data-g-open]")].find(c => c.dataset.gOpen === p.list && c.dataset.id === p.id);
+    if (!card) return;
+    // Cards use content-visibility: auto, so cards above the target only get their real height once they
+    // have been rendered near the screen, and the layout settles over a few frames. Keep re-aligning until
+    // the card has stayed put for a while, and stop as soon as the user scrolls themselves. Scroll anchoring
+    // is paused meanwhile: it would otherwise "correct" the position again as the cards settle.
+    const end = performance.now() + 1000;
+    let still = 0, stopped = false;
+    const scroller = pageScrolls() ? document.documentElement : main;
+    scroller.style.overflowAnchor = "none";
+    const stop = () => {
+      if (stopped) return;
+      stopped = true;
+      scroller.style.overflowAnchor = "";
+      ["wheel", "touchstart", "keydown", "mousedown"].forEach(t => window.removeEventListener(t, stop, true));
+    };
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(t => window.addEventListener(t, stop, { capture: true, passive: true }));
+    const align = () => {
+      if (stopped || !card.isConnected) return stop();
+      const delta = card.getBoundingClientRect().top - p.top;
+      if (Math.abs(delta) >= 1) { still = 0; if (pageScrolls()) window.scrollBy(0, delta); else main.scrollTop += delta; }
+      else still++;
+      if (still < 15 && performance.now() < end) requestAnimationFrame(align); else stop();
+    };
+    align();
+  }
+  function scrollToTop() {
+    main.scrollTop = 0;
+    if (pageScrolls()) { const y = main.getBoundingClientRect().top + window.scrollY; if (window.scrollY > y) window.scrollTo(0, y); }
+  }
+
   // ---------- events (one delegated handler on #main) ----------
   let searchTimer = null;
   function wire(mainEl) {
@@ -490,7 +533,7 @@ window.WukongGuides = (() => {
     mainEl.addEventListener("click", e => {
       if (!mainEl.querySelector(".guides")) return;
       const tab = e.target.closest("[data-g-tab]");
-      if (tab) { ui.tab = tab.dataset.gTab; ui.kind = ""; ui.q = ""; ui.open = null; ui.editing = null; saveUi(); return draw(); }
+      if (tab) { ui.tab = tab.dataset.gTab; ui.kind = ""; ui.q = ""; ui.open = null; ui.editing = null; listPos = null; saveUi(); return draw(); }
       const ch = e.target.closest("[data-g-ch]");
       if (ch) { ui.chapter = ch.dataset.gCh; saveUi(); return draw(); }
       const kd = e.target.closest("[data-g-kind]");
@@ -498,11 +541,14 @@ window.WukongGuides = (() => {
       const lib = e.target.closest("[data-g-lib]");
       if (lib) return M.openLightbox ? M.openLightbox("library", +lib.dataset.gLib) : null;
       const op = e.target.closest("[data-g-open]");
-      if (op && !e.target.closest(".gallery")) { ui.open = { list: op.dataset.gOpen, id: op.dataset.id }; ui.tab = TABS.find(t => t.list === op.dataset.gOpen).id; saveUi(); draw(); mainEl.scrollTop = 0; return; }
+      if (op && !e.target.closest(".gallery")) {
+        if (!ui.open && op.classList.contains("g-card")) rememberListPos(op);
+        ui.open = { list: op.dataset.gOpen, id: op.dataset.id }; ui.tab = TABS.find(t => t.list === op.dataset.gOpen).id; saveUi(); draw(); scrollToTop(); return;
+      }
       const b = e.target.closest("[data-g]");
       if (!b) return;
       const a = b.dataset.g;
-      if (a === "back") { ui.open = null; saveUi(); return draw(); }
+      if (a === "back") { ui.open = null; saveUi(); draw(); return restoreListPos(); }
       if (a === "new") { ui.editing = { list: b.dataset.list, draft: blank(b.dataset.list), isNew: true }; return draw(); }
       if (a === "cancel") { if (ui.editing.created) cleanup(ui.editing.created); ui.editing = null; return draw(); }
       if (a === "connect") return connectDialog();
