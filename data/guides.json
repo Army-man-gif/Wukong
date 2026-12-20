@@ -891,7 +891,9 @@
       "chapter": "ch3",
       "kind": "Yaoguai chief",
       "area": "New Thunderclap Temple",
-      "find": [],
+      "find": [
+        "An optional fight in New Thunderclap Temple. The temple is split into many areas, and he waits in one part of it."
+      ],
       "strats": [],
       "phases": [],
       "buildIds": [],
@@ -899,7 +901,7 @@
       "lore": [],
       "media": [],
       "tags": [
-        "needs-check"
+        "optional"
       ]
     },
     {
@@ -1323,7 +1325,9 @@
       "chapter": "ch5",
       "kind": "Yaoguai chief",
       "area": "Cooling Slope",
-      "find": [],
+      "find": [
+        "The final cart. A mandatory boss for Chapter 5's secret area."
+      ],
       "strats": [],
       "phases": [],
       "buildIds": [],
@@ -1331,7 +1335,7 @@
       "lore": [],
       "media": [],
       "tags": [
-        "needs-check"
+        "secret"
       ]
     },
     {
@@ -1702,16 +1706,25 @@
       "chapter": "ch6",
       "kind": "Secret boss",
       "area": "Mount Mei",
-      "find": [],
+      "find": [
+        "Part of the secret ending. Defeat Erlang, the Sacred Divinity, and the Four Heavenly Kings fight starts on its own, with you as the original stone monkey.",
+        "After the kings, you fight Erlang Shen in his original, giant form."
+      ],
       "strats": [],
       "phases": [],
       "buildIds": [],
-      "rewards": [],
+      "rewards": [
+        "Wukong's memories",
+        "The 6th relic",
+        "Kun Steel",
+        "Celestial Ribbon",
+        "Tri-Point Spear"
+      ],
       "lore": [],
       "media": [],
       "tags": [
         "secret",
-        "needs-check"
+        "heaven"
       ]
     }
   ],
