@@ -1,0 +1,46 @@
+/* Copy / paste clips, slot picking ("cut" mode) and the Synergies panel. */
+.clip-btns { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.clip-count { display: inline-block; min-width: 16px; padding: 0 5px; border-radius: 8px; background: var(--gold); color: #1b1309; font-size: 11px; font-weight: 700; }
+
+.cut-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; padding: 8px 12px;
+  border: 1px solid var(--gold); border-radius: var(--radius); background: rgba(214,168,74,.08); position: sticky; top: 0; z-index: 3; }
+.cut-text { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.groups.cut-mode .slot { cursor: copy; position: relative; }
+.groups.cut-mode .slot.cut-off { opacity: .55; }
+.groups.cut-mode .slot.cut-on { opacity: 1; border-color: var(--gold); box-shadow: 0 0 0 2px rgba(214,168,74,.45); }
+.cut-tick { position: absolute; top: 4px; right: 6px; width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--line);
+  font-size: 11px; line-height: 14px; text-align: center; color: #1b1309; background: var(--bg2); }
+.slot.cut-on .cut-tick { background: var(--gold); border-color: var(--gold); }
+.cut-group { background: none; border: 1px dashed var(--line); padding: 1px 8px; font: inherit; color: inherit; }
+.cut-group:hover { border-color: var(--gold); }
+
+.clips-opts { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 8px 0; font-size: 13px; }
+.clips-opts select { margin-left: 6px; background: var(--bg2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px; max-width: 100%; }
+.clips-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: 52vh; overflow: auto; }
+.clip { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel2); padding: 10px; display: grid; gap: 6px; }
+.clip-head { display: flex; gap: 8px; align-items: center; }
+.clip-name { flex: 1; min-width: 0; background: transparent; border: 1px solid transparent; border-radius: 6px; color: var(--text); font-weight: 600; padding: 2px 6px; }
+.clip-name:hover, .clip-name:focus { border-color: var(--line); background: var(--bg2); }
+.clip .icons { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; }
+.clip-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.clips-import { margin-top: 10px; }
+.clips-import summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+.clips-import textarea { width: 100%; margin: 6px 0; font-family: ui-monospace, monospace; font-size: 12px; }
+
+.synergy-panel h4 { margin: 10px 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+.synergy-panel h4:first-of-type { margin-top: 2px; }
+.syn { border-top: 1px solid var(--line); padding: 8px 0; }
+.syn:first-of-type { border-top: 0; }
+.syn-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.syn-head .small { margin-left: auto; }
+.syn-kind { font-size: 10px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 0 5px; }
+.syn-count { font-size: 12px; color: var(--gold2); }
+.syn-why { margin: 4px 0; font-size: 12px; color: var(--muted); line-height: 1.4; }
+.syn-why a { color: var(--gold2); }
+.syn-items { display: flex; flex-wrap: wrap; gap: 4px; }
+.syn-item { display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px 2px 2px; border-radius: 6px; border: 1px solid var(--line); font-size: 11px; max-width: 100%; }
+.syn-item > span:not(.thumb) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.syn-item.have { opacity: .6; }
+.syn-item.missing { border-style: dashed; border-color: var(--gold); }
+.syn-add { padding: 0 6px; font-size: 12px; line-height: 16px; border-radius: 4px; }
+.syn-active { list-style: none; margin: 0; padding: 0; font-size: 12px; display: grid; gap: 3px; }

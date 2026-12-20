@@ -64,6 +64,7 @@
     wikiImages: {},       // "name" -> url (looked up at runtime)
     phaseSel: {},         // loadout id -> phase index being viewed (not saved)
     editing: {},          // which text panels are in edit mode (not saved)
+    cut: null,            // picking slots to copy: { id: loadout id, pi: phase index, keys: [], withText } (not saved)
   });
 
   // All reads/writes of loadouts go through js/store.js (data/loadouts.json).
@@ -589,13 +590,19 @@
             <input class="phase-name" data-pfield="name" value="${esc(ph.name)}" maxlength="40" aria-label="Phase name">
             ${prev ? `<span class="hint">Highlighted slots changed since “${esc(prev.name)}”.</span>` : ""}
             <span class="spacer"></span>
+            ${review ? "" : `<span class="clip-btns" role="group" aria-label="Copy and paste">
+              <button data-act="clip-phase" title="Copy this whole phase (slots, steps, notes) to your clips">⧉ Copy phase</button>
+              <button data-act="cut-start" title="Pick some slots of this phase to copy, e.g. just the curios or the setup gear">✂ Copy some slots</button>
+              <button data-act="open-clips" title="Paste a copied phase or slots here, as a new phase, or as a new build">📋 Paste${Clips.all().length ? ` <span class="clip-count">${Clips.all().length}</span>` : ""}</button>
+            </span>`}
             <button data-act="na-all" title="Mark every slot that isn't filled yet as not relevant to this build">Empty → not relevant</button>
             <button data-act="clear">Clear this phase</button>
             ${multi ? '<button class="danger" data-act="phase-del">Delete phase</button>' : ""}
           </div>
           ${multi ? phaseGateEditor(ph) : ""}
-          <div class="groups">
-            ${GROUPS.map(g => `<section class="group"><h3>${esc(g.title)}</h3><div class="slots">
+          ${cutting(l) ? cutBar(l) : ""}
+          <div class="groups ${cutting(l) ? "cut-mode" : ""}">
+            ${GROUPS.map(g => `<section class="group"><h3>${cutting(l) ? `<button class="cut-group" data-act="cut-group" data-g="${esc(g.title)}" title="Pick or unpick every ${esc(g.title)} slot">${esc(g.title)} <span aria-hidden="true">☐</span></button>` : esc(g.title)}</h3><div class="slots">
               ${SLOT_LIST.filter(s => s.group === g.title).map(s => slotHtml(l, s, prev)).join("")}
             </div></section>`).join("")}
           </div>
@@ -605,6 +612,7 @@
         <aside class="editor-side">
           ${textPanel("steps", `Steps · ${esc(ph.name)}`, ph.steps, "One step per line, in order. E.g.\nUse Incense Trail Talisman to trigger the glitch\nSwap Preservation Orb for Back Scratcher", true)}
           ${textPanel("pnotes", `Notes · ${esc(ph.name)}`, ph.notes ? ph.notes.split("\n") : [], "Anything specific to this phase.", false)}
+          ${review ? "" : window.WukongSynergy.html(synergyCtx(), l, ph)}
         </aside>
       </div>
 
@@ -612,6 +620,131 @@
 
       ${textPanel("notes", "Build notes", l.notes ? l.notes.split("\n") : [], "Why it works, boss matchups, variants. One point per line.", false, "wide")}`;
   }
+
+  // ---------- clips: copy a phase or some of its slots, paste them anywhere (js/clips.js) ----------
+  const Clips = window.WukongClips;
+  const clipCtx = () => ({ state, SLOT_LIST, newPhase, newLoadout });
+  const synergyCtx = () => ({ state, SLOT_LIST, CATS, esc, thumb, wikiLink });
+  const cutting = l => !!(state.cut && l && state.cut.id === l.id && state.cut.pi === phaseIndex(l));
+
+  function cutBar(l) {
+    const n = state.cut.keys.length;
+    return `<div class="cut-bar" role="region" aria-label="Pick slots to copy">
+      <b>Pick the slots to copy.</b> <span class="hint">Click slots, or a group title for the whole group.</span>
+      <span class="spacer"></span>
+      <label class="cut-text"><input type="checkbox" data-cuttext ${state.cut.withText ? "checked" : ""}> with steps &amp; notes</label>
+      <button class="ghost small" data-act="cut-all">${n === SLOT_LIST.length ? "Pick none" : "Pick all"}</button>
+      <button class="primary small" data-act="cut-copy" ${n ? "" : "disabled"}>Copy ${n} slot${n === 1 ? "" : "s"}</button>
+      <button class="ghost small" data-act="cut-cancel">Cancel</button>
+    </div>`;
+  }
+
+  function toggleCut(keys) {
+    const cur = new Set(state.cut.keys);
+    const allOn = keys.every(k => cur.has(k));
+    keys.forEach(k => allOn ? cur.delete(k) : cur.add(k));
+    state.cut.keys = SLOT_LIST.map(s => s.key).filter(k => cur.has(k));   // keep slot order
+    render();
+  }
+
+  function saveClip(clip) {
+    if (!clip.keys.length && !clip.steps.length && !clip.notes) return toast("Nothing to copy: those slots are empty.");
+    if (!Clips.add(clip)) return toast("Browser storage is full: delete some clips first.");
+    copyText(Clips.toText(clip), true);
+    render();
+    toast(`Copied “${clip.name}”. Use 📋 Paste in any build to put it there.`);
+  }
+
+  // Also put the clip on the system clipboard as text, so it can be pasted in another browser or sent.
+  function copyText(text, quiet) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(() => { if (!quiet) toast("Copied as text. Paste it into “Paste from text” anywhere."); },
+        () => { if (!quiet) toast("Your browser blocked the clipboard. Select the text and copy it yourself."); });
+      return true;
+    }
+    if (!quiet) toast("Clipboard isn't available here (needs https or localhost).");
+    return false;
+  }
+
+  // ---------- clips dialog ----------
+  const clipsDlg = $("#clips");
+  function clipIcons(c) {
+    const refs = c.keys.map(k => c.slots[k]).filter(Boolean);
+    const more = refs.length > 14 ? `<span class="hint">+${refs.length - 14}</span>` : "";
+    return refs.slice(0, 14).map(r => `<span title="${esc((CATS[r.cat] || {}).label || r.cat)}: ${esc(r.name)}">${thumb(r, "xs")}</span>`).join("") + more;
+  }
+  function renderClips() {
+    const l = selected();
+    const target = l && state.view === "detail" ? `“${esc(phaseOf(l).name)}” of “${esc(l.name)}”` : "";
+    const list = Clips.all();
+    $("#clips-target").innerHTML = target ? `Pasting into ${target}.` : "Open a build in the Editor to paste into it, or make a new build from a clip.";
+    $("#clips-list").innerHTML = list.length ? list.map(c => {
+      const filled = c.keys.filter(k => c.slots[k]).length;
+      return `<li class="clip" data-cid="${esc(c.id)}">
+        <div class="clip-head">
+          <input class="clip-name" data-clipname value="${esc(c.name)}" maxlength="120" aria-label="Clip name">
+          <span class="syn-kind">${c.kind === "phase" ? "Whole phase" : "Some slots"}</span>
+        </div>
+        <div class="clip-meta hint">From ${esc(c.from)} · ${filled} item${filled === 1 ? "" : "s"}${c.keys.length > filled ? `, ${c.keys.length - filled} not relevant` : ""}${c.steps.length ? ` · ${c.steps.length} step${c.steps.length === 1 ? "" : "s"}` : ""}${c.relicOptions ? " · relic talents" : ""}</div>
+        <div class="icons">${clipIcons(c)}</div>
+        <div class="clip-actions">
+          ${target ? `<button class="primary small" data-clip="into">Paste into this phase</button>
+          <button class="small" data-clip="phase">Paste as new phase</button>` : ""}
+          <button class="small" data-clip="build">New build from it</button>
+          <button class="ghost small" data-clip="text" title="Copy as text to send or paste in another browser">Copy as text</button>
+          <button class="ghost small danger" data-clip="del" title="Delete this clip">Delete</button>
+        </div>
+      </li>`;
+    }).join("") : '<li class="hint empty-panel">No clips yet. In the Editor, use ⧉ Copy phase or ✂ Copy some slots, or paste clip text below.</li>';
+  }
+  function openClips() {
+    $("#clips-text").value = "";
+    renderClips();
+    clipsDlg.showModal();
+  }
+  $("#clips-list").addEventListener("click", e => {
+    const b = e.target.closest("[data-clip]");
+    if (!b) return;
+    const c = Clips.get(b.closest("[data-cid]").dataset.cid);
+    if (!c) return;
+    const withText = $("#clips-with-text").checked;
+    const how = b.dataset.clip;
+    if (how === "text") return copyText(Clips.toText(c));
+    if (how === "del") { if (confirm(`Delete the clip “${c.name}”?`)) { Clips.remove(c.id); renderClips(); render(); } return; }
+    if (how === "build") {
+      const l = Clips.newBuild(clipCtx(), c, { withText });
+      state.loadouts.push(l);
+      state.selectedId = l.id;
+      state.view = "detail";
+      clipsDlg.close(); save(); render();
+      return toast(`Made “${l.name}” from the clip. Rename it at the top.`);
+    }
+    const l = selected();
+    if (!l) return;
+    if (how === "phase") {
+      state.phaseSel[l.id] = Clips.pasteAsPhase(clipCtx(), l, phaseIndex(l), c, { withText });
+      touch(l); clipsDlg.close(); save(); render();
+      return toast(`Pasted “${c.name}” as a new phase.`);
+    }
+    const mode = c.kind === "phase" && $("#clips-mode").value === "over" ? "replace" : $("#clips-mode").value;
+    const ph = phaseOf(l);
+    const { placed, skipped } = Clips.pasteInto(clipCtx(), l, ph, c, { mode, withText });
+    touch(l); clipsDlg.close(); save(); render();
+    toast(`Pasted ${placed} slot${placed === 1 ? "" : "s"} into “${ph.name}”.${skipped ? ` ${skipped} didn't fit: no empty slot of that type.` : ""}`);
+  });
+  $("#clips-list").addEventListener("change", e => {
+    if (!e.target.matches("[data-clipname]")) return;
+    Clips.rename(e.target.closest("[data-cid]").dataset.cid, e.target.value.trim());
+  });
+  $("#clips-import").addEventListener("click", () => {
+    try {
+      const got = Clips.fromText(clipCtx(), $("#clips-text").value);
+      got.reverse().forEach(c => Clips.add(c));
+      $("#clips-text").value = "";
+      renderClips(); render();
+      toast(`Added ${got.length} clip${got.length === 1 ? "" : "s"}.`);
+    } catch (err) { toast(err.message); }
+  });
 
   // Build gating: chapter, NG cycle and any gauntlet/secret it needs.
   function chapterOpts(cur) {
@@ -697,7 +830,8 @@
     const badge = !changed ? "" : !ref ? "removed" : before ? "swapped" : "added";
     const link = wikiLink(ref);
     const gate = ref && gateParts((state.itemGates || {})[ref.name]);
-    return `<div class="slot ${ref ? "filled" : na ? "na-empty" : "unfilled"} ${na ? "na" : ""} ${changed ? "changed" : ""}" data-slot="${s.key}" tabindex="0" role="button" aria-label="${esc(s.label)}: ${esc(ref ? ref.name : na ? "nothing needed" : "not filled yet")}${na ? ", not relevant to this build" : ""}${badge ? ", " + badge : ""}">
+    const cut = cutting(l) ? (state.cut.keys.includes(s.key) ? "cut-on" : "cut-off") : "";
+    return `<div class="slot ${ref ? "filled" : na ? "na-empty" : "unfilled"} ${na ? "na" : ""} ${changed ? "changed" : ""} ${cut}" data-slot="${s.key}" tabindex="0" role="button" aria-label="${esc(s.label)}: ${esc(ref ? ref.name : na ? "nothing needed" : "not filled yet")}${na ? ", not relevant to this build" : ""}${badge ? ", " + badge : ""}">
       ${na ? '<span class="na-tag" title="Not relevant to this build: anything works here">Not relevant</span>' : ""}
       <span class="slot-label">${esc(s.label)}</span>
       ${badge ? `<span class="slot-badge ${badge}">${badge}</span>` : ""}
@@ -705,7 +839,8 @@
       ${ref || !na ? thumb(ref) : '<span class="thumb na-mark" aria-hidden="true">—</span>'}
       <span class="slot-name">${ref ? esc(ref.name) : na ? '<span style="color:var(--muted)">Anything</span>' : '<span style="color:var(--muted)">Not filled yet</span>'}</span>
       ${changed && before ? `<span class="slot-was" title="Before: ${esc(before.name)}">was ${esc(before.name)}</span>` : ""}
-      ${ref ? `<button class="slot-x" data-act="unslot" title="Remove" aria-label="Remove ${esc(ref.name)}">✕</button>` : ""}
+      ${cut ? `<span class="cut-tick" aria-hidden="true">${cut === "cut-on" ? "✓" : ""}</span>` : ""}
+      ${ref && !cut ? `<button class="slot-x" data-act="unslot" title="Remove" aria-label="Remove ${esc(ref.name)}">✕</button>` : ""}
       ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener" class="hint" style="font-size:10px" data-act="wiki">wiki ↗</a>` : ""}
     </div>`;
   }
@@ -829,6 +964,27 @@
       if (a === "share") { window.WukongCommunity.startFrom(l, communityCtx()); state.view = "submit"; save(); return render(); }
       if (a === "swap") { state.compare.reverse(); save(); return render(); }
       if (a === "phase") { state.phaseSel[l.id] = +act.dataset.i; return render(); }
+      if (a === "open-clips") return openClips();
+      if (a === "clip-phase") return saveClip(Clips.fromPhase(clipCtx(), l, phaseOf(l), null));
+      if (a === "cut-start") {
+        state.cut = { id: l.id, pi: phaseIndex(l), keys: [], withText: false };
+        render();
+        return toast("Click the slots you want to copy, then “Copy”.");
+      }
+      if (a === "cut-cancel") { state.cut = null; return render(); }
+      if (a === "cut-all") return toggleCut(state.cut.keys.length === SLOT_LIST.length ? state.cut.keys : SLOT_LIST.map(s => s.key));
+      if (a === "cut-group") return toggleCut(SLOT_LIST.filter(s => s.group === act.dataset.g).map(s => s.key));
+      if (a === "cut-copy") {
+        const clip = Clips.fromPhase(clipCtx(), l, phaseOf(l), state.cut.keys, { withText: state.cut.withText });
+        state.cut = null;
+        return saveClip(clip);
+      }
+      if (a === "syn-add") {
+        const ph = phaseOf(l);
+        const { added, noRoom } = window.WukongSynergy.addItems(synergyCtx(), ph, window.WukongSynergy.decode(act.dataset.items));
+        touch(l); save(); render();
+        return toast(`${added ? `Added ${added} item${added === 1 ? "" : "s"} to “${ph.name}”.` : ""}${noRoom.length ? ` No free slot for ${noRoom.join(", ")}: empty one and try again.` : ""}`.trim());
+      }
       if (a === "phase-add") {
         const cur = phaseOf(l);
         const first = l.phases.length === 1 && cur.name === "Main";
@@ -886,6 +1042,7 @@
       }
     }
     const slot = e.target.closest(".slot");
+    if (slot && cutting(l)) return toggleCut([slot.dataset.slot]);
     if (slot) return openPicker(slot.dataset.slot);
     const card = e.target.closest(".card");
     if (card) return select(card.dataset.id, "detail");
@@ -894,7 +1051,7 @@
     if (e.key !== "Enter" && e.key !== " ") return;
     const slot = e.target.closest(".slot");
     const card = e.target.closest(".card");
-    if (slot && e.target === slot) { e.preventDefault(); openPicker(slot.dataset.slot); }
+    if (slot && e.target === slot) { e.preventDefault(); if (cutting(selected())) toggleCut([slot.dataset.slot]); else openPicker(slot.dataset.slot); }
     else if (card && e.target === card) { e.preventDefault(); select(card.dataset.id, "detail"); }
     else if ((e.key === "Delete" || e.key === "Backspace") && slot) { /* handled below */ }
   });
@@ -947,6 +1104,7 @@
       touch(lo); save(); render();
     });
     main.addEventListener("change", e => {
+      if (e.target.matches("[data-cuttext]") && state.cut) { state.cut.withText = e.target.checked; return; }
       if (onGate(e)) return;
     const i = e.target.dataset.cmp;
     if (i !== undefined) { state.compare[+i] = e.target.value; save(); render(); }
