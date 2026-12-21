@@ -1,6 +1,6 @@
 # Performance report
 
-Generated 2026-12-20 16:09 UTC at commit `ff67ebdb` by `tools/perf_report.py`. Updated automatically by the **Performance report** workflow (weekly and after each push to main).
+Generated 2026-12-21 13:58 UTC at commit `6f9b38fe` by `tools/perf_report.py`. Updated automatically by the **Performance report** workflow (weekly and after each push to main).
 
 ## Summary
 
@@ -24,12 +24,12 @@ Generated 2026-12-20 16:09 UTC at commit `ff67ebdb` by `tools/perf_report.py`. U
 
 | Metric | Value |
 |---|---|
-| DOMContentLoaded | 63 ms |
-| Load event | 64 ms |
-| First view rendered | 191 ms |
-| Open Guides tab | 101 ms |
-| Switch Guides sub-tab | 51 ms |
-| Search (after debounce) | 24 ms |
+| DOMContentLoaded | 52 ms |
+| Load event | 52 ms |
+| First view rendered | 178 ms |
+| Open Guides tab | 80 ms |
+| Switch Guides sub-tab | 47 ms |
+| Search (after debounce) | 17 ms |
 | Requests | 102 |
 | JS heap used | 9.5 MB |
 
@@ -118,6 +118,7 @@ n = entries in a list, w = words in the search, k = photos/videos in one gallery
 
 | Date | Commit | First load (gzip) | Media | DCL |
 |---|---|---|---|---|
+| 2026-12-21 13:58 | 6f9b38fe | 142.9 KB | 0 B | 52 ms |
 | 2026-12-20 16:09 | ff67ebdb | 142.9 KB | 0 B | 63 ms |
 | 2026-12-20 15:57 | 06a374f8 | 142.0 KB | 0 B | 52 ms |
 | 2026-12-20 15:51 | 6fb528a8 | 141.8 KB | 0 B | 47 ms |
